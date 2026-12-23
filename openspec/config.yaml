@@ -1,0 +1,20 @@
+schema: spec-driven
+# hf-rnd 在 OpenSpec 内置 spec-driven schema 上运行：
+# artifacts = proposal.md / specs/**/spec.md / design.md / tasks.md
+rules:
+  proposal:
+    - "MUST 先读 openspec/standards/PRD模板.md 与 openspec/specs/index.md；写明工单号、范围、非目标、影响面与已关闭的待确认项。"
+  specs:
+    - "MUST 用 ADDED / MODIFIED / REMOVED 写 delta，并为每条需求提供 WHEN/THEN 的 #### Scenario；实现细节放 design.md。"
+  design:
+    - "MUST 以仓库证据（file:line）支撑关键决策，写清不变量、迁移、回滚与非目标。"
+  tasks:
+    - "MUST 拆成可验证的小步骤（复选框），每条标注对应的需求/设计条目编号。"
+# 条目编号前缀约定（被 tools/hf-rnd 的覆盖与锚点检查识别）
+entries:
+  idPrefixes:
+    requirement: [R, FR, NFR]
+    design: [D]
+    matrix: [MX]
+    acceptance: [AC]
+    invariant: [INV]
