@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>俄罗斯方块 — UI 静态原型（决策材料）</title>
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-panel: #131c31;
+      --bg-card: #1a2540;
+      --bg-board: #090e1a;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --danger: #f43f5e;
+      /* 7 classic high-contrast tetromino colors */
+      --c-i: #22d3ee;
+      --c-o: #facc15;
+      --c-t: #c084fc;
+      --c-s: #4ade80;
+      --c-z: #fb7185;
+      --c-j: #60a5fa;
+      --c-l: #fb923c;
+      --cell: 28px;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #16223d 0%, var(--bg-app) 58%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 28px;
+      gap: 16px;
+    }
+
+    /* Prototype state bar (for decision review only) */
+    .proto-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+      background: rgba(19, 28, 49, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .proto-bar .tag {
+      color: var(--accent);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .proto-tabs {
+      display: flex;
+      gap: 4px;
+    }
+    .proto-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .proto-tab.active {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* Main game shell */
+    .game-shell {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      max-width: 100%;
+    }
+
+    /* Left: 10x20 Board */
+    .board-stage {
+      position: relative;
+      padding: 8px;
+      background: var(--bg-board);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+    }
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(10, var(--cell));
+      grid-template-rows: repeat(20, var(--cell));
+      gap: 1px;
+      background: rgba(148, 163, 184, 0.08);
+    }
+    .cell {
+      width: var(--cell);
+      height: var(--cell);
+      background: #0c1322;
+      border-radius: 3px;
+    }
+    .cell.filled {
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.28), inset 0 -2px 0 rgba(0, 0, 0, 0.35);
+    }
+    .cell.c-i { background: var(--c-i); }
+    .cell.c-o { background: var(--c-o); }
+    .cell.c-t { background: var(--c-t); }
+    .cell.c-s { background: var(--c-s); }
+    .cell.c-z { background: var(--c-z); }
+    .cell.c-j { background: var(--c-j); }
+    .cell.c-l { background: var(--c-l); }
+    .cell.ghost {
+      background: rgba(192, 132, 252, 0.12);
+      border: 1.5px dashed rgba(192, 132, 252, 0.72);
+    }
+
+    /* Overlay for Paused / Game Over */
+    .overlay {
+      position: absolute;
+      inset: 8px;
+      border-radius: 8px;
+      background: rgba(9, 14, 26, 0.82);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+    }
+    .overlay.visible { display: flex; }
+    .overlay h2 {
+      font-size: 26px;
+      letter-spacing: 0.04em;
+    }
+    .overlay.gameover h2 { color: var(--danger); }
+    .overlay p {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    .overlay .final-score {
+      font-size: 28px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    /* Right: HUD Panel */
+    .hud {
+      width: 224px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+    .brand h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+    }
+    .status-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.14);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      font-weight: 600;
+    }
+    .status-pill.paused {
+      background: rgba(250, 204, 21, 0.14);
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+    .status-pill.gameover {
+      background: rgba(244, 63, 94, 0.14);
+      color: #fb7185;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+    }
+    .card.span-2 { grid-column: span 2; }
+    .card-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+    .card-value {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+    .card-value.primary {
+      font-size: 26px;
+      color: var(--accent);
+    }
+
+    /* Next piece preview */
+    .next-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 76px;
+      background: var(--bg-board);
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      margin-top: 6px;
+    }
+    .next-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 20px);
+      grid-template-rows: repeat(2, 20px);
+      gap: 2px;
+    }
+    .mini {
+      width: 20px;
+      height: 20px;
+      border-radius: 3px;
+    }
+    .mini.c-i {
+      background: var(--c-i);
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.3), inset 0 -2px 0 rgba(0, 0, 0, 0.3);
+    }
+
+    /* Action buttons */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .btn {
+      height: 40px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: transparent;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* Keybind hints */
+    .keys {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      color: var(--text-primary);
+    }
+
+    /* Basic responsive fallback for narrow viewport */
+    @media (max-width: 640px) {
+      :root { --cell: 22px; }
+      .game-shell {
+        flex-direction: column;
+        align-items: center;
+        padding: 16px;
+        gap: 16px;
+      }
+      .hud { width: 100%; max-width: 300px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar" role="region" aria-label="原型状态切换">
+    <span class="tag">静态决策原型</span>
+    <span>切换关键状态预览：</span>
+    <div class="proto-tabs">
+      <button class="proto-tab active" data-state="playing" type="button">进行中（主屏）</button>
+      <button class="proto-tab" data-state="paused" type="button">暂停遮罩</button>
+      <button class="proto-tab" data-state="gameover" type="button">Game Over 遮罩</button>
+    </div>
+  </div>
+
+  <main class="game-shell">
+    <section class="board-stage" aria-label="10x20 俄罗斯方块主棋盘">
+      <div class="board-grid" id="board"></div>
+
+      <div class="overlay" id="overlay-paused">
+        <h2>游戏已暂停</h2>
+        <p>按 <kbd>P</kbd> 键或点击下方按钮继续当前对局</p>
+        <button class="btn btn-primary" style="padding: 0 22px;" type="button">继续游戏</button>
+      </div>
+
+      <div class="overlay gameover" id="overlay-gameover">
+        <h2>GAME OVER</h2>
+        <div class="final-score">12,400</div>
+        <p>历史最高分：28,600 · 本局消除 32 行</p>
+        <button class="btn btn-primary" style="padding: 0 22px;" type="button">再来一局 (R)</button>
+      </div>
+    </section>
+
+    <aside class="hud" aria-label="游戏信息与控制面板">
+      <div class="brand">
+        <h1>TETRIS</h1>
+        <span class="status-pill" id="status-pill">进行中</span>
+      </div>
+
+      <div class="stat-grid">
+        <div class="card span-2">
+          <div class="card-label">当前分数 Score</div>
+          <div class="card-value primary">12,400</div>
+        </div>
+        <div class="card span-2">
+          <div class="card-label">历史最高 Best</div>
+          <div class="card-value">28,600</div>
+        </div>
+        <div class="card">
+          <div class="card-label">等级 Level</div>
+          <div class="card-value">4</div>
+        </div>
+        <div class="card">
+          <div class="card-label">消行 Lines</div>
+          <div class="card-value">32</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">下一个 Next</div>
+        <div class="next-box" aria-label="下一个方块预览：I型">
+          <div class="next-grid">
+            <div class="mini"></div><div class="mini"></div><div class="mini"></div><div class="mini"></div>
+            <div class="mini c-i"></div><div class="mini c-i"></div><div class="mini c-i"></div><div class="mini c-i"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-pause" type="button">暂停 (P)</button>
+        <button class="btn" type="button">重开 (R)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-label" style="margin-bottom: 8px;">键盘操作</div>
+        <div class="keys">
+          <div class="key-row"><span>左右移动</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></span></div>
+          <div class="key-row"><span>顺时针旋转</span><span><kbd>↑</kbd> / <kbd>W</kbd></span></div>
+          <div class="key-row"><span>软降 / 硬降</span><span><kbd>↓</kbd> <kbd>S</kbd> / <kbd>Space</kbd></span></div>
+          <div class="key-row"><span>暂停 / 重开</span><span><kbd>P</kbd> / <kbd>R</kbd></span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // Static sample board layout (10x20) purely for prototype visual preview
+    const boardEl = document.getElementById('board');
+    const locked = {
+      '19,0':'c-j','19,1':'c-j','19,2':'c-j','19,3':'c-o','19,4':'c-o','19,6':'c-l','19,7':'c-l','19,8':'c-l','19,9':'c-i',
+      '18,0':'c-j','18,3':'c-o','18,4':'c-o','18,5':'c-s','18,6':'c-s','18,8':'c-l','18,9':'c-i',
+      '17,0':'c-z','17,1':'c-z','17,4':'c-s','17,5':'c-s','17,9':'c-i',
+      '16,1':'c-z','16,2':'c-z','16,9':'c-i'
+    };
+    const active = { '6,4':'c-t', '7,3':'c-t', '7,4':'c-t', '7,5':'c-t' };
+    const ghost  = new Set(['15,4', '16,3', '16,4', '16,5']);
+
+    for (let r = 0; r < 20; r++) {
+      for (let c = 0; c < 10; c++) {
+        const key = `${r},${c}`;
+        const cell = document.createElement('div');
+        cell.className = 'cell';
+        if (locked[key]) cell.classList.add('filled', locked[key]);
+        else if (active[key]) cell.classList.add('filled', active[key]);
+        else if (ghost.has(key)) cell.classList.add('ghost');
+        boardEl.appendChild(cell);
+      }
+    }
+
+    // Prototype-only state switcher
+    const tabs = document.querySelectorAll('.proto-tab');
+    const ovPaused = document.getElementById('overlay-paused');
+    const ovOver = document.getElementById('overlay-gameover');
+    const pill = document.getElementById('status-pill');
+    const btnPause = document.getElementById('btn-pause');
+
+    tabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        tabs.forEach((t) => t.classList.remove('active'));
+        tab.classList.add('active');
+        const st = tab.dataset.state;
+        ovPaused.classList.toggle('visible', st === 'paused');
+        ovOver.classList.toggle('visible', st === 'gameover');
+        pill.className = 'status-pill' + (st === 'playing' ? '' : ' ' + st);
+        pill.textContent = st === 'playing' ? '进行中' : st === 'paused' ? '已暂停' : '已结束';
+        btnPause.textContent = st === 'paused' ? '继续 (P)' : '暂停 (P)';
+      });
+    });
+  </script>
+</body>
+</html>
