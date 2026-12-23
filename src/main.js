@@ -1,7 +1,13 @@
 import { GAME_STATES } from './constants.js';
 import { TetrisEngine } from './engine.js';
 import { TetrisRenderer } from './renderer.js';
-import { loadHighScore, saveHighScore } from './storage.js';
+import {
+  loadHighScore,
+  saveHighScore,
+  loadAudioPrefs,
+  saveAudioPrefs,
+} from './storage.js';
+import { SoundEngine } from './audio.js';
 
 const STATUS_LABELS = Object.freeze({
   [GAME_STATES.IDLE]: '待开始',
@@ -18,8 +24,38 @@ const PREVENT_DEFAULT_CODES = new Set([
   'Space',
 ]);
 
+const LEVEL_UP_DELAY_MS = 160;
+
 function formatNumber(value) {
   return value.toLocaleString('en-US');
+}
+
+/**
+ * Dispatches lock-related sound effects according to D3 priority:
+ * 1. Game Over -> gameOver only
+ * 2. Line clear -> tetrisClear (>=4) or lineClear (1-3), plus delayed levelUp on level increase
+ * 3. Plain lock -> hardDrop or lock
+ */
+export function dispatchLockSound(
+  soundEngine,
+  res,
+  { prevLevel, prevStatus, nextLevel, nextStatus },
+  { isHardDrop = false } = {}
+) {
+  if (nextStatus === GAME_STATES.GAMEOVER && prevStatus !== GAME_STATES.GAMEOVER) {
+    soundEngine.play('gameOver');
+    return;
+  }
+  if (res.clearedLines > 0) {
+    soundEngine.play(res.clearedLines >= 4 ? 'tetrisClear' : 'lineClear');
+    if (nextLevel > prevLevel) {
+      soundEngine.play('levelUp', { delayMs: LEVEL_UP_DELAY_MS });
+    }
+    return;
+  }
+  if (res.locked) {
+    soundEngine.play(isHardDrop ? 'hardDrop' : 'lock');
+  }
 }
 
 function initGame() {
@@ -43,12 +79,34 @@ function initGame() {
   const btnPause = document.getElementById('btn-pause');
   const btnRestart = document.getElementById('btn-restart');
 
+  const btnMute = document.getElementById('btn-mute');
+  const btnMuteLabel = document.getElementById('btn-mute-label');
+  const volumeSlider = document.getElementById('volume-slider');
+  const volumeValue = document.getElementById('volume-value');
+
   let persistedHighScore = loadHighScore();
   const engine = new TetrisEngine({ highScore: persistedHighScore });
   const renderer = new TetrisRenderer(boardCanvas, nextCanvas);
+  const soundEngine = new SoundEngine(loadAudioPrefs());
 
   let lastFrameTime = null;
   let dropAccumulator = 0;
+
+  function syncAudioUi() {
+    const { muted, volume } = soundEngine.getState();
+    const pct = Math.round(volume * 100);
+
+    btnMute.classList.toggle('muted', muted);
+    btnMute.setAttribute('aria-pressed', String(muted));
+    btnMuteLabel.textContent = muted ? '已静音' : '音效已开启';
+
+    volumeSlider.value = String(pct);
+    volumeSlider.classList.toggle('is-muted', muted);
+    volumeSlider.setAttribute('aria-label', muted ? '音效音量（已静音）' : '音效音量');
+
+    volumeValue.textContent = `${pct}%`;
+    volumeValue.classList.toggle('is-muted', muted);
+  }
 
   function syncUi() {
     const snap = engine.getSnapshot();
@@ -92,7 +150,23 @@ function initGame() {
     }
   }
 
+  function handleMuteToggle() {
+    soundEngine.unlock();
+    const nextState = soundEngine.toggleMute();
+    saveAudioPrefs(nextState);
+    syncAudioUi();
+  }
+
+  function handleVolumeInput() {
+    soundEngine.unlock();
+    const nextVolume = Number(volumeSlider.value) / 100;
+    const nextState = soundEngine.setVolume(nextVolume);
+    saveAudioPrefs(nextState);
+    syncAudioUi();
+  }
+
   function startOrRestart() {
+    soundEngine.unlock();
     engine.restart();
     dropAccumulator = 0;
     lastFrameTime = performance.now();
@@ -100,6 +174,7 @@ function initGame() {
   }
 
   function handlePauseToggle() {
+    soundEngine.unlock();
     if (engine.status === GAME_STATES.IDLE) {
       startOrRestart();
       return;
@@ -115,6 +190,8 @@ function initGame() {
     if (event.ctrlKey || event.metaKey || event.altKey) {
       return;
     }
+    soundEngine.unlock();
+
     if (PREVENT_DEFAULT_CODES.has(event.code)) {
       event.preventDefault();
     }
@@ -122,15 +199,38 @@ function initGame() {
     switch (event.code) {
       case 'ArrowLeft':
       case 'KeyA':
-        if (engine.moveLeft()) syncUi();
+        if (engine.moveLeft()) {
+          soundEngine.play('move');
+          syncUi();
+        }
         break;
       case 'ArrowRight':
       case 'KeyD':
-        if (engine.moveRight()) syncUi();
+        if (engine.moveRight()) {
+          soundEngine.play('move');
+          syncUi();
+        }
         break;
       case 'ArrowDown':
       case 'KeyS': {
+        const prevLevel = engine.level;
+        const prevStatus = engine.status;
         const res = engine.softDrop();
+        if (res.moved) {
+          soundEngine.play('move');
+        } else if (res.locked) {
+          dispatchLockSound(
+            soundEngine,
+            res,
+            {
+              prevLevel,
+              prevStatus,
+              nextLevel: engine.level,
+              nextStatus: engine.status,
+            },
+            { isHardDrop: false }
+          );
+        }
         if (res.moved || res.locked) {
           dropAccumulator = 0;
           syncUi();
@@ -139,11 +239,27 @@ function initGame() {
       }
       case 'ArrowUp':
       case 'KeyW':
-        if (engine.rotateClockwise()) syncUi();
+        if (engine.rotateClockwise()) {
+          soundEngine.play('rotate');
+          syncUi();
+        }
         break;
       case 'Space': {
+        const prevLevel = engine.level;
+        const prevStatus = engine.status;
         const res = engine.hardDrop();
         if (res.locked) {
+          dispatchLockSound(
+            soundEngine,
+            res,
+            {
+              prevLevel,
+              prevStatus,
+              nextLevel: engine.level,
+              nextStatus: engine.status,
+            },
+            { isHardDrop: true }
+          );
           dropAccumulator = 0;
           syncUi();
         }
@@ -154,6 +270,11 @@ function initGame() {
         break;
       case 'KeyR':
         startOrRestart();
+        break;
+      case 'KeyM':
+        if (!event.repeat) {
+          handleMuteToggle();
+        }
         break;
       default:
         break;
@@ -172,7 +293,17 @@ function initGame() {
   bindButton(btnGameoverRestart, startOrRestart);
   bindButton(btnPause, handlePauseToggle);
   bindButton(btnRestart, startOrRestart);
+  bindButton(btnMute, handleMuteToggle);
 
+  volumeSlider.addEventListener('input', handleVolumeInput);
+  volumeSlider.addEventListener('change', () => volumeSlider.blur());
+  volumeSlider.addEventListener('pointerup', () => volumeSlider.blur());
+
+  const handleFirstUnlock = () => {
+    soundEngine.unlock();
+  };
+  window.addEventListener('pointerdown', handleFirstUnlock, { once: true });
+  window.addEventListener('keydown', handleFirstUnlock, { once: true });
   window.addEventListener('keydown', handleKeyDown);
 
   function frame(now) {
@@ -188,7 +319,22 @@ function initGame() {
       let updated = false;
       while (dropAccumulator >= interval && engine.status === GAME_STATES.PLAYING) {
         dropAccumulator -= interval;
-        engine.tick();
+        const prevLevel = engine.level;
+        const prevStatus = engine.status;
+        const res = engine.tick();
+        if (res.locked) {
+          dispatchLockSound(
+            soundEngine,
+            res,
+            {
+              prevLevel,
+              prevStatus,
+              nextLevel: engine.level,
+              nextStatus: engine.status,
+            },
+            { isHardDrop: false }
+          );
+        }
         updated = true;
       }
       if (updated) {
@@ -199,6 +345,7 @@ function initGame() {
     window.requestAnimationFrame(frame);
   }
 
+  syncAudioUi();
   syncUi();
   window.requestAnimationFrame(frame);
 }

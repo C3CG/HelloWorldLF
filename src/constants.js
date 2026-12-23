@@ -87,3 +87,10 @@ export const WALL_KICK_OFFSETS = Object.freeze([
 ]);
 
 export const STORAGE_KEY = 'tetris_high_score_v1';
+
+export const AUDIO_PREFS_STORAGE_KEY = 'tetris_audio_prefs_v1';
+export const DEFAULT_AUDIO_PREFS = Object.freeze({
+  muted: false,
+  volume: 0.6,
+});
+export const MOVE_SOUND_THROTTLE_MS = 55;

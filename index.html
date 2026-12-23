@@ -80,6 +80,40 @@
         <button class="btn" id="btn-restart" type="button">重开 (R)</button>
       </div>
 
+      <div class="card audio-card">
+        <div class="card-label">音效 Sound</div>
+        <button class="btn-mute" id="btn-mute" type="button" aria-pressed="false" aria-label="切换静音">
+          <span class="btn-mute-left">
+            <svg class="icon-sound-on" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <svg class="icon-sound-off" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <span id="btn-mute-label">音效已开启</span>
+          </span>
+          <kbd>M</kbd>
+        </button>
+        <div class="volume-row">
+          <label class="volume-label" for="volume-slider">音量</label>
+          <input
+            id="volume-slider"
+            class="volume-slider"
+            type="range"
+            min="0"
+            max="100"
+            step="1"
+            value="60"
+            aria-label="音效音量"
+          />
+          <span class="volume-pct" id="volume-value">60%</span>
+        </div>
+      </div>
+
       <div class="card">
         <div class="card-label keys-title">键盘操作</div>
         <div class="keys">
@@ -87,6 +121,7 @@
           <div class="key-row"><span>顺时针旋转</span><span><kbd>↑</kbd> / <kbd>W</kbd></span></div>
           <div class="key-row"><span>软降 / 硬降</span><span><kbd>↓</kbd> <kbd>S</kbd> / <kbd>Space</kbd></span></div>
           <div class="key-row"><span>暂停 / 重开</span><span><kbd>P</kbd> / <kbd>R</kbd></span></div>
+          <div class="key-row"><span>静音切换</span><span><kbd>M</kbd></span></div>
         </div>
       </div>
     </aside>
