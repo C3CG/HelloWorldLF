@@ -2,6 +2,7 @@
 
 | 能力 | 路径 | 概述 | 最近更新 |
 |---|---|---|---|
+| `tetris-line-clear-effects` | `openspec/specs/tetris-line-clear-effects/spec.md` | 俄罗斯方块纯前端 Canvas 2D 消行视觉特效（1–4 行烟花梯度与 Combo 增强、行高亮与浮字提示、透明顶层防遮挡画布、360 粒子上限、暂停冻结/重开清屏及 `prefers-reduced-motion` 降级） | 2026-12-23 |
 | `tetris-sound-effects` | `openspec/specs/tetris-sound-effects/spec.md` | 俄罗斯方块纯前端 Web Audio API 8-bit 动作音效合成、55ms 移动节流、静音/`M` 快捷键与音量滑块控制及 `localStorage` 持久化 | 2026-12-23 |
 | `tetris-game` | `openspec/specs/tetris-game/spec.md` | 纯原生 HTML/CSS/ES6 Web 俄罗斯方块游戏（10×20 棋盘、7-bag 随机、墙踢、Ghost Piece、计分升级、最高分持久化与暗色双栏界面） | 2026-12-23 |
 

@@ -94,3 +94,61 @@ export const DEFAULT_AUDIO_PREFS = Object.freeze({
   volume: 0.6,
 });
 export const MOVE_SOUND_THROTTLE_MS = 55;
+
+export const MAX_EFFECT_PARTICLES = 360;
+export const EFFECT_STAGE_PADDING = 32;
+export const EFFECT_MAX_DELTA_MS = 100;
+export const EFFECT_FLASH_DURATION_MS = 220;
+export const EFFECT_REDUCED_FLASH_DURATION_MS = 160;
+export const EFFECT_REDUCED_FLASH_ALPHA = 0.35;
+export const EFFECT_TEXT_DURATION_MS = 780;
+export const EFFECT_REDUCED_TEXT_DURATION_MS = 520;
+export const EFFECT_COMBO_MAX_BONUS_BURSTS = 3;
+export const EFFECT_COMBO_RADIUS_STEP = 0.08;
+
+export const EFFECT_LINE_CLEAR_LABELS = Object.freeze({
+  1: 'SINGLE',
+  2: 'DOUBLE',
+  3: 'TRIPLE',
+  4: 'TETRIS!',
+});
+
+export const EFFECT_FIREWORK_TIERS = Object.freeze({
+  1: Object.freeze({
+    bursts: 2,
+    radiusScale: 1.0,
+    particlesPerBurst: 18,
+    multiRing: false,
+    palette: Object.freeze(['#38bdf8', '#22d3ee', '#e0f2fe']),
+  }),
+  2: Object.freeze({
+    bursts: 4,
+    radiusScale: 1.12,
+    particlesPerBurst: 20,
+    multiRing: false,
+    palette: Object.freeze(['#4ade80', '#22d3ee', '#facc15', '#e0f2fe']),
+  }),
+  3: Object.freeze({
+    bursts: 6,
+    radiusScale: 1.25,
+    particlesPerBurst: 22,
+    multiRing: false,
+    palette: Object.freeze(['#c084fc', '#fb7185', '#facc15', '#38bdf8', '#fb923c']),
+  }),
+  4: Object.freeze({
+    bursts: 9,
+    radiusScale: 1.45,
+    particlesPerBurst: 26,
+    multiRing: true,
+    palette: Object.freeze([
+      '#22d3ee',
+      '#facc15',
+      '#c084fc',
+      '#4ade80',
+      '#fb7185',
+      '#60a5fa',
+      '#fb923c',
+      '#ffffff',
+    ]),
+  }),
+});
