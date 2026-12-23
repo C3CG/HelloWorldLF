@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TETRIS — 俄罗斯方块</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <section class="board-stage" aria-label="10x20 俄罗斯方块主棋盘">
+      <canvas
+        id="board-canvas"
+        class="board-canvas"
+        width="280"
+        height="560"
+        aria-label="俄罗斯方块主棋盘"
+      ></canvas>
+
+      <div class="overlay visible" id="overlay-idle" role="dialog" aria-modal="false" aria-label="开始游戏">
+        <h2>TETRIS</h2>
+        <p>标准 10×20 棋盘 · 7-bag 随机 · 支持墙踢与落点投影</p>
+        <button class="btn btn-primary overlay-btn" id="btn-start" type="button">开始游戏</button>
+      </div>
+
+      <div class="overlay" id="overlay-paused" role="dialog" aria-modal="false" aria-label="游戏已暂停">
+        <h2>游戏已暂停</h2>
+        <p>按 <kbd>P</kbd> 键或点击下方按钮继续当前对局</p>
+        <button class="btn btn-primary overlay-btn" id="btn-resume" type="button">继续游戏</button>
+      </div>
+
+      <div class="overlay gameover" id="overlay-gameover" role="dialog" aria-modal="false" aria-label="游戏结束">
+        <h2>GAME OVER</h2>
+        <div class="final-score" id="final-score">0</div>
+        <p id="final-summary">历史最高分：0 · 本局消除 0 行</p>
+        <button class="btn btn-primary overlay-btn" id="btn-gameover-restart" type="button">再来一局 (R)</button>
+      </div>
+    </section>
+
+    <aside class="hud" aria-label="游戏信息与控制面板">
+      <header class="brand">
+        <h1>TETRIS</h1>
+        <span class="status-pill idle" id="status-pill">待开始</span>
+      </header>
+
+      <div class="stat-grid">
+        <div class="card span-2">
+          <div class="card-label">当前分数 Score</div>
+          <div class="card-value primary" id="stat-score">0</div>
+        </div>
+        <div class="card span-2">
+          <div class="card-label">历史最高 Best</div>
+          <div class="card-value" id="stat-high-score">0</div>
+        </div>
+        <div class="card">
+          <div class="card-label">等级 Level</div>
+          <div class="card-value" id="stat-level">1</div>
+        </div>
+        <div class="card">
+          <div class="card-label">消行 Lines</div>
+          <div class="card-value" id="stat-lines">0</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">下一个 Next</div>
+        <div class="next-box">
+          <canvas
+            id="next-canvas"
+            class="next-canvas"
+            width="120"
+            height="72"
+            aria-label="下一个方块预览"
+          ></canvas>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-pause" type="button">开始</button>
+        <button class="btn" id="btn-restart" type="button">重开 (R)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-label keys-title">键盘操作</div>
+        <div class="keys">
+          <div class="key-row"><span>左右移动</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></span></div>
+          <div class="key-row"><span>顺时针旋转</span><span><kbd>↑</kbd> / <kbd>W</kbd></span></div>
+          <div class="key-row"><span>软降 / 硬降</span><span><kbd>↓</kbd> <kbd>S</kbd> / <kbd>Space</kbd></span></div>
+          <div class="key-row"><span>暂停 / 重开</span><span><kbd>P</kbd> / <kbd>R</kbd></span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

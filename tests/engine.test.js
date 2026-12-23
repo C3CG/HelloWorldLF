@@ -1,0 +1,424 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+
+import {
+  BOARD_COLS,
+  BOARD_ROWS,
+  GAME_STATES,
+  TETROMINO_TYPES,
+  TETROMINO_SHAPES,
+  STORAGE_KEY,
+} from '../src/constants.js';
+import { TetrisEngine, rotateMatrixClockwise } from '../src/engine.js';
+import { loadHighScore, saveHighScore } from '../src/storage.js';
+
+/**
+ * Deterministic RNG helper that produces a repeating sequence of [0, 1) floats.
+ */
+function createFixedRng(values = [0]) {
+  let idx = 0;
+  return () => {
+    const val = values[idx % values.length];
+    idx += 1;
+    return val;
+  };
+}
+
+/**
+ * Creates a playing engine and forces a specific currentPiece / board layout
+ * for deterministic rule verification.
+ */
+function createControlledEngine({ highScore = 0, rng = createFixedRng([0]) } = {}) {
+  const engine = new TetrisEngine({ rng, highScore });
+  engine.start();
+  return engine;
+}
+
+describe('TetrisEngine - 初始化与 7-bag 随机生成 (R-01, INV-01)', () => {
+  it('初始处于 idle 状态，棋盘恒为 20x10 空白网格', () => {
+    const engine = new TetrisEngine();
+    const snap = engine.getSnapshot();
+
+    assert.equal(snap.status, GAME_STATES.IDLE);
+    assert.equal(snap.board.length, BOARD_ROWS);
+    assert.equal(snap.board[0].length, BOARD_COLS);
+    assert.ok(snap.board.every((row) => row.every((cell) => cell === null)));
+    assert.equal(snap.score, 0);
+    assert.equal(snap.lines, 0);
+    assert.equal(snap.level, 1);
+    assert.equal(snap.currentPiece, null);
+  });
+
+  it('start() 初始化 10x20 空白棋盘、居中活动方块、Next 预览方块与初始统计', () => {
+    const engine = new TetrisEngine({ rng: createFixedRng([0.3]) });
+    engine.start();
+    const snap = engine.getSnapshot();
+
+    assert.equal(snap.status, GAME_STATES.PLAYING);
+    assert.equal(snap.score, 0);
+    assert.equal(snap.lines, 0);
+    assert.equal(snap.level, 1);
+    assert.equal(snap.dropIntervalMs, 800);
+    assert.ok(TETROMINO_TYPES.includes(snap.currentPiece.type));
+    assert.ok(TETROMINO_TYPES.includes(snap.nextPiece.type));
+    assert.equal(snap.currentPiece.row, 0);
+    assert.ok(snap.currentPiece.col >= 3 && snap.currentPiece.col <= 4);
+  });
+
+  it('7-bag 随机算法保证每 7 个方块包含全部 7 种经典形状且无遗漏', () => {
+    const engine = new TetrisEngine({ rng: createFixedRng([0.1, 0.7, 0.4, 0.9, 0.2, 0.6, 0.3]) });
+    engine.start();
+
+    const firstSeven = [];
+    // Collect currentPiece + 6 subsequent spawns via hardDrop on cleared board
+    for (let i = 0; i < 7; i += 1) {
+      const snap = engine.getSnapshot();
+      firstSeven.push(snap.currentPiece.type);
+      // Clear board before hardDrop so we never hit Game Over while sampling 7-bag
+      engine.board = Array.from({ length: BOARD_ROWS }, () => Array(BOARD_COLS).fill(null));
+      engine.hardDrop();
+    }
+
+    assert.equal(firstSeven.length, 7);
+    assert.deepEqual([...firstSeven].sort(), [...TETROMINO_TYPES].sort());
+  });
+});
+
+describe('TetrisEngine - 移动、碰撞、顺时针旋转与基础墙踢 (R-02, INV-02, P1-01)', () => {
+  it('左右边界碰撞阻止越界移动', () => {
+    const engine = createControlledEngine();
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 0,
+      col: 0,
+    };
+    assert.equal(engine.moveLeft(), false);
+    assert.equal(engine.currentPiece.col, 0);
+
+    engine.currentPiece.col = BOARD_COLS - 2;
+    assert.equal(engine.moveRight(), false);
+    assert.equal(engine.currentPiece.col, BOARD_COLS - 2);
+  });
+
+  it('已锁定方块障碍阻止水平移动，向下碰撞触发锁定', () => {
+    const engine = createControlledEngine();
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 5,
+      col: 4,
+    };
+    // Place obstacle to the right and directly below
+    engine.board[5][6] = 'J';
+    engine.board[7][4] = 'L';
+
+    assert.equal(engine.moveRight(), false);
+    assert.equal(engine.currentPiece.col, 4);
+
+    const res = engine.softDrop();
+    assert.equal(res.moved, false);
+    assert.equal(res.locked, true);
+    assert.equal(engine.board[5][4], 'O');
+    assert.equal(engine.board[5][5], 'O');
+    assert.equal(engine.board[6][4], 'O');
+    assert.equal(engine.board[6][5], 'O');
+  });
+
+  it('O 型方块顺时针旋转保持恒等，T 型方块旋转正确转置并反转行', () => {
+    const rotatedT = rotateMatrixClockwise(TETROMINO_SHAPES.T);
+    assert.deepEqual(rotatedT, [
+      [0, 1, 0],
+      [0, 1, 1],
+      [0, 1, 0],
+    ]);
+
+    const engine = createControlledEngine();
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 4,
+      col: 4,
+    };
+    assert.equal(engine.rotateClockwise(), true);
+    assert.deepEqual(engine.currentPiece.matrix, TETROMINO_SHAPES.O);
+  });
+
+  it('靠左墙/右墙旋转时触发基础水平墙踢并保持合法位置', () => {
+    const engine = createControlledEngine();
+    // Vertical I piece at col = -2 (filled column is index 2 -> board col 0)
+    const verticalI = rotateMatrixClockwise(TETROMINO_SHAPES.I);
+    engine.currentPiece = {
+      type: 'I',
+      matrix: verticalI,
+      row: 4,
+      col: -2,
+    };
+
+    assert.equal(engine.rotateClockwise(), true);
+    // After clockwise rotation, horizontal I occupies cols [col..col+3], so col must be >= 0
+    assert.ok(engine.currentPiece.col >= 0);
+    assert.equal(
+      engine.hasCollision(
+        engine.currentPiece.matrix,
+        engine.currentPiece.row,
+        engine.currentPiece.col
+      ),
+      false
+    );
+  });
+
+  it('所有墙踢偏移均碰撞时拒绝旋转并保持原姿态', () => {
+    const engine = createControlledEngine();
+    // Surround a vertical I piece completely with locked blocks so no kick succeeds
+    const verticalI = rotateMatrixClockwise(TETROMINO_SHAPES.I);
+    for (let r = 3; r <= 9; r += 1) {
+      for (let c = 0; c < BOARD_COLS; c += 1) {
+        if (c !== 4) {
+          engine.board[r][c] = 'Z';
+        }
+      }
+    }
+    engine.currentPiece = {
+      type: 'I',
+      matrix: verticalI.map((r) => [...r]),
+      row: 4,
+      col: 2, // filled column at index 2 => board col 4
+    };
+
+    const beforeMatrix = engine.currentPiece.matrix.map((r) => [...r]);
+    assert.equal(engine.rotateClockwise(), false);
+    assert.deepEqual(engine.currentPiece.matrix, beforeMatrix);
+    assert.equal(engine.currentPiece.row, 4);
+    assert.equal(engine.currentPiece.col, 2);
+  });
+
+  it('顶部边界收口 (P1-01)：禁止向上墙踢使方块越出顶边 (row < 0)', () => {
+    const engine = createControlledEngine();
+    // T piece at row 0, with bottom row blocked so horizontal kicks fail and only upward kick (0,-1) could be considered
+    engine.currentPiece = {
+      type: 'T',
+      matrix: TETROMINO_SHAPES.T.map((r) => [...r]),
+      row: 0,
+      col: 3,
+    };
+    // Fill row 2 completely so rotated T (which needs row 2) collides horizontally on every offset
+    for (let c = 0; c < BOARD_COLS; c += 1) {
+      engine.board[2][c] = 'S';
+    }
+
+    const rotated = engine.rotateClockwise();
+    assert.equal(rotated, false);
+    assert.equal(engine.currentPiece.row, 0);
+  });
+});
+
+describe('TetrisEngine - Ghost Piece 与硬降一致性 (R-03)', () => {
+  it('Ghost Piece 计算准确，硬降落点与 Ghost 一致并按每格 +2 分累计奖励', () => {
+    const engine = createControlledEngine();
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 0,
+      col: 4,
+    };
+    // Place an obstacle at row 15, col 4 -> O (height 2) should land at row 13
+    engine.board[15][4] = 'L';
+
+    const ghost = engine.getGhostPiece();
+    assert.equal(ghost.row, 13);
+    assert.equal(ghost.col, 4);
+
+    const res = engine.hardDrop();
+    assert.equal(res.distance, 13);
+    assert.equal(res.locked, true);
+    assert.equal(engine.board[13][4], 'O');
+    assert.equal(engine.board[13][5], 'O');
+    assert.equal(engine.board[14][4], 'O');
+    assert.equal(engine.board[14][5], 'O');
+    assert.equal(engine.score, 26); // 13 * 2
+    assert.equal(engine.highScore, 26);
+  });
+
+  it('软降每下移 1 格 +1 分，gravity tick 不加软降分', () => {
+    const engine = createControlledEngine();
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 0,
+      col: 4,
+    };
+
+    const softRes = engine.softDrop();
+    assert.equal(softRes.moved, true);
+    assert.equal(engine.currentPiece.row, 1);
+    assert.equal(engine.score, 1);
+
+    const tickRes = engine.tick();
+    assert.equal(tickRes.moved, true);
+    assert.equal(engine.currentPiece.row, 2);
+    assert.equal(engine.score, 1);
+  });
+});
+
+describe('TetrisEngine - 消行计分、等级升级与下落加速 (R-04, D-04)', () => {
+  it('1/2/3/4 行连消分别按 100/300/500/800 × 当前等级计分', () => {
+    const cases = [
+      { linesToClear: 1, expectedBonus: 100 },
+      { linesToClear: 2, expectedBonus: 300 },
+      { linesToClear: 3, expectedBonus: 500 },
+      { linesToClear: 4, expectedBonus: 800 },
+    ];
+
+    for (const { linesToClear, expectedBonus } of cases) {
+      const engine = createControlledEngine();
+      // Fill bottom `linesToClear` rows except col 9
+      for (let r = BOARD_ROWS - linesToClear; r < BOARD_ROWS; r += 1) {
+        for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+          engine.board[r][c] = 'J';
+        }
+      }
+      // Place a vertical I piece right above or in col 9 so it locks immediately via softDrop
+      // Use a custom 1-col piece of exact height `linesToClear` at bottom
+      const matrix = Array.from({ length: linesToClear }, () => [1]);
+      engine.currentPiece = {
+        type: 'I',
+        matrix,
+        row: BOARD_ROWS - linesToClear,
+        col: 9,
+      };
+
+      const res = engine.softDrop();
+      assert.equal(res.locked, true);
+      assert.equal(res.clearedLines, linesToClear);
+      assert.equal(engine.score, expectedBonus);
+      assert.equal(engine.lines, linesToClear);
+      // Bottom rows should now be empty
+      assert.ok(engine.board[BOARD_ROWS - 1].every((cell) => cell === null));
+    }
+  });
+
+  it('累计消行跨越 10 行阈值时提升等级并缩短下落间隔，且不低于 100ms', () => {
+    const engine = createControlledEngine();
+    engine.lines = 8;
+    engine.level = 1;
+
+    // Prepare 4 full lines except col 9
+    for (let r = BOARD_ROWS - 4; r < BOARD_ROWS; r += 1) {
+      for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+        engine.board[r][c] = 'T';
+      }
+    }
+    engine.currentPiece = {
+      type: 'I',
+      matrix: [[1], [1], [1], [1]],
+      row: BOARD_ROWS - 4,
+      col: 9,
+    };
+
+    engine.softDrop();
+    assert.equal(engine.score, 800); // 800 * level 1
+    assert.equal(engine.lines, 12);
+    assert.equal(engine.level, 2);
+    assert.equal(engine.getDropIntervalMs(), 730); // 800 - (2 - 1) * 70
+
+    // High level cap check: level 15 -> min 100ms
+    engine.level = 15;
+    assert.equal(engine.getDropIntervalMs(), 100);
+  });
+});
+
+describe('TetrisEngine - 暂停、继续、Game Over 与重开 (R-05, INV-03, INV-04)', () => {
+  it('idle / paused / gameover 状态下移动、旋转、下落与 tick 均为空操作', () => {
+    const engine = new TetrisEngine();
+    // idle state
+    assert.equal(engine.moveLeft(), false);
+    assert.equal(engine.rotateClockwise(), false);
+    assert.equal(engine.tick().moved, false);
+
+    engine.start();
+    const beforePause = engine.getSnapshot();
+    assert.equal(engine.pause(), true);
+    assert.equal(engine.status, GAME_STATES.PAUSED);
+
+    assert.equal(engine.moveLeft(), false);
+    assert.equal(engine.moveRight(), false);
+    assert.equal(engine.rotateClockwise(), false);
+    assert.equal(engine.softDrop().moved, false);
+    assert.equal(engine.hardDrop().locked, false);
+    assert.equal(engine.tick().moved, false);
+
+    const duringPause = engine.getSnapshot();
+    assert.deepEqual(duringPause.currentPiece, beforePause.currentPiece);
+    assert.equal(duringPause.score, beforePause.score);
+
+    assert.equal(engine.resume(), true);
+    assert.equal(engine.status, GAME_STATES.PLAYING);
+  });
+
+  it('新方块生成位置被占用时触发 Game Over，重开清空棋盘并保留最高分', () => {
+    const engine = createControlledEngine({ highScore: 500 });
+    // Block top center spawn columns (rows 0..3, cols 3..6) without forming full clearable rows
+    for (let r = 0; r <= 3; r += 1) {
+      for (let c = 3; c <= 6; c += 1) {
+        engine.board[r][c] = 'Z';
+      }
+    }
+    // Put current piece at row 18 so hardDrop locks at bottom cleanly and triggers spawn collision
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 18,
+      col: 0,
+    };
+
+    engine.hardDrop();
+    assert.equal(engine.status, GAME_STATES.GAMEOVER);
+    assert.equal(engine.currentPiece, null);
+    assert.equal(engine.moveLeft(), false);
+    assert.equal(engine.tick().moved, false);
+
+    // Restart should reset score/lines/level/board and preserve highScore >= score
+    engine.restart();
+    const snap = engine.getSnapshot();
+    assert.equal(snap.status, GAME_STATES.PLAYING);
+    assert.equal(snap.score, 0);
+    assert.equal(snap.lines, 0);
+    assert.equal(snap.level, 1);
+    assert.equal(snap.highScore, 500);
+    assert.ok(snap.board.every((row) => row.every((cell) => cell === null)));
+  });
+});
+
+describe('Storage - localStorage 最高分持久化与异常降级 (R-06, D-05)', () => {
+  it('正常读写有效最高分，非法值或异常静默降级为 0', () => {
+    const map = new Map();
+    const mockStorage = {
+      getItem: (k) => (map.has(k) ? map.get(k) : null),
+      setItem: (k, v) => map.set(k, String(v)),
+    };
+
+    assert.equal(loadHighScore(mockStorage), 0);
+    assert.equal(saveHighScore(12400, mockStorage), true);
+    assert.equal(map.get(STORAGE_KEY), '12400');
+    assert.equal(loadHighScore(mockStorage), 12400);
+
+    // Corrupted values degrade to 0
+    map.set(STORAGE_KEY, '-50');
+    assert.equal(loadHighScore(mockStorage), 0);
+    map.set(STORAGE_KEY, 'not-a-number');
+    assert.equal(loadHighScore(mockStorage), 0);
+
+    // Throwing storage degrades silently without throwing
+    const brokenStorage = {
+      getItem() {
+        throw new Error('SecurityError');
+      },
+      setItem() {
+        throw new Error('QuotaExceededError');
+      },
+    };
+    assert.equal(loadHighScore(brokenStorage), 0);
+    assert.equal(saveHighScore(999, brokenStorage), false);
+  });
+});
