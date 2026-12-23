@@ -8,7 +8,7 @@
     "未定",
     "暂定"
   ],
-  "note": "与 tools/hf-rnd 的 ambiguityRe 对齐；命中即视为未关闭项。",
+  "note": "与 tools/gpd-rnd 的 ambiguityRe 对齐；命中即视为未关闭项。",
   "allowPatterns": [
     "待确认项（关闭后删除）"
   ]

@@ -8,7 +8,7 @@
 | `交互矩阵模板.md` | UI/接口交互与预期效果矩阵 | design-review / accept |
 | `cr-whitelist.md` | 代码评审白名单与分级判据 | cr |
 | `编码规范.md` | 提交、测试、敏感信息与命名约定 | dev / cr |
-| `ambiguity-dict.json` | 歧义词典（待确认类词形） | 全部角色 / `hf-rnd ambiguity` |
+| `ambiguity-dict.json` | 歧义词典（待确认类词形） | 全部角色 / `gpd-rnd ambiguity` |
 
 > 目录定位：本目录属 `openspec/guides/` 统一命名空间，同级的 `flow-guides/` 是操作手册、`skeletons/` 是记录骨架（`*.template.md`）。
-> 修改本目录：改 `tools/hf-rnd/templates/openspec/guides/standards/**` 模板源并重建镜像，各业务仓执行 `hf-rnd sync-spec --write` 对齐，勿在业务仓直接改（会被判漂移覆盖）。
+> 修改本目录：改 `tools/gpd-rnd/templates/openspec/guides/standards/**` 模板源并重建镜像，各业务仓执行 `gpd-rnd sync-spec --write` 对齐，勿在业务仓直接改（会被判漂移覆盖）。
