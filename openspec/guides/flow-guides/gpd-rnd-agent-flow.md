@@ -22,4 +22,4 @@
 
 - 规格与评审材料在 `openspec/`，校验入口 `tools/gpd-rnd/`；命令写法 `node tools/gpd-rnd/cli.mjs <子命令> --target .`。
 - 当前仓库检出在运行工作区一级子目录时，`--target .` 会自动定位；所有 `openspec/` 路径相对仓库根。
-- 关键门禁：`prd-lock-check`、`lock-review`、`handover`、`ambiguity`、`check-lite-change`、`archive-check`、`gate-counts`、`review-rounds`。
+- 关键门禁：`prd-lock-check`、`handover`、`ambiguity`、`check-lite-change`、`archive-check`、`gate-counts`、`review-rounds`。
