@@ -2,8 +2,8 @@
 
 | 文件/目录 | 内容 |
 |---|---|
-| `gpd-rnd一周巩固-YYYY-Www.md` | 按周沉淀的结论、决策与踩坑 |
-| `gpd-rnd固化卡-当前.md` | 已固化、可直接复用的经验卡（含编号） |
+| `memory-weekly-YYYY-Www.md` | 按周沉淀的结论、决策与踩坑 |
+| `memory-current.md` | 已固化、可直接复用的经验卡（含编号） |
 | `graph/` | 记忆图谱节点与边；候选写入 `graph/candidates/`（`gpd-rnd memory-graph-submit`） |
 
 约定：
