@@ -10,7 +10,7 @@
 | `gpd-rnd-cr` | 代码评审：对齐 specs/design 审 diff |
 | `gpd-rnd-qa` | 测试与交付工程师：独立验证与证据 |
 | `gpd-rnd-dr` | 设计与原型评审 |
-| `gpd-rnd-acceptor` | 验收：覆盖矩阵与 Verdict |
+| `gpd-rnd-vv` | 验收（VV）：覆盖矩阵与 Verdict |
 
 | LOOP | 链路 |
 |---|---|

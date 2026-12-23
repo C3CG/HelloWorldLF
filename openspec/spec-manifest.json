@@ -1,8 +1,8 @@
 {
   "tool": "gpd-rnd",
-  "specVersion": "3.0.0",
+  "specVersion": "3.0.1",
   "managed": {
-    "guides/flow-guides/gpd-rnd-agent-flow.md": "2152f404db4be98d8cfd055d912528df8d428da8dbc9368e5ceb4c9cdab58f86",
+    "guides/flow-guides/gpd-rnd-agent-flow.md": "197adf32bb282c51a69be3328e71879cd70d8fc2e076ca50179ffb6a483c099c",
     "guides/flow-guides/gpd-rnd-prd-product-guide.md": "6e65e783a9808ae73fc7b721e546884d7f93306277519caed53257483e3f87ba",
     "guides/flow-guides/gpd-rnd-req-handover-guide.md": "962948219a824ff4f9b20184aeed0bc4b5a625109f035303b54ab7e50ab1279e",
     "guides/skeletons/archive-index-entry.template.md": "67dffda769b4501087146f1eafa8bb79e06260b1fa0f49492370afc38a0277b1",
@@ -12,7 +12,7 @@
     "guides/skeletons/prd-lock.template.md": "f0c62d392057c0cc044e580892c3bd858129fbcfeb2412757bee36db5c0525ba",
     "guides/skeletons/req-handover-lock.template.md": "39ffd8bfeac0df2ce2cfb0a12f2df5a5c059acdc55a29e29b50c2c977ae24a2a",
     "guides/skeletons/review-round.template.md": "e025dd7b1f19a773d92cd61e5f81e8ed50d9d8f0559e78bb4e785786c9f51e8d",
-    "guides/standards/README.md": "fdf1e0e3c3d0210f5e0f6f533d324046d21f77b1c8154a6f26181d471d6fdfef",
+    "guides/standards/README.md": "1c55c627f03b12ed94c4b6b85682f3a3c1c1637f0ed4ec3c8d3a4f4cc4134097",
     "guides/standards/ambiguity-dict.json": "5e9fb059e8b7ca4f3dbf763709bc90598cd49d65375d02cb3962faf71cc8943c",
     "guides/standards/coding-standards.md": "f77672f3ff7fb66934e0040957a2a9b511b91bdcea572a28292f81b029e01bb4",
     "guides/standards/cr-whitelist.md": "8405a21f65e9b2e384de2931f591745104d066eb297b59f2eda221fad7108fe3",
