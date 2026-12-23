@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI 原型 — 俄罗斯方块消行烟花视觉特效</title>
+  <style>
+    :root {
+      --bg-app: #0b1120;
+      --bg-panel: #131c31;
+      --bg-card: #1a2540;
+      --bg-board: #090e1a;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.32);
+      --text-primary: #f8fafc;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --danger: #f43f5e;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at 20% 0%, #16223d 0%, var(--bg-app) 58%);
+      color: var(--text-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 16px 36px;
+      gap: 16px;
+    }
+
+    /* Prototype switcher bar (decision aid only, not part of product UI) */
+    .proto-bar {
+      width: 100%;
+      max-width: 680px;
+      background: rgba(19, 28, 49, 0.9);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .proto-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .proto-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .proto-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .proto-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .proto-tab {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .proto-tab.active {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Exact host game shell */
+    .game-shell {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      margin-top: 12px;
+    }
+
+    .board-stage {
+      position: relative;
+      padding: 8px;
+      background: var(--bg-board);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+
+    .board-canvas {
+      display: block;
+      width: 280px;
+      height: 560px;
+      border-radius: 6px;
+      background: var(--bg-board);
+    }
+
+    /* Transparent top-level effects overlay: -24px on stage (+8px stage padding = 32px around board) */
+    .effects-canvas {
+      position: absolute;
+      inset: -24px;
+      width: 344px;
+      height: 624px;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 8px;
+      border-radius: 8px;
+      background: rgba(9, 14, 26, 0.84);
+      backdrop-filter: blur(4px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      gap: 12px;
+      z-index: 20;
+    }
+
+    .overlay.visible { display: flex; }
+    .overlay h2 { font-size: 26px; letter-spacing: 0.04em; }
+    .overlay p { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+
+    /* Right HUD */
+    .hud {
+      width: 224px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .brand h1 { font-size: 20px; font-weight: 700; letter-spacing: 0.06em; }
+
+    .status-pill {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .status-pill.playing {
+      background: rgba(74, 222, 128, 0.14);
+      color: #4ade80;
+      border-color: rgba(74, 222, 128, 0.35);
+    }
+
+    .status-pill.paused {
+      background: rgba(250, 204, 21, 0.14);
+      color: #facc15;
+      border-color: rgba(250, 204, 21, 0.35);
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+    }
+
+    .card.span-2 { grid-column: span 2; }
+
+    .card-label {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .card-value {
+      font-size: 22px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+    }
+
+    .card-value.primary { font-size: 26px; color: var(--accent); }
+
+    .next-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 76px;
+      background: var(--bg-board);
+      border-radius: 8px;
+      border: 1px solid var(--border-subtle);
+      margin-top: 6px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      height: 40px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: transparent;
+    }
+
+    .keys {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .key-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    kbd {
+      display: inline-block;
+      padding: 2px 6px;
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: 5px;
+      color: var(--text-primary);
+    }
+
+    .caption {
+      max-width: 680px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-bar" role="region" aria-label="原型场景切换">
+    <div class="proto-meta">
+      <div class="proto-title">UI 决策原型 · 消行烟花视觉特效（静态效果预览）</div>
+      <div class="proto-sub" id="scene-desc">主屏：4 行 Tetris + Combo x2 — 10 朵双层多色烟花 + 4 行高亮 + 浮字提示</div>
+    </div>
+    <div class="proto-tabs">
+      <button class="proto-tab active" data-scene="tetris" type="button">4 行 Tetris + Combo</button>
+      <button class="proto-tab" data-scene="single" type="button">1 行 Single</button>
+      <button class="proto-tab" data-scene="paused" type="button">暂停冻结态</button>
+      <button class="proto-tab" data-scene="reduced" type="button">减少动态降级</button>
+    </div>
+  </div>
+
+  <main class="game-shell">
+    <section class="board-stage" aria-label="10x20 俄罗斯方块主棋盘">
+      <canvas id="board-canvas" class="board-canvas" width="280" height="560"></canvas>
+      <canvas id="effects-canvas" class="effects-canvas" width="344" height="624"></canvas>
+
+      <div class="overlay" id="overlay-paused">
+        <h2>游戏已暂停</h2>
+        <p>烟花粒子冻结在当前帧（位于弹窗下方 z-index: 15 &lt; 20）</p>
+        <button class="btn btn-primary" style="padding: 0 22px;" type="button">继续游戏</button>
+      </div>
+    </section>
+
+    <aside class="hud">
+      <header class="brand">
+        <h1>TETRIS</h1>
+        <span class="status-pill playing" id="status-pill">进行中</span>
+      </header>
+
+      <div class="stat-grid">
+        <div class="card span-2">
+          <div class="card-label">当前分数 Score</div>
+          <div class="card-value primary" id="stat-score">4,280</div>
+        </div>
+        <div class="card span-2">
+          <div class="card-label">历史最高 Best</div>
+          <div class="card-value">9,600</div>
+        </div>
+        <div class="card">
+          <div class="card-label">等级 Level</div>
+          <div class="card-value">3</div>
+        </div>
+        <div class="card">
+          <div class="card-label">消行 Lines</div>
+          <div class="card-value" id="stat-lines">24</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">下一个 Next</div>
+        <div class="next-box">
+          <canvas id="next-canvas" width="120" height="72"></canvas>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="btn-pause" type="button">暂停 (P)</button>
+        <button class="btn" type="button">重开 (R)</button>
+      </div>
+
+      <div class="card">
+        <div class="card-label" style="margin-bottom: 8px;">键盘操作</div>
+        <div class="keys">
+          <div class="key-row"><span>左右移动</span><span><kbd>←</kbd> <kbd>→</kbd></span></div>
+          <div class="key-row"><span>旋转 / 硬降</span><span><kbd>↑</kbd> / <kbd>Space</kbd></span></div>
+          <div class="key-row"><span>暂停 / 重开</span><span><kbd>P</kbd> / <kbd>R</kbd></span></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <p class="caption">
+    说明：本原型仅用于编码前确认视觉层级、烟花密度、外延边界（棋盘四周 +32px）与活动方块辨识度；不包含真实游戏逻辑或音效。
+  </p>
+
+  <script>
+    const COLORS = {
+      I: '#22d3ee', O: '#facc15', T: '#c084fc',
+      S: '#4ade80', Z: '#fb7185', J: '#60a5fa', L: '#fb923c',
+    };
+
+    const boardCanvas = document.getElementById('board-canvas');
+    const bctx = boardCanvas.getContext('2d');
+    const fxCanvas = document.getElementById('effects-canvas');
+    const fctx = fxCanvas.getContext('2d');
+    const nextCanvas = document.getElementById('next-canvas');
+    const nctx = nextCanvas.getContext('2d');
+
+    const CELL = 28;
+    const PAD = 32;
+
+    function drawBlock(ctx, x, y, size, color, alpha = 1) {
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      ctx.fillStyle = color;
+      ctx.fillRect(x + 1, y + 1, size - 2, size - 2);
+      ctx.fillStyle = 'rgba(255,255,255,0.22)';
+      ctx.fillRect(x + 2, y + 2, size - 4, 4);
+      ctx.restore();
+    }
+
+    function drawBoard() {
+      bctx.fillStyle = '#090e1a';
+      bctx.fillRect(0, 0, 280, 560);
+
+      // Subtle 10x20 grid
+      bctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+      bctx.lineWidth = 1;
+      for (let c = 1; c < 10; c++) {
+        bctx.beginPath(); bctx.moveTo(c * CELL, 0); bctx.lineTo(c * CELL, 560); bctx.stroke();
+      }
+      for (let r = 1; r < 20; r++) {
+        bctx.beginPath(); bctx.moveTo(0, r * CELL); bctx.lineTo(280, r * CELL); bctx.stroke();
+      }
+
+      // Sample locked stack at bottom (rows 17-19)
+      const locked = [
+        [19, 0, 'J'], [19, 1, 'J'], [19, 2, 'S'], [19, 3, 'S'], [19, 4, 'O'], [19, 5, 'O'], [19, 7, 'L'], [19, 8, 'L'], [19, 9, 'Z'],
+        [18, 0, 'J'], [18, 2, 'T'], [18, 3, 'T'], [18, 4, 'O'], [18, 5, 'O'], [18, 7, 'L'], [18, 8, 'Z'], [18, 9, 'Z'],
+        [17, 2, 'T'], [17, 7, 'S'], [17, 8, 'S'],
+      ];
+      locked.forEach(([r, c, t]) => drawBlock(bctx, c * CELL, r * CELL, CELL, COLORS[t]));
+
+      // Active T-piece near top (must stay clearly readable during effects)
+      const active = [[2, 4], [3, 3], [3, 4], [3, 5]];
+      // Ghost piece at rows 15-16
+      const ghost = [[15, 4], [16, 3], [16, 4], [16, 5]];
+      ghost.forEach(([r, c]) => {
+        bctx.strokeStyle = 'rgba(192, 132, 252, 0.55)';
+        bctx.lineWidth = 1.5;
+        bctx.strokeRect(c * CELL + 2, r * CELL + 2, CELL - 4, CELL - 4);
+      });
+      active.forEach(([r, c]) => drawBlock(bctx, c * CELL, r * CELL, CELL, COLORS.T));
+
+      // Next piece (I-piece)
+      nctx.clearRect(0, 0, 120, 72);
+      for (let i = 0; i < 4; i++) drawBlock(nctx, 16 + i * 22, 25, 22, COLORS.I);
+    }
+
+    function drawBurst(cx, cy, radius, count, primary, secondary, seed) {
+      for (let i = 0; i < count; i++) {
+        const angle = (Math.PI * 2 * i) / count + ((seed * 17) % 7) * 0.05;
+        const dist = radius * (0.45 + ((i * 37 + seed * 13) % 55) / 100);
+        const px = cx + Math.cos(angle) * dist;
+        const py = cy + Math.sin(angle) * dist + dist * 0.12;
+        const r = 1.9 + ((i + seed) % 3) * 0.55;
+        const color = secondary && i % 2 === 1 ? secondary : primary;
+
+        fctx.save();
+        fctx.globalAlpha = 0.82;
+        fctx.fillStyle = color;
+        fctx.shadowColor = color;
+        fctx.shadowBlur = 7;
+        fctx.beginPath();
+        fctx.arc(px, py, r, 0, Math.PI * 2);
+        fctx.fill();
+        fctx.restore();
+      }
+    }
+
+    function drawRowHighlights(rows, alpha) {
+      rows.forEach((row) => {
+        const y = PAD + row * CELL;
+        const grad = fctx.createLinearGradient(PAD, y, PAD + 280, y);
+        grad.addColorStop(0, `rgba(56, 189, 248, ${alpha * 0.35})`);
+        grad.addColorStop(0.5, `rgba(248, 250, 252, ${alpha})`);
+        grad.addColorStop(1, `rgba(56, 189, 248, ${alpha * 0.35})`);
+        fctx.fillStyle = grad;
+        fctx.fillRect(PAD, y, 280, CELL);
+      });
+    }
+
+    function drawFloatingText(title, sub, y, color, alpha = 0.94) {
+      fctx.save();
+      fctx.globalAlpha = alpha;
+      fctx.textAlign = 'center';
+      fctx.font = '800 22px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+      fctx.lineWidth = 4;
+      fctx.strokeStyle = 'rgba(9, 14, 26, 0.88)';
+      fctx.strokeText(title, PAD + 140, y);
+      fctx.fillStyle = color;
+      fctx.fillText(title, PAD + 140, y);
+
+      if (sub) {
+        fctx.font = '700 13px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+        fctx.lineWidth = 3;
+        fctx.strokeText(sub, PAD + 140, y + 20);
+        fctx.fillStyle = '#fde047';
+        fctx.fillText(sub, PAD + 140, y + 20);
+      }
+      fctx.restore();
+    }
+
+    const SCENES = {
+      tetris: {
+        desc: '主屏：4 行 Tetris + Combo x2 — 10 朵双层多色烟花（含棋盘外延 32px）+ 4 行高亮 + 浮字提示',
+        status: 'playing',
+        statusLabel: '进行中',
+        paused: false,
+        render() {
+          drawRowHighlights([13, 14, 15, 16], 0.52);
+          const bursts = [
+            [42, 420, 52, 24, '#22d3ee', '#facc15', 1],
+            [115, 360, 58, 26, '#facc15', '#fb923c', 2],
+            [232, 375, 56, 24, '#c084fc', '#38bdf8', 3],
+            [304, 435, 50, 22, '#fb7185', '#facc15', 4],
+            [78, 495, 54, 24, '#4ade80', '#22d3ee', 5],
+            [176, 448, 64, 26, '#38bdf8', '#f8fafc', 6],
+            [268, 502, 52, 24, '#fb923c', '#facc15', 7],
+            [56, 285, 46, 20, '#c084fc', '#fb7185', 8],
+            [292, 298, 48, 20, '#22d3ee', '#4ade80', 9],
+            [172, 268, 50, 22, '#facc15', '#f8fafc', 10],
+          ];
+          bursts.forEach((b) => drawBurst(...b));
+          drawFloatingText('TETRIS!', 'COMBO x2', PAD + 11.4 * CELL, '#38bdf8');
+        },
+      },
+      single: {
+        desc: '1 行 Single — 2 朵克制烟花 + 单行短暂高亮 + 轻量级 SINGLE 浮字',
+        status: 'playing',
+        statusLabel: '进行中',
+        paused: false,
+        render() {
+          drawRowHighlights([16], 0.45);
+          drawBurst(108, PAD + 16 * CELL, 36, 18, '#38bdf8', null, 11);
+          drawBurst(238, PAD + 15.6 * CELL, 34, 18, '#facc15', null, 12);
+          drawFloatingText('SINGLE', '', PAD + 14.5 * CELL, '#f8fafc', 0.88);
+        },
+      },
+      paused: {
+        desc: '暂停冻结态 — 烟花停留在当前帧不推进，且位于暂停弹窗之下（z-index: 15 < 20）',
+        status: 'paused',
+        statusLabel: '已暂停',
+        paused: true,
+        render() {
+          SCENES.tetris.render();
+        },
+      },
+      reduced: {
+        desc: 'prefers-reduced-motion: reduce 降级态 — 0 烟花粒子，仅低强度短暂行高亮（alpha ≤ 0.35）与柔和静态提示',
+        status: 'playing',
+        statusLabel: '进行中',
+        paused: false,
+        render() {
+          drawRowHighlights([15, 16], 0.32);
+          drawFloatingText('DOUBLE', '', PAD + 14.2 * CELL, '#cbd5e1', 0.78);
+        },
+      },
+    };
+
+    function applyScene(name) {
+      const s = SCENES[name];
+      document.getElementById('scene-desc').textContent = s.desc;
+      const pill = document.getElementById('status-pill');
+      pill.className = `status-pill ${s.status}`;
+      pill.textContent = s.statusLabel;
+      document.getElementById('btn-pause').textContent = s.paused ? '继续 (P)' : '暂停 (P)';
+      document.getElementById('overlay-paused').classList.toggle('visible', s.paused);
+
+      document.querySelectorAll('.proto-tab').forEach((btn) => {
+        btn.classList.toggle('active', btn.dataset.scene === name);
+      });
+
+      drawBoard();
+      fctx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+      s.render();
+    }
+
+    document.querySelectorAll('.proto-tab').forEach((btn) => {
+      btn.addEventListener('click', () => applyScene(btn.dataset.scene));
+    });
+
+    applyScene('tetris');
+  </script>
+</body>
+</html>

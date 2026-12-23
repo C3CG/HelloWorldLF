@@ -61,10 +61,21 @@ body {
   background: var(--bg-board);
 }
 
+.effects-canvas {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  pointer-events: none;
+  background: transparent;
+  z-index: 15;
+}
+
 /* Overlays for Idle / Paused / Game Over */
 .overlay {
   position: absolute;
   inset: 8px;
+  z-index: 20;
   border-radius: 8px;
   background: rgba(9, 14, 26, 0.84);
   backdrop-filter: blur(4px);
@@ -412,6 +423,12 @@ kbd {
   .board-canvas {
     width: 240px;
     height: 480px;
+  }
+
+  .effects-canvas {
+    inset: -19.43px;
+    width: calc(100% + 38.86px);
+    height: calc(100% + 38.86px);
   }
 
   .hud {

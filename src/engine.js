@@ -52,6 +52,7 @@ export class TetrisEngine {
     this.highScore = sanitizeScore(highScore);
     this.level = 1;
     this.lines = 0;
+    this.combo = 0;
     this.currentPiece = null;
     this.nextPiece = null;
   }
@@ -98,6 +99,7 @@ export class TetrisEngine {
     this.score = 0;
     this.level = 1;
     this.lines = 0;
+    this.combo = 0;
     this._bag = [];
     this.status = GAME_STATES.PLAYING;
     this.currentPiece = this._createPiece(this._pullFromBag());
@@ -235,51 +237,89 @@ export class TetrisEngine {
 
   softDrop() {
     if (this.status !== GAME_STATES.PLAYING || !this.currentPiece) {
-      return { moved: false, locked: false, clearedLines: 0 };
+      return {
+        moved: false,
+        locked: false,
+        clearedLines: 0,
+        clearedRowIndices: [],
+        combo: this.combo,
+      };
     }
     const { matrix, row, col } = this.currentPiece;
     if (!this.hasCollision(matrix, row + 1, col)) {
       this.currentPiece.row = row + 1;
       this._addScore(SOFT_DROP_POINTS);
-      return { moved: true, locked: false, clearedLines: 0 };
+      return {
+        moved: true,
+        locked: false,
+        clearedLines: 0,
+        clearedRowIndices: [],
+        combo: this.combo,
+      };
     }
-    const clearedLines = this._lockAndAdvance();
-    return { moved: false, locked: true, clearedLines };
+    const lockResult = this._lockAndAdvance();
+    return { moved: false, locked: true, ...lockResult };
   }
 
   tick() {
     if (this.status !== GAME_STATES.PLAYING || !this.currentPiece) {
-      return { moved: false, locked: false, clearedLines: 0 };
+      return {
+        moved: false,
+        locked: false,
+        clearedLines: 0,
+        clearedRowIndices: [],
+        combo: this.combo,
+      };
     }
     const { matrix, row, col } = this.currentPiece;
     if (!this.hasCollision(matrix, row + 1, col)) {
       this.currentPiece.row = row + 1;
-      return { moved: true, locked: false, clearedLines: 0 };
+      return {
+        moved: true,
+        locked: false,
+        clearedLines: 0,
+        clearedRowIndices: [],
+        combo: this.combo,
+      };
     }
-    const clearedLines = this._lockAndAdvance();
-    return { moved: false, locked: true, clearedLines };
+    const lockResult = this._lockAndAdvance();
+    return { moved: false, locked: true, ...lockResult };
   }
 
   hardDrop() {
     if (this.status !== GAME_STATES.PLAYING || !this.currentPiece) {
-      return { distance: 0, locked: false, clearedLines: 0 };
+      return {
+        distance: 0,
+        locked: false,
+        clearedLines: 0,
+        clearedRowIndices: [],
+        combo: this.combo,
+      };
     }
     const ghost = this.getGhostPiece();
     const distance = ghost.row - this.currentPiece.row;
     this.currentPiece.row = ghost.row;
     this._addScore(distance * HARD_DROP_POINTS);
-    const clearedLines = this._lockAndAdvance();
-    return { distance, locked: true, clearedLines };
+    const lockResult = this._lockAndAdvance();
+    return { distance, locked: true, ...lockResult };
   }
 
   _clearFullLines() {
-    const remainingRows = this.board.filter((row) => row.some((cell) => cell === null));
-    const cleared = BOARD_ROWS - remainingRows.length;
+    const clearedRowIndices = [];
+    const remainingRows = [];
+    for (let r = 0; r < BOARD_ROWS; r += 1) {
+      if (this.board[r].every((cell) => cell !== null)) {
+        clearedRowIndices.push(r);
+      } else {
+        remainingRows.push(this.board[r]);
+      }
+    }
+    const cleared = clearedRowIndices.length;
     if (cleared > 0) {
       const emptyRows = Array.from({ length: cleared }, () => Array(BOARD_COLS).fill(null));
       this.board = [...emptyRows, ...remainingRows];
     }
-    return cleared;
+    return { cleared, clearedRowIndices };
   }
 
   _lockAndAdvance() {
@@ -290,20 +330,24 @@ export class TetrisEngine {
         const targetRow = row + r;
         const targetCol = col + c;
         if (targetRow < 0) {
+          this.combo = 0;
           this.status = GAME_STATES.GAMEOVER;
           this.currentPiece = null;
-          return 0;
+          return { clearedLines: 0, clearedRowIndices: [], combo: 0 };
         }
         this.board[targetRow][targetCol] = type;
       }
     }
 
-    const cleared = this._clearFullLines();
+    const { cleared, clearedRowIndices } = this._clearFullLines();
     if (cleared > 0) {
+      this.combo += 1;
       const basePoints = LINE_CLEAR_SCORES[cleared] || 0;
       this._addScore(basePoints * this.level);
       this.lines += cleared;
       this.level = Math.floor(this.lines / LINES_PER_LEVEL) + 1;
+    } else {
+      this.combo = 0;
     }
 
     const spawned = this._createPiece(this.nextPiece.type);
@@ -316,7 +360,11 @@ export class TetrisEngine {
       this.currentPiece = spawned;
     }
 
-    return cleared;
+    return {
+      clearedLines: cleared,
+      clearedRowIndices,
+      combo: this.combo,
+    };
   }
 
   getSnapshot() {

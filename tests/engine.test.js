@@ -390,6 +390,127 @@ describe('TetrisEngine - 暂停、继续、Game Over 与重开 (R-05, INV-03, IN
   });
 });
 
+describe('TetrisEngine - 消行元数据 clearedRowIndices 与 Combo 连击 (R-01, R-02, D-02, P1-02)', () => {
+  it('单次消除返回精确的 clearedRowIndices（含非连续行）并递增 combo', () => {
+    const engine = createControlledEngine();
+    // Fill row 17 and row 19 except col 9; leave row 18 incomplete
+    for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+      engine.board[17][c] = 'J';
+      engine.board[19][c] = 'L';
+    }
+    engine.board[18][0] = 'T';
+
+    engine.currentPiece = {
+      type: 'I',
+      matrix: [[1], [1], [1]],
+      row: 17,
+      col: 9,
+    };
+
+    const res1 = engine.softDrop();
+    assert.equal(res1.locked, true);
+    assert.equal(res1.clearedLines, 2);
+    assert.deepEqual(res1.clearedRowIndices, [17, 19]);
+    assert.equal(res1.combo, 1);
+
+    // Second consecutive clear increments combo to 2
+    for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+      engine.board[19][c] = 'S';
+    }
+    engine.currentPiece = {
+      type: 'I',
+      matrix: [[1]],
+      row: 19,
+      col: 9,
+    };
+    const res2 = engine.hardDrop();
+    assert.equal(res2.locked, true);
+    assert.equal(res2.clearedLines, 1);
+    assert.deepEqual(res2.clearedRowIndices, [19]);
+    assert.equal(res2.combo, 2);
+
+    // Lock without clearing resets combo to 0
+    engine.board = Array.from({ length: BOARD_ROWS }, () => Array(BOARD_COLS).fill(null));
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 18,
+      col: 4,
+    };
+    const res3 = engine.tick();
+    assert.equal(res3.locked, true);
+    assert.equal(res3.clearedLines, 0);
+    assert.deepEqual(res3.clearedRowIndices, []);
+    assert.equal(res3.combo, 0);
+  });
+
+  it('P1-02: 未锁定、非 PLAYING 态与早退 Game Over 均返回统一形状，重开重置 combo', () => {
+    const engine = new TetrisEngine();
+    // IDLE state
+    const idleSoft = engine.softDrop();
+    assert.deepEqual(idleSoft.clearedRowIndices, []);
+    assert.equal(idleSoft.combo, 0);
+    const idleTick = engine.tick();
+    assert.deepEqual(idleTick.clearedRowIndices, []);
+    assert.equal(idleTick.combo, 0);
+    const idleHard = engine.hardDrop();
+    assert.deepEqual(idleHard.clearedRowIndices, []);
+    assert.equal(idleHard.combo, 0);
+
+    // PLAYING: build combo = 1, then verify non-locking move keeps combo & empty clearedRowIndices
+    engine.start();
+    for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+      engine.board[19][c] = 'J';
+    }
+    engine.currentPiece = { type: 'I', matrix: [[1]], row: 19, col: 9 };
+    assert.equal(engine.softDrop().combo, 1);
+
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 0,
+      col: 4,
+    };
+    const moveRes = engine.softDrop();
+    assert.equal(moveRes.moved, true);
+    assert.equal(moveRes.locked, false);
+    assert.deepEqual(moveRes.clearedRowIndices, []);
+    assert.equal(moveRes.combo, 1);
+
+    const tickMoveRes = engine.tick();
+    assert.equal(tickMoveRes.moved, true);
+    assert.equal(tickMoveRes.locked, false);
+    assert.deepEqual(tickMoveRes.clearedRowIndices, []);
+    assert.equal(tickMoveRes.combo, 1);
+
+    // Early-exit Game Over (targetRow < 0) resets combo to 0
+    engine.currentPiece = {
+      type: 'O',
+      matrix: [[1]],
+      row: -1,
+      col: 4,
+    };
+    engine.board[0][4] = 'Z';
+    const earlyGameOver = engine.softDrop();
+    assert.equal(earlyGameOver.locked, true);
+    assert.equal(engine.status, GAME_STATES.GAMEOVER);
+    assert.equal(earlyGameOver.clearedLines, 0);
+    assert.deepEqual(earlyGameOver.clearedRowIndices, []);
+    assert.equal(earlyGameOver.combo, 0);
+
+    // Restart resets combo to 0
+    engine.start();
+    for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+      engine.board[19][c] = 'J';
+    }
+    engine.currentPiece = { type: 'I', matrix: [[1]], row: 19, col: 9 };
+    assert.equal(engine.softDrop().combo, 1);
+
+    engine.restart();
+    assert.equal(engine.combo, 0);
+  });
+});
+
 describe('Storage - localStorage 最高分持久化与异常降级 (R-06, D-05)', () => {
   it('正常读写有效最高分，非法值或异常静默降级为 0', () => {
     const map = new Map();
