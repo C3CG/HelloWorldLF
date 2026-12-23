@@ -3,7 +3,7 @@ schema: spec-driven
 # artifacts = proposal.md / specs/**/spec.md / design.md / tasks.md
 rules:
   proposal:
-    - "MUST 先读 openspec/guides/standards/PRD模板.md 与 openspec/specs/index.md；写明工单号、范围、非目标、影响面与已关闭的待确认项。"
+    - "MUST 先读 openspec/guides/standards/prd-template.md 与 openspec/specs/index.md；写明工单号、范围、非目标、影响面与已关闭的待确认项。"
   specs:
     - "MUST 用 ADDED / MODIFIED / REMOVED 写 delta，并为每条需求提供 WHEN/THEN 的 #### Scenario；实现细节放 design.md。"
   design:
