@@ -3,6 +3,7 @@
 | 能力 | 路径 | 概述 | 最近更新 |
 |---|---|---|---|
 | `tetris-sound-effects` | `openspec/specs/tetris-sound-effects/spec.md` | 俄罗斯方块纯前端 Web Audio API 8-bit 动作音效合成、55ms 移动节流、静音/`M` 快捷键与音量滑块控制及 `localStorage` 持久化 | 2026-12-23 |
+| `tetris-game` | `openspec/specs/tetris-game/spec.md` | 纯原生 HTML/CSS/ES6 Web 俄罗斯方块游戏（10×20 棋盘、7-bag 随机、墙踢、Ghost Piece、计分升级、最高分持久化与暗色双栏界面） | 2026-12-23 |
 
 最后刷新：2026-12-23
 
