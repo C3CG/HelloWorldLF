@@ -1,6 +1,6 @@
 {
   "tool": "gpd-rnd",
-  "specVersion": "4.0.0",
+  "specVersion": "4.1.0",
   "managed": {
     "guides/flow-guides/gpd-rnd-agent-flow.md": "245ee175f3a0e1e20baf1ecdb23e372b624dfcdbc3bc1b6b9fca34d4fe2f2e85",
     "guides/flow-guides/gpd-rnd-prd-product-guide.md": "21af807e5c356b900d14cdb3dc0c33c49b9f30e31f72d61f8f26e0049f3fe5bc",
@@ -24,8 +24,8 @@
   "seeds": [
     "changes/archive/index.md",
     "config.yaml",
-    "lite/README.md",
     "memory/README.md",
+    "minor-changes/README.md",
     "prds/README.md",
     "specs/index.md"
   ]
