@@ -2,5 +2,8 @@
 
 | 能力 | 路径 | 概述 | 最近更新 |
 |---|---|---|---|
+| `tetris-sound-effects` | `openspec/specs/tetris-sound-effects/spec.md` | 俄罗斯方块纯前端 Web Audio API 8-bit 动作音效合成、55ms 移动节流、静音/`M` 快捷键与音量滑块控制及 `localStorage` 持久化 | 2026-12-23 |
+
+最后刷新：2026-12-23
 
 > 归档 change 时将稳定的 specs delta 合并到本目录，并更新上表。
