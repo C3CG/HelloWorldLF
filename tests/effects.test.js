@@ -238,6 +238,24 @@ describe('LineClearEffectsEngine - 粒子上限、生命周期与降级 (R-04, I
     assert.ok(stats.particleCount <= MAX_EFFECT_PARTICLES);
     assert.equal(stats.hasActiveEffects, true);
   });
+
+  it('D-03: prevStatus 已为 GAMEOVER 时 dispatchLockEffects 不重复触发爆炸与回调', () => {
+    const fx = new LineClearEffectsEngine({ random: createDeterministicRng(0.3) });
+    let callbackCount = 0;
+
+    dispatchLockEffects(
+      fx,
+      { locked: true, clearedLines: 0, clearedRowIndices: [], combo: 0 },
+      { prevStatus: GAME_STATES.GAMEOVER, nextStatus: GAME_STATES.GAMEOVER },
+      () => {
+        callbackCount += 1;
+      }
+    );
+
+    assert.equal(callbackCount, 0);
+    assert.equal(fx.getStats().particleCount, 0);
+    assert.equal(fx.getStats().hasActiveEffects, false);
+  });
 });
 
 describe('LineClearEffectsEngine - Game Over 中心爆炸粒子特效 (AC-01, AC-03, AC-05)', () => {
@@ -386,5 +404,28 @@ describe('GameOverEffectsController - 震动时序、0.8s 延迟结算与中途�
 
     clock.advance(GAMEOVER_SETTLEMENT_DELAY_MS);
     assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: true });
+  });
+
+  it('INV-04: 震动播放中途动态开启 prefers-reduced-motion 立即停止震动并保持 0.8s 结算', () => {
+    const clock = createFakeClock();
+    const ctrl = new GameOverEffectsController({
+      shakeDurationMs: GAMEOVER_SHAKE_DURATION_MS,
+      settlementDelayMs: GAMEOVER_SETTLEMENT_DELAY_MS,
+      setTimeoutFn: clock.setTimeout,
+      clearTimeoutFn: clock.clearTimeout,
+    });
+
+    ctrl.trigger({ reducedMotion: false });
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: true, settled: false });
+    assert.equal(clock.pendingCount(), 2);
+
+    clock.advance(150);
+    ctrl.setReducedMotion(true);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: false });
+    assert.equal(clock.pendingCount(), 1);
+
+    clock.advance(GAMEOVER_SETTLEMENT_DELAY_MS - 150);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: true });
+    assert.equal(clock.pendingCount(), 0);
   });
 });

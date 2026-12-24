@@ -1,0 +1,7 @@
+{
+  "sensitivePatterns": [
+    "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+    "([aA][pP][iI][_-]?[kK][eE][yY]|[sS][eE][cC][rR][eE][tT]|[pP][aA][sS][sS][wW][oO][rR][dD]|[pP][aA][sS][sS][wW][dD]|[tT][oO][kK][eE][nN])\\s*[:=]\\s*[\"'][^\"']{8,}[\"']",
+    "\\b([gG][lL][oO][dD][oO][nN]|[gG][eE][rR][rR][iI][tT])\\.[a-zA-Z0-9.-]+"
+  ]
+}
