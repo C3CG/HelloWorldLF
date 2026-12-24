@@ -14,9 +14,12 @@
 
 | LOOP | 链路 |
 |---|---|
+| `gpd-rnd-l0-intake` | triage → run-l1（`gpd-rnd-l1-light`）或 run-standard（`gpd-rnd-l2-delivery`）→ archive（入口统一归档）；**需求唯一入口 / 项目默认 LOOP** |
 | `gpd-rnd-prd` | tier → req-review → prd-lock → handover → handover-review → handover-lock |
-| `gpd-rnd-l2-delivery` | propose → design-review → design-lock → implement → code-review → verify → accept → human-accept → archive |
-| `gpd-rnd-l1-light` | brief → implement → verify → accept |
+| `gpd-rnd-l2-delivery` | propose → design-review → design-lock → implement → code-review → verify → accept → human-accept（归档由入口 LOOP 执行） |
+| `gpd-rnd-l1-light` | propose → design-review → implement → verify → accept（归档由入口 LOOP 执行） |
+
+- 所有需求统一经 `gpd-rnd-l0-intake` 自动分级与路由；L1/L2 不再单独派发。入口 LOOP 的 L0 指编排层级，不是分级档位 L0（微改动在入口并入 L1）。
 
 ## 2. 产物与校验
 
