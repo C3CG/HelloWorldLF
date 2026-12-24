@@ -1,13 +1,23 @@
 # memory-current
 
-- **最近刷新**：2026-12-23
+- **最近刷新**：2026-12-24
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`（工单：`issue-1798080541470328238`）
   - `openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`（工单：`issue-1798016707100965886`）
   - `openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects`（工单：`issue-1798004555255390068`）
 
+## 历史周索引
+
+| 周次 | 周卡路径 | 摘要 |
+|---|---|---|
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
+
 ## 已验证可复用工程实践
 
-1. **纯前端 Canvas 2D 透明顶层特效解耦模式（`#effects-canvas`）**
+1. **Game Over 爆炸特效与集中式时序控制器（`GameOverEffectsController`）**
+   - 复用 `#effects-canvas` 透明顶层画布（Game Over 态抬升至 `z-index: 25` 且 `pointer-events: none`），由 `GameOverEffectsController` 集中托管 400ms 震动与 800ms 延迟结算计时器。
+   - 不变量：仅 `prevStatus !== GAMEOVER && nextStatus === GAMEOVER` 边沿单次触发；中途重开（按钮/`KeyR`）立即取消所有未到期计时器并清屏，杜绝幽灵结算弹窗；`prefers-reduced-motion: reduce` 下跳过粒子、冲击波与震动，保留大字与结算入口。
+2. **纯前端 Canvas 2D 透明顶层特效解耦模式（`#effects-canvas`）**
    - 在 `.board-stage` 叠加独立透明顶层画布（`pointer-events: none`、`z-index: 15`，状态弹窗 `.overlay` 显式 `z-index: 20`），按固定外延（`EFFECT_STAGE_PADDING = 32`）与主棋盘像素精确对齐，不拦截输入、不遮挡活动方块与弹窗。
    - 核心引擎（`src/engine.js`）仅返回结构化事件元数据（`clearedRowIndices`、`combo`），保持向后兼容且零渲染/音频依赖；独立 `LineClearEffectsEngine`（`src/effects.js`）纯 Canvas 2D 驱动烟花粒子、行高亮与浮字提示。
    - 性能与状态边界不变量：硬上限 `MAX_EFFECT_PARTICLES = 360`（超限按 FIFO 裁剪）；`PAUSED` 态跳过 `update(deltaMs)` 冻结画面；`GAMEOVER`/重开立即调用 `clear()` 清屏；监听 `prefers-reduced-motion: reduce` 降级为零烟花粒子。
