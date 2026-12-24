@@ -12,6 +12,11 @@ import {
   EFFECT_COMBO_RADIUS_STEP,
   EFFECT_LINE_CLEAR_LABELS,
   EFFECT_FIREWORK_TIERS,
+  GAMEOVER_SETTLEMENT_DELAY_MS,
+  GAMEOVER_SHAKE_DURATION_MS,
+  GAMEOVER_EXPLOSION_PARTICLES,
+  GAMEOVER_SHOCKWAVE_DURATION_MS,
+  GAMEOVER_EXPLOSION_PALETTE,
 } from './constants.js';
 
 const PARTICLE_GRAVITY = 210;
@@ -43,6 +48,7 @@ export class LineClearEffectsEngine {
     this._particles = [];
     this._flashes = [];
     this._texts = [];
+    this._shockwaves = [];
     this._dirty = false;
   }
 
@@ -57,8 +63,9 @@ export class LineClearEffectsEngine {
       return;
     }
     this.reducedMotion = next;
-    if (next && this._particles.length > 0) {
+    if (next && (this._particles.length > 0 || this._shockwaves.length > 0)) {
       this._particles.length = 0;
+      this._shockwaves.length = 0;
       this._dirty = true;
     }
   }
@@ -198,11 +205,76 @@ export class LineClearEffectsEngine {
     };
   }
 
+  triggerGameOverExplosion() {
+    this.clear();
+
+    if (this.reducedMotion || this.maxParticles <= 0) {
+      this._dirty = true;
+      return {
+        particlesSpawned: 0,
+        shockwaveSpawned: false,
+      };
+    }
+
+    const cx = this.padding + this.boardWidth / 2;
+    const cy = this.padding + this.boardHeight / 2;
+    const count = Math.min(GAMEOVER_EXPLOSION_PARTICLES, this.maxParticles);
+    const palette = GAMEOVER_EXPLOSION_PALETTE;
+
+    for (let i = 0; i < count; i += 1) {
+      const ring = i % 3; // 0: outer sparks, 1: mid burst, 2: core embers
+      const angle = ((Math.PI * 2 * i) / count) + (this._rand() - 0.5) * 0.24;
+      const baseSpeed =
+        ring === 0
+          ? 210 + this._rand() * 120
+          : ring === 1
+            ? 130 + this._rand() * 90
+            : 65 + this._rand() * 65;
+      const radius = ring === 2 ? 2.8 + this._rand() * 2.0 : 2.0 + this._rand() * 1.8;
+      const initialAlpha = 0.84 + this._rand() * 0.16;
+      const durationMs = 680 + this._rand() * 440;
+      const color = palette[Math.floor(this._rand() * palette.length)];
+
+      this._particles.push({
+        x: cx,
+        y: cy,
+        vx: Math.cos(angle) * baseSpeed,
+        vy: Math.sin(angle) * baseSpeed - 16,
+        radius,
+        color,
+        initialAlpha,
+        ageMs: 0,
+        durationMs,
+      });
+    }
+
+    this._shockwaves.push({
+      x: cx,
+      y: cy,
+      startRadius: 12,
+      endRadius: Math.max(this.boardWidth, this.boardHeight) * 0.48,
+      ageMs: 0,
+      durationMs: GAMEOVER_SHOCKWAVE_DURATION_MS,
+      color: '#fb7185',
+    });
+
+    if (this._particles.length > this.maxParticles) {
+      this._particles.splice(0, this._particles.length - this.maxParticles);
+    }
+
+    this._dirty = true;
+    return {
+      particlesSpawned: count,
+      shockwaveSpawned: true,
+    };
+  }
+
   hasActiveEffects() {
     return (
       this._particles.length > 0 ||
       this._flashes.length > 0 ||
-      this._texts.length > 0
+      this._texts.length > 0 ||
+      this._shockwaves.length > 0
     );
   }
 
@@ -256,6 +328,18 @@ export class LineClearEffectsEngine {
       this._texts.length = writeIdx;
     }
 
+    if (this._shockwaves.length > 0) {
+      let writeIdx = 0;
+      for (let i = 0; i < this._shockwaves.length; i += 1) {
+        const sw = this._shockwaves[i];
+        sw.ageMs += dt;
+        if (sw.ageMs >= sw.durationMs) continue;
+        this._shockwaves[writeIdx] = sw;
+        writeIdx += 1;
+      }
+      this._shockwaves.length = writeIdx;
+    }
+
     const stillActive = this.hasActiveEffects();
     const needsRender = stillActive || hadActive || this._dirty;
     this._dirty = false;
@@ -289,7 +373,27 @@ export class LineClearEffectsEngine {
       ctx.restore();
     }
 
-    // 2. Firework particles
+    // 2. Shockwave rings (Game Over radial pulse)
+    if (this._shockwaves.length > 0 && typeof ctx.stroke === 'function') {
+      ctx.save();
+      for (let i = 0; i < this._shockwaves.length; i += 1) {
+        const sw = this._shockwaves[i];
+        const progress = clamp(sw.ageMs / sw.durationMs, 0, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const radius = sw.startRadius + (sw.endRadius - sw.startRadius) * eased;
+        const alpha = 0.75 * Math.pow(1 - progress, 1.5);
+        if (alpha <= 0.01) continue;
+        ctx.globalAlpha = alpha;
+        ctx.strokeStyle = sw.color;
+        ctx.lineWidth = Math.max(1, 5 * (1 - progress));
+        ctx.beginPath();
+        ctx.arc(sw.x, sw.y, radius, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    // 3. Firework & explosion particles
     if (this._particles.length > 0) {
       ctx.save();
       for (let i = 0; i < this._particles.length; i += 1) {
@@ -343,6 +447,7 @@ export class LineClearEffectsEngine {
     this._particles.length = 0;
     this._flashes.length = 0;
     this._texts.length = 0;
+    this._shockwaves.length = 0;
     this._dirty = false;
   }
 
@@ -352,6 +457,99 @@ export class LineClearEffectsEngine {
       flashCount: this._flashes.length,
       textCount: this._texts.length,
       hasActiveEffects: this.hasActiveEffects(),
+    };
+  }
+}
+
+export class GameOverEffectsController {
+  constructor({
+    shakeDurationMs = GAMEOVER_SHAKE_DURATION_MS,
+    settlementDelayMs = GAMEOVER_SETTLEMENT_DELAY_MS,
+    setTimeoutFn = globalThis.setTimeout.bind(globalThis),
+    clearTimeoutFn = globalThis.clearTimeout.bind(globalThis),
+    onStateChange = null,
+  } = {}) {
+    this.shakeDurationMs = Math.max(0, shakeDurationMs);
+    this.settlementDelayMs = Math.max(0, settlementDelayMs);
+    this._setTimeout = setTimeoutFn;
+    this._clearTimeout = clearTimeoutFn;
+    this._onStateChange = typeof onStateChange === 'function' ? onStateChange : null;
+
+    this._active = false;
+    this._shaking = false;
+    this._settled = false;
+    this._shakeTimerId = null;
+    this._settlementTimerId = null;
+  }
+
+  _clearTimers() {
+    if (this._shakeTimerId !== null) {
+      this._clearTimeout(this._shakeTimerId);
+      this._shakeTimerId = null;
+    }
+    if (this._settlementTimerId !== null) {
+      this._clearTimeout(this._settlementTimerId);
+      this._settlementTimerId = null;
+    }
+  }
+
+  _emit() {
+    if (this._onStateChange) {
+      this._onStateChange(this.getState());
+    }
+  }
+
+  trigger({ reducedMotion = false } = {}) {
+    this._clearTimers();
+    this._active = true;
+    this._shaking = !reducedMotion && this.shakeDurationMs > 0;
+    this._settled = false;
+    this._emit();
+
+    if (this._shaking) {
+      this._shakeTimerId = this._setTimeout(() => {
+        this._shakeTimerId = null;
+        if (!this._active) return;
+        this._shaking = false;
+        this._emit();
+      }, this.shakeDurationMs);
+    }
+
+    this._settlementTimerId = this._setTimeout(() => {
+      this._settlementTimerId = null;
+      if (!this._active) return;
+      this._settled = true;
+      this._emit();
+    }, this.settlementDelayMs);
+  }
+
+  setReducedMotion(enabled) {
+    if (enabled && this._shaking) {
+      if (this._shakeTimerId !== null) {
+        this._clearTimeout(this._shakeTimerId);
+        this._shakeTimerId = null;
+      }
+      this._shaking = false;
+      this._emit();
+    }
+  }
+
+  reset() {
+    this._clearTimers();
+    const changed = this._active || this._shaking || this._settled;
+    this._active = false;
+    this._shaking = false;
+    this._settled = false;
+    if (changed) {
+      this._emit();
+    }
+  }
+
+  getState() {
+    return {
+      active: this._active,
+      shaking: this._shaking,
+      settled: this._settled,
     };
   }
 }

@@ -152,3 +152,16 @@ export const EFFECT_FIREWORK_TIERS = Object.freeze({
     ]),
   }),
 });
+
+export const GAMEOVER_SETTLEMENT_DELAY_MS = 800;
+export const GAMEOVER_SHAKE_DURATION_MS = 400;
+export const GAMEOVER_EXPLOSION_PARTICLES = 96;
+export const GAMEOVER_SHOCKWAVE_DURATION_MS = 420;
+export const GAMEOVER_EXPLOSION_PALETTE = Object.freeze([
+  '#f43f5e',
+  '#fb7185',
+  '#fb923c',
+  '#facc15',
+  '#fef08a',
+  '#ffffff',
+]);
