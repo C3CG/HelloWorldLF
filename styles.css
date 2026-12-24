@@ -71,6 +71,10 @@ body {
   z-index: 15;
 }
 
+.board-stage.is-gameover .effects-canvas {
+  z-index: 25;
+}
+
 /* Overlays for Idle / Paused / Game Over */
 .overlay {
   position: absolute;
@@ -97,8 +101,107 @@ body {
   letter-spacing: 0.04em;
 }
 
-.overlay.gameover h2 {
-  color: var(--danger);
+.overlay.gameover {
+  background: radial-gradient(circle at 50% 42%, rgba(244, 63, 94, 0.2), rgba(9, 14, 26, 0.88) 72%);
+  gap: 18px;
+}
+
+.overlay.gameover .gameover-title {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #ff4d6d;
+  text-shadow:
+    0 0 18px rgba(244, 63, 94, 0.75),
+    0 0 40px rgba(251, 146, 60, 0.45),
+    0 4px 12px rgba(0, 0, 0, 0.65);
+  will-change: transform, opacity;
+}
+
+.overlay.gameover.visible .gameover-title {
+  animation: gameover-pop-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.gameover-settlement {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(14px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 260ms;
+}
+
+.overlay.gameover.is-settled .gameover-settlement {
+  opacity: 1;
+  transform: translateY(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 260ms ease, transform 260ms cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0s;
+}
+
+.game-shell.is-shaking {
+  animation: gameover-shake 400ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  will-change: transform;
+}
+
+@keyframes gameover-pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.18);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.18);
+  }
+  78% {
+    transform: scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gameover-shake {
+  0%, 100% {
+    transform: translate3d(0, 0, 0);
+  }
+  12% {
+    transform: translate3d(-7px, -4px, 0);
+  }
+  26% {
+    transform: translate3d(7px, 4px, 0);
+  }
+  42% {
+    transform: translate3d(-5px, 3px, 0);
+  }
+  58% {
+    transform: translate3d(5px, -3px, 0);
+  }
+  74% {
+    transform: translate3d(-3px, 2px, 0);
+  }
+  88% {
+    transform: translate3d(2px, -1px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .overlay.gameover.visible .gameover-title,
+  .game-shell.is-shaking {
+    animation: none;
+  }
+
+  .gameover-settlement,
+  .overlay.gameover.is-settled .gameover-settlement {
+    transform: none;
+    transition: opacity 120ms ease;
+  }
 }
 
 .overlay p {

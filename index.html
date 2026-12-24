@@ -38,10 +38,12 @@
       </div>
 
       <div class="overlay gameover" id="overlay-gameover" role="dialog" aria-modal="false" aria-label="游戏结束">
-        <h2>GAME OVER</h2>
-        <div class="final-score" id="final-score">0</div>
-        <p id="final-summary">历史最高分：0 · 本局消除 0 行</p>
-        <button class="btn btn-primary overlay-btn" id="btn-gameover-restart" type="button">再来一局 (R)</button>
+        <h2 class="gameover-title" id="gameover-title">GAME OVER</h2>
+        <div class="gameover-settlement" id="gameover-settlement" aria-hidden="true">
+          <div class="final-score" id="final-score">0</div>
+          <p id="final-summary">历史最高分：0 · 本局消除 0 行</p>
+          <button class="btn btn-primary overlay-btn" id="btn-gameover-restart" type="button">重新开始</button>
+        </div>
       </div>
     </section>
 

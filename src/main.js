@@ -5,7 +5,7 @@ import {
 } from './constants.js';
 import { TetrisEngine } from './engine.js';
 import { TetrisRenderer } from './renderer.js';
-import { LineClearEffectsEngine } from './effects.js';
+import { LineClearEffectsEngine, GameOverEffectsController } from './effects.js';
 import {
   loadHighScore,
   saveHighScore,
@@ -64,16 +64,23 @@ export function dispatchLockSound(
 }
 
 /**
- * Dispatches visual line-clear effects with P1-02 priority:
- * 1. Entering GAMEOVER -> clear all active effects & canvas, do not spawn new fireworks
+ * Dispatches visual effects with priority:
+ * 1. Entering GAMEOVER -> clear residual line-clear effects & trigger Game Over explosion
  * 2. Line clear -> trigger fireworks, row flash & floating text
  */
-export function dispatchLockEffects(effectsEngine, res, { nextStatus }, onClear) {
+export function dispatchLockEffects(
+  effectsEngine,
+  res,
+  { prevStatus, nextStatus },
+  onGameOver
+) {
   if (!effectsEngine) return;
   if (nextStatus === GAME_STATES.GAMEOVER) {
-    effectsEngine.clear();
-    if (typeof onClear === 'function') {
-      onClear();
+    if (prevStatus !== GAME_STATES.GAMEOVER) {
+      effectsEngine.triggerGameOverExplosion();
+      if (typeof onGameOver === 'function') {
+        onGameOver();
+      }
     }
     return;
   }
@@ -99,6 +106,8 @@ function setupEffectsCanvas(canvas, logicalWidth, logicalHeight) {
 }
 
 function initGame() {
+  const gameShell = document.querySelector('.game-shell');
+  const boardStage = document.querySelector('.board-stage');
   const boardCanvas = document.getElementById('board-canvas');
   const effectsCanvas = document.getElementById('effects-canvas');
   const nextCanvas = document.getElementById('next-canvas');
@@ -111,6 +120,7 @@ function initGame() {
   const overlayIdle = document.getElementById('overlay-idle');
   const overlayPaused = document.getElementById('overlay-paused');
   const overlayGameover = document.getElementById('overlay-gameover');
+  const gameoverSettlement = document.getElementById('gameover-settlement');
   const finalScoreEl = document.getElementById('final-score');
   const finalSummaryEl = document.getElementById('final-summary');
 
@@ -161,9 +171,33 @@ function initGame() {
     renderEffects();
   }
 
+  function applyGameOverFxState({ active, shaking, settled }) {
+    if (boardStage) {
+      boardStage.classList.toggle('is-gameover', active);
+    }
+    if (gameShell) {
+      gameShell.classList.toggle('is-shaking', shaking);
+    }
+    overlayGameover.classList.toggle('is-settled', settled);
+    if (gameoverSettlement) {
+      gameoverSettlement.setAttribute('aria-hidden', String(!settled));
+    }
+  }
+
+  const gameOverController = new GameOverEffectsController({
+    onStateChange: applyGameOverFxState,
+  });
+
+  function handleGameOverEffects() {
+    gameOverController.trigger({ reducedMotion: effectsEngine.reducedMotion });
+    renderEffects();
+  }
+
   if (reducedMotionQuery && typeof reducedMotionQuery.addEventListener === 'function') {
     reducedMotionQuery.addEventListener('change', (event) => {
-      effectsEngine.setReducedMotion(Boolean(event.matches));
+      const enabled = Boolean(event.matches);
+      effectsEngine.setReducedMotion(enabled);
+      gameOverController.setReducedMotion(enabled);
       renderEffects();
     });
   }
@@ -246,6 +280,7 @@ function initGame() {
 
   function startOrRestart() {
     soundEngine.unlock();
+    gameOverController.reset();
     clearEffects();
     engine.restart();
     dropAccumulator = 0;
@@ -310,7 +345,12 @@ function initGame() {
             },
             { isHardDrop: false }
           );
-          dispatchLockEffects(effectsEngine, res, { nextStatus: engine.status }, renderEffects);
+          dispatchLockEffects(
+            effectsEngine,
+            res,
+            { prevStatus, nextStatus: engine.status },
+            handleGameOverEffects
+          );
           if (res.clearedLines > 0 && engine.status === GAME_STATES.PLAYING) {
             renderEffects();
           }
@@ -344,7 +384,12 @@ function initGame() {
             },
             { isHardDrop: true }
           );
-          dispatchLockEffects(effectsEngine, res, { nextStatus: engine.status }, renderEffects);
+          dispatchLockEffects(
+            effectsEngine,
+            res,
+            { prevStatus, nextStatus: engine.status },
+            handleGameOverEffects
+          );
           if (res.clearedLines > 0 && engine.status === GAME_STATES.PLAYING) {
             renderEffects();
           }
@@ -422,16 +467,25 @@ function initGame() {
             },
             { isHardDrop: false }
           );
-          dispatchLockEffects(effectsEngine, res, { nextStatus: engine.status }, renderEffects);
+          dispatchLockEffects(
+            effectsEngine,
+            res,
+            { prevStatus, nextStatus: engine.status },
+            handleGameOverEffects
+          );
         }
         updated = true;
       }
       if (updated) {
         syncUi();
       }
-      if (engine.status === GAME_STATES.PLAYING && effectsEngine.update(delta)) {
-        renderEffects();
-      }
+    }
+
+    if (
+      (engine.status === GAME_STATES.PLAYING || engine.status === GAME_STATES.GAMEOVER) &&
+      effectsEngine.update(delta)
+    ) {
+      renderEffects();
     }
 
     window.requestAnimationFrame(frame);

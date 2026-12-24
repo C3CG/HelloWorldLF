@@ -6,8 +6,10 @@ import {
   MAX_EFFECT_PARTICLES,
   EFFECT_STAGE_PADDING,
   EFFECT_FIREWORK_TIERS,
+  GAMEOVER_SHAKE_DURATION_MS,
+  GAMEOVER_SETTLEMENT_DELAY_MS,
 } from '../src/constants.js';
-import { LineClearEffectsEngine } from '../src/effects.js';
+import { LineClearEffectsEngine, GameOverEffectsController } from '../src/effects.js';
 import { dispatchLockEffects } from '../src/main.js';
 
 function createDeterministicRng(seed = 0.37) {
@@ -43,6 +45,9 @@ function createMockCanvasContext() {
     },
     fill() {
       ops.push({ op: 'fill', fillStyle: this.fillStyle, alpha: this.globalAlpha });
+    },
+    stroke() {
+      ops.push({ op: 'stroke', strokeStyle: this.strokeStyle, lineWidth: this.lineWidth, alpha: this.globalAlpha });
     },
     strokeText(text, x, y) {
       ops.push({ op: 'strokeText', text, x, y, alpha: this.globalAlpha });
@@ -209,23 +214,177 @@ describe('LineClearEffectsEngine - 粒子上限、生命周期与降级 (R-04, I
     assert.equal(fx.getStats().particleCount, 0);
   });
 
-  it('P1-02: dispatchLockEffects 在进入 GAMEOVER 时仅清屏不触发新烟花', () => {
+  it('P1-02 / AC-01: dispatchLockEffects 在进入 GAMEOVER 时清空残留消行特效并触发 Game Over 爆炸粒子', () => {
     const fx = new LineClearEffectsEngine({ random: createDeterministicRng(0.3) });
     fx.triggerLineClear({ clearedLines: 2, clearedRowIndices: [18, 19], combo: 1 });
-    assert.ok(fx.getStats().hasActiveEffects);
+    assert.equal(fx.getStats().flashCount, 2);
+    assert.equal(fx.getStats().textCount, 1);
 
-    let clearedCallbackCount = 0;
+    let callbackCount = 0;
     dispatchLockEffects(
       fx,
       { locked: true, clearedLines: 4, clearedRowIndices: [16, 17, 18, 19], combo: 2 },
-      { nextStatus: GAME_STATES.GAMEOVER },
+      { prevStatus: GAME_STATES.PLAYING, nextStatus: GAME_STATES.GAMEOVER },
       () => {
-        clearedCallbackCount += 1;
+        callbackCount += 1;
       }
     );
 
-    assert.equal(clearedCallbackCount, 1);
+    assert.equal(callbackCount, 1);
+    const stats = fx.getStats();
+    assert.equal(stats.flashCount, 0);
+    assert.equal(stats.textCount, 0);
+    assert.ok(stats.particleCount > 0);
+    assert.ok(stats.particleCount <= MAX_EFFECT_PARTICLES);
+    assert.equal(stats.hasActiveEffects, true);
+  });
+});
+
+describe('LineClearEffectsEngine - Game Over 中心爆炸粒子特效 (AC-01, AC-03, AC-05)', () => {
+  it('AC-01/AC-03: triggerGameOverExplosion 清空消行残留、从棋盘中心四散炸开并在时间推进后自然消散', () => {
+    const fx = new LineClearEffectsEngine({
+      boardWidth: 280,
+      boardHeight: 560,
+      padding: EFFECT_STAGE_PADDING,
+      maxParticles: MAX_EFFECT_PARTICLES,
+      random: createDeterministicRng(0.42),
+    });
+
+    fx.triggerLineClear({ clearedLines: 3, clearedRowIndices: [17, 18, 19], combo: 2 });
+    const meta = fx.triggerGameOverExplosion();
+
+    assert.ok(meta.particlesSpawned > 0);
+    assert.equal(meta.shockwaveSpawned, true);
+    const stats = fx.getStats();
+    assert.equal(stats.flashCount, 0);
+    assert.equal(stats.textCount, 0);
+    assert.equal(stats.particleCount, meta.particlesSpawned);
+    assert.ok(stats.particleCount <= MAX_EFFECT_PARTICLES);
+
+    const ctx = createMockCanvasContext();
+    fx.render(ctx);
+    assert.ok(ctx.ops.some((o) => o.op === 'arc'));
+
+    // 自然消散后停止占用渲染开销
+    for (let i = 0; i < 30; i += 1) {
+      fx.update(100);
+    }
     assert.equal(fx.getStats().hasActiveEffects, false);
-    assert.equal(fx.getStats().particleCount, 0);
+    assert.equal(fx.update(16), false);
+  });
+
+  it('AC-05: prefers-reduced-motion 开启时 Game Over 不生成爆炸粒子与冲击波', () => {
+    const fx = new LineClearEffectsEngine({
+      reducedMotion: true,
+      random: createDeterministicRng(0.42),
+    });
+    const meta = fx.triggerGameOverExplosion();
+    assert.equal(meta.particlesSpawned, 0);
+    assert.equal(meta.shockwaveSpawned, false);
+    assert.equal(fx.getStats().hasActiveEffects, false);
+  });
+});
+
+describe('GameOverEffectsController - 震动时序、0.8s 延迟结算与中途重开清理 (AC-01, AC-02, AC-04, AC-05)', () => {
+  function createFakeClock() {
+    let now = 0;
+    let nextId = 1;
+    const timers = new Map();
+    return {
+      setTimeout(fn, delay) {
+        const id = nextId;
+        nextId += 1;
+        timers.set(id, { fn, runAt: now + delay });
+        return id;
+      },
+      clearTimeout(id) {
+        timers.delete(id);
+      },
+      advance(ms) {
+        now += ms;
+        const due = [...timers.entries()]
+          .filter(([, t]) => t.runAt <= now)
+          .sort((a, b) => a[1].runAt - b[1].runAt);
+        for (const [id, timer] of due) {
+          if (timers.has(id)) {
+            timers.delete(id);
+            timer.fn();
+          }
+        }
+      },
+      pendingCount() {
+        return timers.size;
+      },
+    };
+  }
+
+  it('AC-01/AC-02: 结束瞬间触发震动，约 0.4s 震动复位，约 0.8s 显示结算信息', () => {
+    const clock = createFakeClock();
+    const snapshots = [];
+    const ctrl = new GameOverEffectsController({
+      shakeDurationMs: GAMEOVER_SHAKE_DURATION_MS,
+      settlementDelayMs: GAMEOVER_SETTLEMENT_DELAY_MS,
+      setTimeoutFn: clock.setTimeout,
+      clearTimeoutFn: clock.clearTimeout,
+      onStateChange: (s) => snapshots.push({ ...s }),
+    });
+
+    ctrl.trigger({ reducedMotion: false });
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: true, settled: false });
+
+    clock.advance(GAMEOVER_SHAKE_DURATION_MS);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: false });
+
+    clock.advance(GAMEOVER_SETTLEMENT_DELAY_MS - GAMEOVER_SHAKE_DURATION_MS);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: true });
+    assert.equal(clock.pendingCount(), 0);
+    assert.equal(snapshots.length, 3);
+  });
+
+  it('AC-04 (反例 1): 特效播放中途（0.3s）重开立即清空状态并取消 0.8s 计时器，后续不再误弹结算', () => {
+    const clock = createFakeClock();
+    const ctrl = new GameOverEffectsController({
+      shakeDurationMs: GAMEOVER_SHAKE_DURATION_MS,
+      settlementDelayMs: GAMEOVER_SETTLEMENT_DELAY_MS,
+      setTimeoutFn: clock.setTimeout,
+      clearTimeoutFn: clock.clearTimeout,
+    });
+
+    ctrl.trigger({ reducedMotion: false });
+    clock.advance(300);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: true, settled: false });
+
+    // 中途重开
+    ctrl.reset();
+    assert.deepEqual(ctrl.getState(), { active: false, shaking: false, settled: false });
+    assert.equal(clock.pendingCount(), 0);
+
+    // 继续推进超过原 0.8s 到期时间，不得误弹出结算
+    clock.advance(1000);
+    assert.deepEqual(ctrl.getState(), { active: false, shaking: false, settled: false });
+
+    // 连续第二次“结束 -> 重开”表现一致
+    ctrl.trigger({ reducedMotion: false });
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: true, settled: false });
+    clock.advance(GAMEOVER_SETTLEMENT_DELAY_MS);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: true });
+    ctrl.reset();
+    assert.deepEqual(ctrl.getState(), { active: false, shaking: false, settled: false });
+  });
+
+  it('AC-05: prefers-reduced-motion 开启时跳过屏幕震动，但仍正常展示 GAME OVER 与结算入口', () => {
+    const clock = createFakeClock();
+    const ctrl = new GameOverEffectsController({
+      shakeDurationMs: GAMEOVER_SHAKE_DURATION_MS,
+      settlementDelayMs: GAMEOVER_SETTLEMENT_DELAY_MS,
+      setTimeoutFn: clock.setTimeout,
+      clearTimeoutFn: clock.clearTimeout,
+    });
+
+    ctrl.trigger({ reducedMotion: true });
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: false });
+
+    clock.advance(GAMEOVER_SETTLEMENT_DELAY_MS);
+    assert.deepEqual(ctrl.getState(), { active: true, shaking: false, settled: true });
   });
 });
