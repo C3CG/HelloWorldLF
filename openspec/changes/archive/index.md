@@ -2,6 +2,7 @@
 
 | change-id | 分级 | 归档日期 | MR | 结论 |
 |---|---|---|---|---|
+| `2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up` | L1 | 2026-12-24 | - | 已归档（Verify PASS，单测 48/48 含 6 条新增 👍 点赞气泡单测，`gpd-rnd archive-check` PASS，人工验收通过） |
 | `2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects` | L1 | 2026-12-24 | - | 已归档（Verify PASS，单测 42/42、Playwright 桌面 Chromium E2E + 4 截图视觉核验通过，`gpd-rnd archive-check` PASS，人工验收通过） |
 | `2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects` | L1 | 2026-12-23 | - | 已归档（Verify PASS，单测 35/35、Playwright E2E + 5 截图视觉核验通过，Accept COMPLETE 12/12，人工验收通过） |
 | `2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects` | L1 | 2026-12-23 | - | 已归档（Verify PASS，单测 26/26、E2E 16/16，Accept COMPLETE 16/16，人工验收通过） |

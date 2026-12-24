@@ -2,6 +2,7 @@
 
 - **最近刷新**：2026-12-24
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`（工单：`issue-1798096110919959071`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`（工单：`issue-1798080541470328238`）
   - `openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`（工单：`issue-1798016707100965886`）
   - `openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects`（工单：`issue-1798004555255390068`）
@@ -10,7 +11,7 @@
 
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
-| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
 
 ## 已验证可复用工程实践
 
