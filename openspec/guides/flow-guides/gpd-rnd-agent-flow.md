@@ -20,7 +20,7 @@
 | `gpd-rnd-l1-light` | propose → design-review → implement → verify → accept（归档由入口 LOOP 执行） |
 
 - 所有需求统一经 `gpd-rnd-l0-intake` 自动分级与路由；L1/L2 不再单独派发。入口 LOOP 的 L0 指编排层级，不是分级档位 L0（微改动在入口并入 L1）。
-- 人为选定路由优先：在需求描述中单独一行写 `路由：L1`（兼容 `Route: L1` / `gpd-route: l1`，取值 L1/L2/L3），triage 按人工路由执行并记录路由来源与冲突风险；未写或值无效时按 `gpd-rnd-tiering` 自动评估（L1 → route=l1，L2/L3 → 默认标准分支）。
+- 人为选定路由优先：在需求描述中单独一行写 `路由：L1`（兼容 `Route: L1` / `gpd-route: l1`，取值 L1/L2/L3），triage 直接按人工路由执行（不做 8 维观察与硬触发评估，仅记录路由来源与人工指令原文）；未写或值无效时按 `gpd-rnd-tiering` 做 8 维评估并写 `intake-triage.md`（L1 → route=l1，L2/L3 → 默认标准分支）。
 
 ## 2. 产物与校验
 
