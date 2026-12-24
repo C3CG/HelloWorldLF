@@ -8,6 +8,9 @@ import {
   EFFECT_REDUCED_FLASH_ALPHA,
   EFFECT_TEXT_DURATION_MS,
   EFFECT_REDUCED_TEXT_DURATION_MS,
+  EFFECT_THUMBS_UP_DURATION_MS,
+  EFFECT_REDUCED_THUMBS_UP_DURATION_MS,
+  EFFECT_THUMBS_UP_ICON,
   EFFECT_COMBO_MAX_BONUS_BURSTS,
   EFFECT_COMBO_RADIUS_STEP,
   EFFECT_LINE_CLEAR_LABELS,
@@ -48,6 +51,7 @@ export class LineClearEffectsEngine {
     this._particles = [];
     this._flashes = [];
     this._texts = [];
+    this._thumbsUps = [];
     this._shockwaves = [];
     this._dirty = false;
   }
@@ -78,6 +82,7 @@ export class LineClearEffectsEngine {
         particlesSpawned: 0,
         flashCount: 0,
         textSpawned: false,
+        thumbsUpSpawned: false,
       };
     }
 
@@ -130,6 +135,26 @@ export class LineClearEffectsEngine {
       color: tierKey >= 4 ? '#facc15' : '#e0f2fe',
       isTetris: tierKey >= 4,
       maxAlpha: this.reducedMotion ? 0.78 : 0.92,
+    });
+
+    // 2.5. Thumbs-up reaction badge above the cleared rows
+    const thumbsUpY = clamp(
+      anchorY - (tierKey >= 4 ? 34 : 28),
+      this.padding + 64,
+      this.padding + this.boardHeight - 54
+    );
+    this._thumbsUps.push({
+      x: this.padding + this.boardWidth / 2,
+      y: thumbsUpY,
+      icon: EFFECT_THUMBS_UP_ICON,
+      ageMs: 0,
+      durationMs: this.reducedMotion
+        ? EFFECT_REDUCED_THUMBS_UP_DURATION_MS
+        : EFFECT_THUMBS_UP_DURATION_MS,
+      driftY: this.reducedMotion ? 0 : -34,
+      baseSize: tierKey >= 4 ? 30 : 24,
+      maxAlpha: this.reducedMotion ? 0.8 : 0.96,
+      reducedMotion: this.reducedMotion,
     });
 
     // 3. Firework particle bursts (skipped when reducedMotion is active)
@@ -202,6 +227,7 @@ export class LineClearEffectsEngine {
       particlesSpawned,
       flashCount: validRows.length,
       textSpawned: true,
+      thumbsUpSpawned: true,
     };
   }
 
@@ -274,6 +300,7 @@ export class LineClearEffectsEngine {
       this._particles.length > 0 ||
       this._flashes.length > 0 ||
       this._texts.length > 0 ||
+      this._thumbsUps.length > 0 ||
       this._shockwaves.length > 0
     );
   }
@@ -326,6 +353,18 @@ export class LineClearEffectsEngine {
         writeIdx += 1;
       }
       this._texts.length = writeIdx;
+    }
+
+    if (this._thumbsUps.length > 0) {
+      let writeIdx = 0;
+      for (let i = 0; i < this._thumbsUps.length; i += 1) {
+        const item = this._thumbsUps[i];
+        item.ageMs += dt;
+        if (item.ageMs >= item.durationMs) continue;
+        this._thumbsUps[writeIdx] = item;
+        writeIdx += 1;
+      }
+      this._thumbsUps.length = writeIdx;
     }
 
     if (this._shockwaves.length > 0) {
@@ -441,12 +480,39 @@ export class LineClearEffectsEngine {
       }
       ctx.restore();
     }
+
+    // 4. Thumbs-up reaction badges
+    if (this._thumbsUps.length > 0) {
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      for (let i = 0; i < this._thumbsUps.length; i += 1) {
+        const item = this._thumbsUps[i];
+        const progress = clamp(item.ageMs / item.durationMs, 0, 1);
+        const alpha = item.maxAlpha * (1 - Math.pow(progress, 1.5));
+        if (alpha <= 0.01) continue;
+        const popScale = item.reducedMotion
+          ? 1
+          : progress < 0.2
+            ? 0.75 + (progress / 0.2) * 0.45
+            : 1.2 - Math.min((progress - 0.2) / 0.25, 1) * 0.2;
+        const fontSize = Math.round(item.baseSize * popScale);
+        const y = item.y + item.driftY * progress;
+
+        ctx.globalAlpha = alpha;
+        ctx.font = `700 ${fontSize}px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif`;
+        ctx.fillStyle = '#facc15';
+        ctx.fillText(item.icon, item.x, y);
+      }
+      ctx.restore();
+    }
   }
 
   clear() {
     this._particles.length = 0;
     this._flashes.length = 0;
     this._texts.length = 0;
+    this._thumbsUps.length = 0;
     this._shockwaves.length = 0;
     this._dirty = false;
   }
@@ -456,6 +522,7 @@ export class LineClearEffectsEngine {
       particleCount: this._particles.length,
       flashCount: this._flashes.length,
       textCount: this._texts.length,
+      thumbsUpCount: this._thumbsUps.length,
       hasActiveEffects: this.hasActiveEffects(),
     };
   }
