@@ -129,8 +129,36 @@ describe('LineClearEffectsEngine - 行高亮、浮字提示与渲染 (R-02)', ()
     const textOps = ctx.ops.filter((o) => o.op === 'fillText');
     assert.ok(textOps.some((o) => o.text === 'TETRIS!'));
     assert.ok(textOps.some((o) => o.text === 'COMBO x3'));
+    assert.ok(textOps.some((o) => o.text === '👍'));
     assert.ok(ctx.ops.some((o) => o.op === 'fillRect'));
     assert.ok(ctx.ops.some((o) => o.op === 'arc'));
+  });
+
+  it('消除整行时触发点赞（👍）特效，随时间自然消散并在 Game Over 时清空', () => {
+    const fx = new LineClearEffectsEngine({ random: createDeterministicRng(0.5) });
+    const emptyMeta = fx.triggerLineClear({ clearedLines: 0, clearedRowIndices: [], combo: 0 });
+    assert.equal(emptyMeta.thumbsUpSpawned, false);
+    assert.equal(fx.getStats().thumbsUpCount, 0);
+
+    const meta = fx.triggerLineClear({ clearedLines: 1, clearedRowIndices: [19], combo: 1 });
+    assert.equal(meta.thumbsUpSpawned, true);
+    assert.equal(fx.getStats().thumbsUpCount, 1);
+
+    const ctx = createMockCanvasContext();
+    fx.render(ctx);
+    assert.ok(ctx.ops.some((o) => o.op === 'fillText' && o.text === '👍'));
+
+    // 自然消散
+    for (let i = 0; i < 15; i += 1) {
+      fx.update(100);
+    }
+    assert.equal(fx.getStats().thumbsUpCount, 0);
+
+    // Game Over 清空残留点赞特效
+    fx.triggerLineClear({ clearedLines: 2, clearedRowIndices: [18, 19], combo: 1 });
+    assert.equal(fx.getStats().thumbsUpCount, 1);
+    fx.triggerGameOverExplosion();
+    assert.equal(fx.getStats().thumbsUpCount, 0);
   });
 });
 
@@ -172,6 +200,7 @@ describe('LineClearEffectsEngine - 粒子上限、生命周期与降级 (R-04, I
       particleCount: 0,
       flashCount: 0,
       textCount: 0,
+      thumbsUpCount: 0,
       hasActiveEffects: false,
     });
 
