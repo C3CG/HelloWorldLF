@@ -4,7 +4,7 @@
 
 | 角色（LoopForge Agent） | 职责 |
 |---|---|
-| `gpd-rnd-pm` | 产品经理：PRD 起草与修订、反交底评审、分级与归档整理 |
+| `gpd-rnd-pm` | 产品经理：PRD 起草与修订、反交底评审、分级与 PRD 整理 |
 | `gpd-rnd-sa` | 技术负责人：需求评审、反交底、提案/设计/tasks、归档 |
 | `gpd-rnd-dev` | 全栈工程师：按冻结设计实现 |
 | `gpd-rnd-cr` | 代码评审：对齐 specs/design 审 diff |
