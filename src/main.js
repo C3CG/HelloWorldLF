@@ -97,6 +97,7 @@ export function dispatchLockEffects(
       clearedLines: res.clearedLines,
       clearedRowIndices: res.clearedRowIndices || [],
       combo: res.combo || 0,
+      lineClearScore: res.lineClearScore,
     });
   }
 }

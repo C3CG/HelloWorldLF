@@ -2,6 +2,7 @@
 
 - **最近刷新**：2026-12-25
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`（工单：`issue-1798188940308111227`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`（工单：`issue-1798164338915490642`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`（工单：`issue-1798096110919959071`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`（工单：`issue-1798080541470328238`）
@@ -12,7 +13,7 @@
 
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
-| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 本地 Top 5 排行榜与破纪录基线判定归档、消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 消行浮字展示本次得分归档、本地 Top 5 排行榜与破纪录基线判定归档、消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
 
 ## 已验证可复用工程实践
 
@@ -38,3 +39,6 @@
    - `localStorage` 读写统一收口到 `src/storage.js`（`loadAudioPrefs` / `saveAudioPrefs`），对非法 JSON、越界音量或存储异常静默回退默认值。
 4. **工具链备忘**
    - 沙箱内置 `hf-rnd archive-check` 在 Node 22 下因配置正则含 `(?i)` 会触发 `SyntaxError`；归档前需逐项核对 `tasks.md` 勾选、`openspec validate <id> --strict`、`verify-notes.md`、`acceptance-coverage.md` 及敏感信息/占位号扫描。
+5. **事件得分展示以引擎回传值为准**
+   - 领域引擎在计分当时计算本次事件得分并随结果回传；展示层只渲染该值。禁止展示层按事后状态重算，也禁止用总分差分：中间可能已升级，且总分可能已含下落等其它奖励。
+   - 本仓锚点：消行浮字使用 `lineClearScore`（`100/300/500/800 × 消行时等级`），主标签如 `TETRIS! +800`；硬降分只进入右侧总分。

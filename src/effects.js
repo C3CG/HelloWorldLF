@@ -74,7 +74,12 @@ export class LineClearEffectsEngine {
     }
   }
 
-  triggerLineClear({ clearedLines = 0, clearedRowIndices = [], combo = 0 } = {}) {
+  triggerLineClear({
+    clearedLines = 0,
+    clearedRowIndices = [],
+    combo = 0,
+    lineClearScore = 0,
+  } = {}) {
     if (!Number.isInteger(clearedLines) || clearedLines <= 0) {
       return {
         bursts: 0,
@@ -124,10 +129,16 @@ export class LineClearEffectsEngine {
       this.padding + this.boardHeight - 30
     );
 
+    const tierLabel = EFFECT_LINE_CLEAR_LABELS[tierKey];
+    const label =
+      Number.isInteger(lineClearScore) && lineClearScore > 0
+        ? `${tierLabel} +${lineClearScore}`
+        : tierLabel;
+
     this._texts.push({
       x: this.padding + this.boardWidth / 2,
       y: anchorY,
-      label: EFFECT_LINE_CLEAR_LABELS[tierKey],
+      label,
       subLabel: combo >= 2 ? `COMBO x${combo}` : null,
       ageMs: 0,
       durationMs: this.reducedMotion ? EFFECT_REDUCED_TEXT_DURATION_MS : EFFECT_TEXT_DURATION_MS,
