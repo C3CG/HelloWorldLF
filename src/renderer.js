@@ -27,7 +27,7 @@ function setupCanvasDpr(canvas, logicalWidth, logicalHeight) {
 }
 
 export class TetrisRenderer {
-  constructor(boardCanvas, nextCanvas) {
+  constructor(boardCanvas, nextCanvas, holdCanvas) {
     this.boardWidth = boardCanvas.width;
     this.boardHeight = boardCanvas.height;
     this.cellWidth = this.boardWidth / BOARD_COLS;
@@ -35,9 +35,12 @@ export class TetrisRenderer {
 
     this.nextWidth = nextCanvas.width;
     this.nextHeight = nextCanvas.height;
+    this.holdWidth = holdCanvas.width;
+    this.holdHeight = holdCanvas.height;
 
     this.boardCtx = setupCanvasDpr(boardCanvas, this.boardWidth, this.boardHeight);
     this.nextCtx = setupCanvasDpr(nextCanvas, this.nextWidth, this.nextHeight);
+    this.holdCtx = setupCanvasDpr(holdCanvas, this.holdWidth, this.holdHeight);
   }
 
   _drawSolidCell(ctx, x, y, w, h, color) {
@@ -151,13 +154,12 @@ export class TetrisRenderer {
     }
   }
 
-  _renderNext(nextPiece) {
-    const ctx = this.nextCtx;
-    ctx.clearRect(0, 0, this.nextWidth, this.nextHeight);
+  _renderPreview(ctx, width, height, piece) {
+    ctx.clearRect(0, 0, width, height);
 
-    if (!nextPiece) return;
+    if (!piece) return;
 
-    const { type, matrix } = nextPiece;
+    const { type, matrix } = piece;
     const color = TETROMINO_COLORS[type];
 
     // Compute tight bounding box of filled cells for optical centering
@@ -178,8 +180,8 @@ export class TetrisRenderer {
 
     const pieceW = (maxC - minC + 1) * NEXT_CELL_SIZE;
     const pieceH = (maxR - minR + 1) * NEXT_CELL_SIZE;
-    const offsetX = Math.floor((this.nextWidth - pieceW) / 2);
-    const offsetY = Math.floor((this.nextHeight - pieceH) / 2);
+    const offsetX = Math.floor((width - pieceW) / 2);
+    const offsetY = Math.floor((height - pieceH) / 2);
 
     for (let r = minR; r <= maxR; r += 1) {
       for (let c = minC; c <= maxC; c += 1) {
@@ -191,8 +193,17 @@ export class TetrisRenderer {
     }
   }
 
+  _renderNext(nextPiece) {
+    this._renderPreview(this.nextCtx, this.nextWidth, this.nextHeight, nextPiece);
+  }
+
+  _renderHold(holdPiece) {
+    this._renderPreview(this.holdCtx, this.holdWidth, this.holdHeight, holdPiece);
+  }
+
   render(snapshot) {
     this._renderBoard(snapshot);
     this._renderNext(snapshot.nextPiece);
+    this._renderHold(snapshot.holdPiece);
   }
 }

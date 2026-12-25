@@ -1,0 +1,688 @@
+{
+  "submittedAt": "2026-12-25T23:40:19.732Z",
+  "source": "openspec/memory/graph/candidate.json",
+  "nodes": [
+    {
+      "id": "idx-specs",
+      "category": "index-asset",
+      "title": "能力规格索引",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "能力规格索引（openspec/specs）"
+        }
+      ],
+      "indexTarget": "openspec/specs/index.md",
+      "workItems": []
+    },
+    {
+      "id": "idx-archive",
+      "category": "index-asset",
+      "title": "归档变更索引",
+      "anchors": [
+        {
+          "path": "openspec/changes/archive/index.md",
+          "sourceType": "archive-index",
+          "heading": "归档索引（openspec/changes/archive）"
+        }
+      ],
+      "indexTarget": "openspec/changes/archive/index.md",
+      "workItems": []
+    },
+    {
+      "id": "week-2026-W52",
+      "category": "lesson",
+      "title": "2026-W52 宿主仓周卡",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "归档条目"
+        }
+      ],
+      "workItems": [
+        "issue-1798208769392951443",
+        "issue-1798188940308111227",
+        "issue-1798164338915490642",
+        "issue-1798096110919959071",
+        "issue-1798080541470328238"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece",
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score",
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record",
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up",
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects"
+      ]
+    },
+    {
+      "id": "rolling-current",
+      "category": "lesson",
+      "title": "滚动主文档 memory-current",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "已验证可复用工程实践"
+        }
+      ],
+      "workItems": [
+        "issue-1798208769392951443",
+        "issue-1798188940308111227",
+        "issue-1798164338915490642",
+        "issue-1798096110919959071",
+        "issue-1798080541470328238",
+        "issue-1798016707100965886",
+        "issue-1798004555255390068"
+      ]
+    },
+    {
+      "id": "lesson-leaderboard-baseline",
+      "category": "lesson",
+      "title": "破纪录比较开局基线，不比较对局中已刷新的最高分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798164338915490642",
+          "line": 14
+        }
+      ],
+      "workItems": [
+        "issue-1798164338915490642"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record"
+      ]
+    },
+    {
+      "id": "lesson-leaderboard-no-fake-migrate",
+      "category": "lesson",
+      "title": "旧标量最高分不伪造为缺字段的排行榜记录",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798164338915490642",
+          "line": 12
+        }
+      ],
+      "workItems": [
+        "issue-1798164338915490642"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record"
+      ]
+    },
+    {
+      "id": "decision-leaderboard-independent-key",
+      "category": "decision",
+      "title": "排行榜使用独立 localStorage key，旧最高分 API 保持不变",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "本地列表存储与旧标量最高分并存",
+          "line": 21
+        }
+      ],
+      "workItems": [
+        "issue-1798164338915490642"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record"
+      ]
+    },
+    {
+      "id": "lesson-gameover-controller",
+      "category": "lesson",
+      "title": "Game Over 爆炸特效与集中式时序控制器",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "Game Over 爆炸特效与集中式时序控制器",
+          "line": 25
+        }
+      ],
+      "workItems": [
+        "issue-1798080541470328238"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects"
+      ]
+    },
+    {
+      "id": "lesson-line-clear-thumbs",
+      "category": "lesson",
+      "title": "消行点赞气泡与既有 Canvas 特效解耦",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798096110919959071",
+          "line": 21
+        }
+      ],
+      "workItems": [
+        "issue-1798096110919959071"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up"
+      ]
+    },
+    {
+      "id": "lesson-storage-degrade",
+      "category": "lesson",
+      "title": "localStorage 损坏与异常静默降级",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "偏好持久化与损坏降级",
+          "line": 39
+        }
+      ],
+      "workItems": [
+        "issue-1798004555255390068"
+      ]
+    },
+    {
+      "id": "cap-tetris-local-leaderboard",
+      "category": "index-asset",
+      "title": "tetris-local-leaderboard 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-local-leaderboard",
+          "line": 5
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-local-leaderboard/spec.md",
+      "workItems": [
+        "issue-1798164338915490642"
+      ]
+    },
+    {
+      "id": "decision-line-clear-score-passthrough",
+      "category": "decision",
+      "title": "消行浮字得分由引擎回传 lineClearScore，禁止总分差分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "事件得分展示以引擎回传值为准",
+          "line": 43
+        }
+      ],
+      "workItems": [
+        "issue-1798188940308111227"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score"
+      ]
+    },
+    {
+      "id": "lesson-line-clear-score-float",
+      "category": "lesson",
+      "title": "消行浮字主标签展示本次实际得分且不含下落奖励",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798188940308111227",
+          "line": 40
+        }
+      ],
+      "workItems": [
+        "issue-1798188940308111227"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score"
+      ]
+    },
+    {
+      "id": "cap-tetris-game",
+      "category": "index-asset",
+      "title": "tetris-game 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-game",
+          "line": 9
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-game/spec.md",
+      "workItems": [
+        "issue-1798188940308111227",
+        "issue-1798208769392951443"
+      ]
+    },
+    {
+      "id": "cap-tetris-line-clear-effects",
+      "category": "index-asset",
+      "title": "tetris-line-clear-effects 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-line-clear-effects",
+          "line": 7
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-line-clear-effects/spec.md",
+      "workItems": [
+        "issue-1798188940308111227"
+      ]
+    },
+    {
+      "id": "decision-hold-engine-owned",
+      "category": "decision",
+      "title": "Hold 槽位由引擎持有并经 getSnapshot.holdPiece 暴露",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "局内 HUD 槽位由引擎持有并经快照暴露",
+          "line": 46
+        }
+      ],
+      "workItems": [
+        "issue-1798208769392951443"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece"
+      ]
+    },
+    {
+      "id": "lesson-hold-once-per-piece",
+      "category": "lesson",
+      "title": "同一活动块锁定前只能成功 Hold 一次",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798208769392951443",
+          "line": 48
+        }
+      ],
+      "workItems": [
+        "issue-1798208769392951443"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece"
+      ]
+    },
+    {
+      "id": "sop-engine-owned-hud-slot",
+      "category": "sop",
+      "title": "局内 HUD 槽位由引擎持有（未启用草稿）",
+      "anchors": [
+        {
+          "path": "openspec/memory/skill-drafts/engine-owned-hud-slot.md",
+          "sourceType": "skill-drafts",
+          "heading": "局内 HUD 槽位由引擎持有"
+        }
+      ],
+      "skillName": "engine-owned-hud-slot",
+      "workItems": [
+        "issue-1798208769392951443"
+      ]
+    },
+    {
+      "id": "cap-tetris-hold",
+      "category": "index-asset",
+      "title": "tetris-hold 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-hold",
+          "line": 12
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-hold/spec.md",
+      "workItems": [
+        "issue-1798208769392951443"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-week-rolling",
+      "source": "week-2026-W52",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "summarized-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "heading": "历史周索引"
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-leaderboard-week",
+      "source": "lesson-leaderboard-baseline",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 14
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-nofake-week",
+      "source": "lesson-leaderboard-no-fake-migrate",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 12
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-decision-rolling",
+      "source": "decision-leaderboard-independent-key",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 21
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-baseline-decision",
+      "source": "lesson-leaderboard-baseline",
+      "target": "decision-leaderboard-independent-key",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798164338915490642"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-specs-index",
+      "source": "cap-tetris-local-leaderboard",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 5
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-archive-index-week",
+      "source": "week-2026-W52",
+      "target": "idx-archive",
+      "scope": "project",
+      "relation": "cites-archive",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/changes/archive/index.md",
+          "line": 5
+        }
+      ],
+      "weight": 0.85,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-gameover-rolling",
+      "source": "lesson-gameover-controller",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 25
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-thumbs-week",
+      "source": "lesson-line-clear-thumbs",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 21
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-storage-rolling",
+      "source": "lesson-storage-degrade",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 39
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-leaderboard-storage",
+      "source": "decision-leaderboard-independent-key",
+      "target": "lesson-storage-degrade",
+      "scope": "project",
+      "relation": "reuses",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "heading": "偏好持久化与损坏降级"
+        }
+      ],
+      "weight": 0.8,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-score-decision-rolling",
+      "source": "decision-line-clear-score-passthrough",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 43
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-score-lesson-week",
+      "source": "lesson-line-clear-score-float",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 40
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-score-lesson-decision",
+      "source": "lesson-line-clear-score-float",
+      "target": "decision-line-clear-score-passthrough",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798188940308111227"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-game-specs",
+      "source": "cap-tetris-game",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 9
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-effects-specs",
+      "source": "cap-tetris-line-clear-effects",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 7
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-hold-decision-rolling",
+      "source": "decision-hold-engine-owned",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 46
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-hold-lesson-week",
+      "source": "lesson-hold-once-per-piece",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 48
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-hold-lesson-decision",
+      "source": "lesson-hold-once-per-piece",
+      "target": "decision-hold-engine-owned",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798208769392951443"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-hold-sop-decision",
+      "source": "sop-engine-owned-hud-slot",
+      "target": "decision-hold-engine-owned",
+      "scope": "project",
+      "relation": "derived-from",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/skill-drafts/engine-owned-hud-slot.md",
+          "heading": "局内 HUD 槽位由引擎持有"
+        }
+      ],
+      "weight": 0.85,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-hold-specs",
+      "source": "cap-tetris-hold",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 12
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    }
+  ]
+}
