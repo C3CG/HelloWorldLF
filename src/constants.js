@@ -87,6 +87,8 @@ export const WALL_KICK_OFFSETS = Object.freeze([
 ]);
 
 export const STORAGE_KEY = 'tetris_high_score_v1';
+export const LEADERBOARD_STORAGE_KEY = 'tetris_leaderboard_v1';
+export const LEADERBOARD_LIMIT = 5;
 
 export const AUDIO_PREFS_STORAGE_KEY = 'tetris_audio_prefs_v1';
 export const DEFAULT_AUDIO_PREFS = Object.freeze({

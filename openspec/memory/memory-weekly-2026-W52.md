@@ -5,6 +5,15 @@
 
 ## 归档条目
 
+### `issue-1798164338915490642` — 本地 Top 5 历史排行榜与破纪录提示
+- **归档目录**：`openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`
+- **新增规格**：`openspec/specs/tetris-local-leaderboard/spec.md`（R-01～R-07，ADDED 7）
+- **关键实践与不变量**：
+  - 排行榜使用独立 key `tetris_leaderboard_v1`，不改写 `tetris_high_score_v1` 标量字符串；旧用户仅有最高分时排行榜保持空榜，不伪造缺 `lines`/`achievedAt` 的记录。
+  - 仅在 `prevStatus !== GAMEOVER && nextStatus === GAMEOVER` 边沿入榜一次（`leaderboardCommitted`）；`score <= 0` 与中途重开不入榜；同分按 `achievedAt` 新纪录靠前，截断 5 条。
+  - 破纪录比较开局采集的 `baselineHighScore`，禁止用对局中已被 `syncUi` 刷新的 `snap.highScore`；仅结算页且 `baselineHighScore > 0` 且本局分更高时展示；`prefers-reduced-motion: reduce` 关闭位移动画，保留静态「新纪录」。
+  - 损坏 JSON / 存储抛错静默降级为空榜或过滤无效项；侧栏用 `textContent` 渲染，不把存储字段写入 `innerHTML`。
+
 ### `issue-1798096110919959071` — 整行消除点赞（👍）气泡特效
 - **归档目录**：`openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`
 - **更新规格**：`openspec/specs/tetris-line-clear-effects/spec.md`（+1 ADDED Requirement: 消行点赞气泡特效）

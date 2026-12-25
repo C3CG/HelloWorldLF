@@ -1,0 +1,381 @@
+{
+  "schema": "gpd-rnd/memory-graph@1",
+  "recordVersion": 1,
+  "rulesVersion": "graph-rules@1",
+  "projectId": "HelloWorldLF",
+  "generatedAt": "2026-12-25T06:27:40Z",
+  "nodes": [
+    {
+      "id": "idx-specs",
+      "category": "index-asset",
+      "title": "能力规格索引",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "能力规格索引（openspec/specs）"
+        }
+      ],
+      "indexTarget": "openspec/specs/index.md",
+      "workItems": []
+    },
+    {
+      "id": "idx-archive",
+      "category": "index-asset",
+      "title": "归档变更索引",
+      "anchors": [
+        {
+          "path": "openspec/changes/archive/index.md",
+          "sourceType": "archive-index",
+          "heading": "归档索引（openspec/changes/archive）"
+        }
+      ],
+      "indexTarget": "openspec/changes/archive/index.md",
+      "workItems": []
+    },
+    {
+      "id": "week-2026-W52",
+      "category": "lesson",
+      "title": "2026-W52 宿主仓周卡",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "归档条目"
+        }
+      ],
+      "workItems": [
+        "issue-1798164338915490642",
+        "issue-1798096110919959071",
+        "issue-1798080541470328238"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record",
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up",
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects"
+      ]
+    },
+    {
+      "id": "rolling-current",
+      "category": "lesson",
+      "title": "滚动主文档 memory-current",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "已验证可复用工程实践"
+        }
+      ],
+      "workItems": [
+        "issue-1798164338915490642",
+        "issue-1798096110919959071",
+        "issue-1798080541470328238",
+        "issue-1798016707100965886",
+        "issue-1798004555255390068"
+      ]
+    },
+    {
+      "id": "lesson-leaderboard-baseline",
+      "category": "lesson",
+      "title": "破纪录比较开局基线，不比较对局中已刷新的最高分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798164338915490642",
+          "line": 14
+        }
+      ],
+      "workItems": ["issue-1798164338915490642"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record"
+      ]
+    },
+    {
+      "id": "lesson-leaderboard-no-fake-migrate",
+      "category": "lesson",
+      "title": "旧标量最高分不伪造为缺字段的排行榜记录",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798164338915490642",
+          "line": 12
+        }
+      ],
+      "workItems": ["issue-1798164338915490642"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record"
+      ]
+    },
+    {
+      "id": "decision-leaderboard-independent-key",
+      "category": "decision",
+      "title": "排行榜使用独立 localStorage key，旧最高分 API 保持不变",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "本地列表存储与旧标量最高分并存",
+          "line": 19
+        }
+      ],
+      "workItems": ["issue-1798164338915490642"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record"
+      ]
+    },
+    {
+      "id": "lesson-gameover-controller",
+      "category": "lesson",
+      "title": "Game Over 爆炸特效与集中式时序控制器",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "Game Over 爆炸特效与集中式时序控制器",
+          "line": 23
+        }
+      ],
+      "workItems": ["issue-1798080541470328238"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects"
+      ]
+    },
+    {
+      "id": "lesson-line-clear-thumbs",
+      "category": "lesson",
+      "title": "消行点赞气泡与既有 Canvas 特效解耦",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798096110919959071",
+          "line": 21
+        }
+      ],
+      "workItems": ["issue-1798096110919959071"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up"
+      ]
+    },
+    {
+      "id": "lesson-storage-degrade",
+      "category": "lesson",
+      "title": "localStorage 损坏与异常静默降级",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "偏好持久化与损坏降级",
+          "line": 37
+        }
+      ],
+      "workItems": ["issue-1798004555255390068"]
+    },
+    {
+      "id": "cap-tetris-local-leaderboard",
+      "category": "index-asset",
+      "title": "tetris-local-leaderboard 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-local-leaderboard",
+          "line": 5
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-local-leaderboard/spec.md",
+      "workItems": ["issue-1798164338915490642"]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-week-rolling",
+      "source": "week-2026-W52",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "summarized-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "heading": "历史周索引"
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-leaderboard-week",
+      "source": "lesson-leaderboard-baseline",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 14
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-nofake-week",
+      "source": "lesson-leaderboard-no-fake-migrate",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 12
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-decision-rolling",
+      "source": "decision-leaderboard-independent-key",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 19
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-baseline-decision",
+      "source": "lesson-leaderboard-baseline",
+      "target": "decision-leaderboard-independent-key",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798164338915490642"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-specs-index",
+      "source": "cap-tetris-local-leaderboard",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 5
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-archive-index-week",
+      "source": "week-2026-W52",
+      "target": "idx-archive",
+      "scope": "project",
+      "relation": "cites-archive",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/changes/archive/index.md",
+          "line": 5
+        }
+      ],
+      "weight": 0.85,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-gameover-rolling",
+      "source": "lesson-gameover-controller",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 23
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-thumbs-week",
+      "source": "lesson-line-clear-thumbs",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 21
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-storage-rolling",
+      "source": "lesson-storage-degrade",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 37
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-leaderboard-storage",
+      "source": "decision-leaderboard-independent-key",
+      "target": "lesson-storage-degrade",
+      "scope": "project",
+      "relation": "reuses",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "heading": "偏好持久化与损坏降级"
+        }
+      ],
+      "weight": 0.8,
+      "ruleVersion": "graph-rules@1"
+    }
+  ],
+  "gaps": [
+    {
+      "sourceType": "skill-drafts",
+      "path": "openspec/memory/skill-drafts",
+      "reason": "目录不存在，本轮判定无可启用技能草稿"
+    },
+    {
+      "sourceType": "memory-graph-context",
+      "path": "openspec/memory/graph",
+      "reason": "context 未返回 projectId，首次回填使用仓库目录名 HelloWorldLF"
+    }
+  ]
+}

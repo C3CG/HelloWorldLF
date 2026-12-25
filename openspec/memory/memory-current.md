@@ -1,7 +1,8 @@
 # memory-current
 
-- **最近刷新**：2026-12-24
+- **最近刷新**：2026-12-25
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`（工单：`issue-1798164338915490642`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`（工单：`issue-1798096110919959071`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`（工单：`issue-1798080541470328238`）
   - `openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`（工单：`issue-1798016707100965886`）
@@ -11,11 +12,15 @@
 
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
-| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 本地 Top 5 排行榜与破纪录基线判定归档、消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
 
 ## 已验证可复用工程实践
 
-1. **Game Over 爆炸特效与集中式时序控制器（`GameOverEffectsController`）**
+1. **本地列表存储与旧标量最高分并存**
+   - 新增集合类成绩用独立 `localStorage` key（本仓 `tetris_leaderboard_v1`），保持既有标量最高分 key 与 `loadHighScore` / `saveHighScore` 语义不变。
+   - 旧数据缺少列表必填字段时保持空列表，不伪造历史记录；损坏 JSON、非法项与存储抛错静默回退为空或过滤，不阻断游玩。
+   - 破纪录判定必须使用开局快照基线；对局中即时写入的最高分不能再当作“是否超越历史”的比较对象。入榜只发生在 Game Over 状态边沿，并用一次性标志防止同局重复写入。
+2. **Game Over 爆炸特效与集中式时序控制器（`GameOverEffectsController`）**
    - 复用 `#effects-canvas` 透明顶层画布（Game Over 态抬升至 `z-index: 25` 且 `pointer-events: none`），由 `GameOverEffectsController` 集中托管 400ms 震动与 800ms 延迟结算计时器。
    - 不变量：仅 `prevStatus !== GAMEOVER && nextStatus === GAMEOVER` 边沿单次触发；中途重开（按钮/`KeyR`）立即取消所有未到期计时器并清屏，杜绝幽灵结算弹窗；`prefers-reduced-motion: reduce` 下跳过粒子、冲击波与震动，保留大字与结算入口。
 2. **纯前端 Canvas 2D 透明顶层特效解耦模式（`#effects-canvas`）**

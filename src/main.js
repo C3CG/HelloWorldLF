@@ -11,7 +11,15 @@ import {
   saveHighScore,
   loadAudioPrefs,
   saveAudioPrefs,
+  loadLeaderboard,
+  formatLeaderboardDate,
 } from './storage.js';
+import {
+  createLeaderboardSession,
+  beginLeaderboardRound,
+  tryCommitLeaderboardOnGameOver,
+  shouldShowNewRecordBadge,
+} from './leaderboard-session.js';
 import { SoundEngine } from './audio.js';
 
 const STATUS_LABELS = Object.freeze({
@@ -123,6 +131,9 @@ function initGame() {
   const gameoverSettlement = document.getElementById('gameover-settlement');
   const finalScoreEl = document.getElementById('final-score');
   const finalSummaryEl = document.getElementById('final-summary');
+  const newRecordBadge = document.getElementById('new-record-badge');
+  const leaderboardList = document.getElementById('leaderboard-list');
+  const leaderboardEmpty = document.getElementById('leaderboard-empty');
 
   const btnStart = document.getElementById('btn-start');
   const btnResume = document.getElementById('btn-resume');
@@ -136,6 +147,10 @@ function initGame() {
   const volumeValue = document.getElementById('volume-value');
 
   let persistedHighScore = loadHighScore();
+  const leaderboardSession = createLeaderboardSession();
+  leaderboardSession.entries = loadLeaderboard();
+  let lastStatus = GAME_STATES.IDLE;
+  let settlementSettled = false;
   const boardLogicalWidth = boardCanvas.width;
   const boardLogicalHeight = boardCanvas.height;
   const engine = new TetrisEngine({ highScore: persistedHighScore });
@@ -171,6 +186,52 @@ function initGame() {
     renderEffects();
   }
 
+  function hideNewRecordBadge() {
+    if (!newRecordBadge) return;
+    newRecordBadge.hidden = true;
+  }
+
+  function syncNewRecordBadge(finalScore) {
+    if (!newRecordBadge) return;
+    const visible = shouldShowNewRecordBadge(leaderboardSession, {
+      settled: settlementSettled,
+      finalScore,
+    });
+    newRecordBadge.hidden = !visible;
+  }
+
+  function renderLeaderboard(entries) {
+    if (!leaderboardList || !leaderboardEmpty) return;
+    leaderboardList.replaceChildren();
+    const rows = Array.isArray(entries) ? entries : [];
+    const isEmpty = rows.length === 0;
+    leaderboardEmpty.hidden = !isEmpty;
+    leaderboardList.hidden = isEmpty;
+    rows.forEach((entry, index) => {
+      const item = document.createElement('li');
+      item.className = 'leaderboard-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'leaderboard-rank';
+      rank.textContent = String(index + 1);
+
+      const score = document.createElement('span');
+      score.className = 'leaderboard-score';
+      score.textContent = formatNumber(entry.score);
+
+      const meta = document.createElement('span');
+      meta.className = 'leaderboard-meta';
+      meta.textContent = `${entry.lines} 行 · Lv${entry.level}`;
+
+      const date = document.createElement('span');
+      date.className = 'leaderboard-date';
+      date.textContent = formatLeaderboardDate(entry.achievedAt);
+
+      item.append(rank, score, meta, date);
+      leaderboardList.append(item);
+    });
+  }
+
   function applyGameOverFxState({ active, shaking, settled }) {
     if (boardStage) {
       boardStage.classList.toggle('is-gameover', active);
@@ -181,6 +242,12 @@ function initGame() {
     overlayGameover.classList.toggle('is-settled', settled);
     if (gameoverSettlement) {
       gameoverSettlement.setAttribute('aria-hidden', String(!settled));
+    }
+    settlementSettled = Boolean(settled);
+    if (settlementSettled) {
+      syncNewRecordBadge(engine.getSnapshot().score);
+    } else {
+      hideNewRecordBadge();
     }
   }
 
@@ -229,6 +296,19 @@ function initGame() {
       saveHighScore(persistedHighScore);
     }
 
+    if (lastStatus !== GAME_STATES.GAMEOVER && snap.status === GAME_STATES.GAMEOVER) {
+      const commit = tryCommitLeaderboardOnGameOver(leaderboardSession, {
+        prevStatus: lastStatus,
+        nextStatus: snap.status,
+        score: snap.score,
+        lines: snap.lines,
+        level: snap.level,
+        achievedAt: new Date().toISOString(),
+      });
+      renderLeaderboard(commit.entries);
+    }
+
+    lastStatus = snap.status;
     renderer.render(snap);
 
     statScore.textContent = formatNumber(snap.score);
@@ -246,6 +326,9 @@ function initGame() {
     if (snap.status === GAME_STATES.GAMEOVER) {
       finalScoreEl.textContent = formatNumber(snap.score);
       finalSummaryEl.textContent = `历史最高分：${formatNumber(snap.highScore)} · 本局消除 ${snap.lines} 行`;
+      syncNewRecordBadge(snap.score);
+    } else {
+      hideNewRecordBadge();
     }
 
     if (snap.status === GAME_STATES.IDLE) {
@@ -282,9 +365,12 @@ function initGame() {
     soundEngine.unlock();
     gameOverController.reset();
     clearEffects();
+    hideNewRecordBadge();
+    beginLeaderboardRound(leaderboardSession, persistedHighScore);
     engine.restart();
     dropAccumulator = 0;
     lastFrameTime = performance.now();
+    lastStatus = engine.status;
     syncUi();
   }
 
@@ -492,6 +578,8 @@ function initGame() {
   }
 
   syncAudioUi();
+  renderLeaderboard(leaderboardSession.entries);
+  hideNewRecordBadge();
   syncUi();
   window.requestAnimationFrame(frame);
 }
