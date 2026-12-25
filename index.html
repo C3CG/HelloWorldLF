@@ -8,6 +8,12 @@
 </head>
 <body>
   <main class="game-shell">
+    <aside class="leaderboard-panel" id="leaderboard-panel" aria-label="本地排行">
+      <h2 class="leaderboard-title">本地排行 Top 5</h2>
+      <ol class="leaderboard-list" id="leaderboard-list"></ol>
+      <p class="leaderboard-empty" id="leaderboard-empty">暂无记录，完成一局后将出现在这里。</p>
+    </aside>
+
     <section class="board-stage" aria-label="10x20 俄罗斯方块主棋盘">
       <canvas
         id="board-canvas"
@@ -40,6 +46,7 @@
       <div class="overlay gameover" id="overlay-gameover" role="dialog" aria-modal="false" aria-label="游戏结束">
         <h2 class="gameover-title" id="gameover-title">GAME OVER</h2>
         <div class="gameover-settlement" id="gameover-settlement" aria-hidden="true">
+          <div class="new-record-badge" id="new-record-badge" hidden>新纪录</div>
           <div class="final-score" id="final-score">0</div>
           <p id="final-summary">历史最高分：0 · 本局消除 0 行</p>
           <button class="btn btn-primary overlay-btn" id="btn-gameover-restart" type="button">重新开始</button>

@@ -1,0 +1,90 @@
+{
+  "desktopEmpty": {
+    "emptyHidden": false,
+    "emptyText": "暂无记录，完成一局后将出现在这里。",
+    "listHidden": true,
+    "listDisplay": "flex",
+    "panelOrder": "0",
+    "boardW": 280,
+    "boardH": 560,
+    "panelLeft": 260,
+    "boardLeft": 483,
+    "hudLeft": 796,
+    "shellDisplay": "flex",
+    "overflowX": false
+  },
+  "desktopFilled": {
+    "highScore": "12,400",
+    "emptyHidden": true,
+    "rows": [
+      "1 12,400 32 行 · Lv4 2026-12-25",
+      "2 9,800 28 行 · Lv3 2026-12-24",
+      "3 6,400 18 行 · Lv2 2026-12-23"
+    ],
+    "badgeHidden": true
+  },
+  "narrow": {
+    "panelTop": 1338,
+    "boardTop": 29,
+    "hudTop": 543,
+    "panelWidth": 332,
+    "overflowX": false,
+    "boardCanvasW": 240,
+    "order": {
+      "board": "1",
+      "hud": "2",
+      "panel": "3"
+    }
+  },
+  "firstGame": {
+    "dropsHint": true,
+    "status": "已结束",
+    "score": "196",
+    "high": "196",
+    "badgeHidden": true,
+    "badgeText": "新纪录",
+    "settlementHidden": "false",
+    "rows": [
+      "1 196 0 行 · Lv1 2026-12-25"
+    ],
+    "stored": "[{\"score\":196,\"lines\":0,\"level\":1,\"achievedAt\":\"2026-12-25T05:56:24.489Z\"}]",
+    "drops": 11
+  },
+  "duringPlay": {
+    "score": "36",
+    "high": "36",
+    "badgeHidden": true,
+    "status": "进行中"
+  },
+  "recordBreak": {
+    "status": "已结束",
+    "score": "202",
+    "high": "202",
+    "badgeHidden": false,
+    "badgeDisplay": "flex",
+    "badgeAnim": "new-record-pop",
+    "rows": [
+      "1 202 0 行 · Lv1 2026-12-25"
+    ],
+    "stored": "[{\"score\":202,\"lines\":0,\"level\":1,\"achievedAt\":\"2026-12-25T05:56:27.424Z\"}]",
+    "drops": 10,
+    "beforeSettle": {
+      "badgeHidden": true,
+      "overlay": "overlay gameover visible"
+    }
+  },
+  "reduced": {
+    "matches": true,
+    "badgeHidden": false,
+    "animationName": "none",
+    "animationDuration": "0s",
+    "transform": "none",
+    "text": "新纪录"
+  },
+  "midRestart": {
+    "stored": null,
+    "rows": 0,
+    "status": "进行中",
+    "score": "0"
+  }
+}
