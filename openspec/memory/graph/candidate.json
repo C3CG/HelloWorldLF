@@ -3,7 +3,7 @@
   "recordVersion": 1,
   "rulesVersion": "graph-rules@1",
   "projectId": "HelloWorldLF",
-  "generatedAt": "2026-12-25T06:27:40Z",
+  "generatedAt": "2026-12-25T09:37:58Z",
   "nodes": [
     {
       "id": "idx-specs",
@@ -45,11 +45,13 @@
         }
       ],
       "workItems": [
+        "issue-1798188940308111227",
         "issue-1798164338915490642",
         "issue-1798096110919959071",
         "issue-1798080541470328238"
       ],
       "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score",
         "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record",
         "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up",
         "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects"
@@ -67,6 +69,7 @@
         }
       ],
       "workItems": [
+        "issue-1798188940308111227",
         "issue-1798164338915490642",
         "issue-1798096110919959071",
         "issue-1798080541470328238",
@@ -117,7 +120,7 @@
           "path": "openspec/memory/memory-current.md",
           "sourceType": "memory-current",
           "heading": "本地列表存储与旧标量最高分并存",
-          "line": 19
+          "line": 20
         }
       ],
       "workItems": ["issue-1798164338915490642"],
@@ -134,7 +137,7 @@
           "path": "openspec/memory/memory-current.md",
           "sourceType": "memory-current",
           "heading": "Game Over 爆炸特效与集中式时序控制器",
-          "line": 23
+          "line": 24
         }
       ],
       "workItems": ["issue-1798080541470328238"],
@@ -168,7 +171,7 @@
           "path": "openspec/memory/memory-current.md",
           "sourceType": "memory-current",
           "heading": "偏好持久化与损坏降级",
-          "line": 37
+          "line": 38
         }
       ],
       "workItems": ["issue-1798004555255390068"]
@@ -187,6 +190,70 @@
       ],
       "indexTarget": "openspec/specs/tetris-local-leaderboard/spec.md",
       "workItems": ["issue-1798164338915490642"]
+    },
+    {
+      "id": "decision-line-clear-score-passthrough",
+      "category": "decision",
+      "title": "消行浮字得分由引擎回传 lineClearScore，禁止总分差分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "事件得分展示以引擎回传值为准",
+          "line": 42
+        }
+      ],
+      "workItems": ["issue-1798188940308111227"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score"
+      ]
+    },
+    {
+      "id": "lesson-line-clear-score-float",
+      "category": "lesson",
+      "title": "消行浮字主标签展示本次实际得分且不含下落奖励",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798188940308111227",
+          "line": 40
+        }
+      ],
+      "workItems": ["issue-1798188940308111227"],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score"
+      ]
+    },
+    {
+      "id": "cap-tetris-game",
+      "category": "index-asset",
+      "title": "tetris-game 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-game",
+          "line": 9
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-game/spec.md",
+      "workItems": ["issue-1798188940308111227"]
+    },
+    {
+      "id": "cap-tetris-line-clear-effects",
+      "category": "index-asset",
+      "title": "tetris-line-clear-effects 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-line-clear-effects",
+          "line": 7
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-line-clear-effects/spec.md",
+      "workItems": ["issue-1798188940308111227"]
     }
   ],
   "edges": [
@@ -248,7 +315,7 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-current.md",
-          "line": 19
+          "line": 20
         }
       ],
       "weight": 1.0,
@@ -311,7 +378,7 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-current.md",
-          "line": 23
+          "line": 24
         }
       ],
       "weight": 1.0,
@@ -343,7 +410,7 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-current.md",
-          "line": 37
+          "line": 38
         }
       ],
       "weight": 1.0,
@@ -364,6 +431,85 @@
       ],
       "weight": 0.8,
       "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-score-decision-rolling",
+      "source": "decision-line-clear-score-passthrough",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "line": 42
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-score-lesson-week",
+      "source": "lesson-line-clear-score-float",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 40
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-score-lesson-decision",
+      "source": "lesson-line-clear-score-float",
+      "target": "decision-line-clear-score-passthrough",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798188940308111227"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-game-specs",
+      "source": "cap-tetris-game",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 9
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-effects-specs",
+      "source": "cap-tetris-line-clear-effects",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 7
+        }
+      ],
+      "weight": 1.0,
+      "ruleVersion": "graph-rules@1"
     }
   ],
   "gaps": [
@@ -375,7 +521,7 @@
     {
       "sourceType": "memory-graph-context",
       "path": "openspec/memory/graph",
-      "reason": "context 未返回 projectId，首次回填使用仓库目录名 HelloWorldLF"
+      "reason": "context 未返回 projectId，沿用仓库目录名 HelloWorldLF"
     }
   ]
 }

@@ -31,3 +31,11 @@
   - 无障碍与性能守卫：受 `MAX_EFFECT_PARTICLES = 360` 上限约束；`prefers-reduced-motion: reduce` 下跳过粒子、冲击波与震动，保留 `GAME OVER` 大字与 0.8s 后结算入口。
 - **工具链经验**：
   - 沙箱内置 `gpd-rnd archive-check` 在 Node 22 下默认 `sensitivePatterns` 含 PCRE `(?i)` 会触发 `SyntaxError`；可在仓库 `.gpd-rnd/config.json` 中覆写为等价的 JS 原生正则，使 `gpd-rnd archive-check` 正常执行并退出 0。
+
+### `issue-1798188940308111227` — 消行浮字展示本次得分
+- **归档目录**：`openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`
+- **更新规格**：`openspec/specs/tetris-game/spec.md`（R-04 MODIFIED，补 1/2/3/4 行分档、连击不加分、软硬降不变）；`openspec/specs/tetris-line-clear-effects/spec.md`（R-02 MODIFIED，浮字主标签带本次得分）
+- **关键实践与不变量**：
+  - 计分公式保持 `100/300/500/800 × 消行时当前等级`，连击不加分；软降每格 +1、硬降每格 +2 不变。跨 10 行升级时仍按升级前等级计分。
+  - 引擎在加分当时计算并回传 `lineClearScore`；浮字主标签格式为 `等级文案 +得分`（如 `TETRIS! +800`），Combo ≥ 2 仍显示 `COMBO xN`。
+  - 禁止用锁定前后总分差分或特效层按当前等级重算：硬降分会混进浮字，升级后等级也会错。浮字得分不含软/硬降奖励。

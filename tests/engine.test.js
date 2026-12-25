@@ -291,6 +291,7 @@ describe('TetrisEngine - 消行计分、等级升级与下落加速 (R-04, D-04)
       const res = engine.softDrop();
       assert.equal(res.locked, true);
       assert.equal(res.clearedLines, linesToClear);
+      assert.equal(res.lineClearScore, expectedBonus);
       assert.equal(engine.score, expectedBonus);
       assert.equal(engine.lines, linesToClear);
       // Bottom rows should now be empty
@@ -316,7 +317,8 @@ describe('TetrisEngine - 消行计分、等级升级与下落加速 (R-04, D-04)
       col: 9,
     };
 
-    engine.softDrop();
+    const levelUpRes = engine.softDrop();
+    assert.equal(levelUpRes.lineClearScore, 800); // 800 * 升级前等级 1
     assert.equal(engine.score, 800); // 800 * level 1
     assert.equal(engine.lines, 12);
     assert.equal(engine.level, 2);
@@ -325,6 +327,119 @@ describe('TetrisEngine - 消行计分、等级升级与下落加速 (R-04, D-04)
     // High level cap check: level 15 -> min 100ms
     engine.level = 15;
     assert.equal(engine.getDropIntervalMs(), 100);
+  });
+
+  it('锁定结果回传 lineClearScore：2 级按等级乘数，连击不加分，硬降奖励不计入本次消行分', () => {
+    const level2Cases = [
+      { linesToClear: 1, expectedBonus: 200 },
+      { linesToClear: 2, expectedBonus: 600 },
+      { linesToClear: 3, expectedBonus: 1000 },
+      { linesToClear: 4, expectedBonus: 1600 },
+    ];
+
+    for (const { linesToClear, expectedBonus } of level2Cases) {
+      const engine = createControlledEngine();
+      engine.level = 2;
+      engine.lines = 10;
+      for (let r = BOARD_ROWS - linesToClear; r < BOARD_ROWS; r += 1) {
+        for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+          engine.board[r][c] = 'J';
+        }
+      }
+      engine.currentPiece = {
+        type: 'I',
+        matrix: Array.from({ length: linesToClear }, () => [1]),
+        row: BOARD_ROWS - linesToClear,
+        col: 9,
+      };
+
+      const res = engine.softDrop();
+      assert.equal(res.clearedLines, linesToClear);
+      assert.equal(res.lineClearScore, expectedBonus);
+      assert.equal(engine.score, expectedBonus);
+    }
+
+    const comboEngine = createControlledEngine();
+    for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+      comboEngine.board[19][c] = 'J';
+    }
+    comboEngine.currentPiece = { type: 'I', matrix: [[1]], row: 19, col: 9 };
+    const firstClear = comboEngine.softDrop();
+    assert.equal(firstClear.lineClearScore, 100);
+    assert.equal(firstClear.combo, 1);
+    assert.equal(comboEngine.score, 100);
+
+    for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+      comboEngine.board[19][c] = 'S';
+    }
+    comboEngine.currentPiece = { type: 'I', matrix: [[1]], row: 19, col: 9 };
+    const secondClear = comboEngine.softDrop();
+    assert.equal(secondClear.clearedLines, 1);
+    assert.equal(secondClear.combo, 2);
+    assert.equal(secondClear.lineClearScore, 100);
+    assert.equal(comboEngine.score, 200);
+
+    const hardDropEngine = createControlledEngine();
+    hardDropEngine.level = 2;
+    hardDropEngine.lines = 10;
+    for (let r = BOARD_ROWS - 4; r < BOARD_ROWS; r += 1) {
+      for (let c = 0; c < BOARD_COLS - 1; c += 1) {
+        hardDropEngine.board[r][c] = 'T';
+      }
+    }
+    hardDropEngine.currentPiece = {
+      type: 'I',
+      matrix: [[1], [1], [1], [1]],
+      row: 0,
+      col: 9,
+    };
+    const hardRes = hardDropEngine.hardDrop();
+    assert.equal(hardRes.clearedLines, 4);
+    assert.equal(hardRes.lineClearScore, 1600);
+    assert.equal(hardDropEngine.score, hardRes.distance * 2 + 1600);
+    assert.ok(hardRes.distance > 0);
+  });
+
+  it('未锁定、未消行与早退 Game Over 路径的 lineClearScore 为 0', () => {
+    const idleEngine = new TetrisEngine();
+    assert.equal(idleEngine.softDrop().lineClearScore, 0);
+    assert.equal(idleEngine.tick().lineClearScore, 0);
+    assert.equal(idleEngine.hardDrop().lineClearScore, 0);
+
+    const engine = createControlledEngine();
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 0,
+      col: 4,
+    };
+    const moveRes = engine.softDrop();
+    assert.equal(moveRes.moved, true);
+    assert.equal(moveRes.locked, false);
+    assert.equal(moveRes.lineClearScore, 0);
+
+    engine.currentPiece = {
+      type: 'O',
+      matrix: TETROMINO_SHAPES.O.map((r) => [...r]),
+      row: 18,
+      col: 4,
+    };
+    const lockNoClear = engine.tick();
+    assert.equal(lockNoClear.locked, true);
+    assert.equal(lockNoClear.clearedLines, 0);
+    assert.equal(lockNoClear.lineClearScore, 0);
+
+    engine.currentPiece = {
+      type: 'O',
+      matrix: [[1]],
+      row: -1,
+      col: 4,
+    };
+    engine.board[0][4] = 'Z';
+    const earlyGameOver = engine.softDrop();
+    assert.equal(earlyGameOver.locked, true);
+    assert.equal(earlyGameOver.clearedLines, 0);
+    assert.equal(earlyGameOver.lineClearScore, 0);
   });
 });
 

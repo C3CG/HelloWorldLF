@@ -116,7 +116,12 @@ describe('LineClearEffectsEngine - 1–4 行烟花梯度与 Combo 增强 (R-01, 
 describe('LineClearEffectsEngine - 行高亮、浮字提示与渲染 (R-02)', () => {
   it('消行生成对应行高亮与浮字提示（含 Combo xN），render() 绘制不抛错', () => {
     const fx = new LineClearEffectsEngine({ random: createDeterministicRng(0.5) });
-    fx.triggerLineClear({ clearedLines: 4, clearedRowIndices: [16, 17, 18, 19], combo: 3 });
+    fx.triggerLineClear({
+      clearedLines: 4,
+      clearedRowIndices: [16, 17, 18, 19],
+      combo: 3,
+      lineClearScore: 800,
+    });
 
     const stats = fx.getStats();
     assert.equal(stats.flashCount, 4);
@@ -127,11 +132,46 @@ describe('LineClearEffectsEngine - 行高亮、浮字提示与渲染 (R-02)', ()
     fx.render(ctx);
 
     const textOps = ctx.ops.filter((o) => o.op === 'fillText');
-    assert.ok(textOps.some((o) => o.text === 'TETRIS!'));
+    assert.ok(textOps.some((o) => o.text === 'TETRIS! +800'));
     assert.ok(textOps.some((o) => o.text === 'COMBO x3'));
     assert.ok(textOps.some((o) => o.text === '👍'));
     assert.ok(ctx.ops.some((o) => o.op === 'fillRect'));
     assert.ok(ctx.ops.some((o) => o.op === 'arc'));
+  });
+
+  it('浮字主标签带本次消行得分，缺省或非正整数时回退为不含 +N 的等级文案', () => {
+    const scoredFx = new LineClearEffectsEngine({ random: createDeterministicRng(0.5) });
+    scoredFx.triggerLineClear({
+      clearedLines: 4,
+      clearedRowIndices: [16, 17, 18, 19],
+      combo: 1,
+      lineClearScore: 800,
+    });
+    const scoredCtx = createMockCanvasContext();
+    scoredFx.render(scoredCtx);
+    const scoredTexts = scoredCtx.ops.filter((o) => o.op === 'fillText').map((o) => o.text);
+    assert.ok(scoredTexts.includes('TETRIS! +800'));
+    assert.equal(scoredTexts.includes('TETRIS!'), false);
+
+    const fallbackFx = new LineClearEffectsEngine({ random: createDeterministicRng(0.5) });
+    fallbackFx.triggerLineClear({
+      clearedLines: 1,
+      clearedRowIndices: [19],
+      combo: 1,
+    });
+    const fallbackCtx = createMockCanvasContext();
+    fallbackFx.render(fallbackCtx);
+    const fallbackTexts = fallbackCtx.ops.filter((o) => o.op === 'fillText').map((o) => o.text);
+    assert.ok(fallbackTexts.includes('SINGLE'));
+    assert.equal(fallbackTexts.some((text) => String(text).includes('+undefined')), false);
+
+    const emptyMeta = scoredFx.triggerLineClear({
+      clearedLines: 0,
+      clearedRowIndices: [],
+      combo: 0,
+      lineClearScore: 800,
+    });
+    assert.equal(emptyMeta.textSpawned, false);
   });
 
   it('消除整行时触发点赞（👍）特效，随时间自然消散并在 Game Over 时清空', () => {
@@ -219,7 +259,12 @@ describe('LineClearEffectsEngine - 粒子上限、生命周期与降级 (R-04, I
       random: createDeterministicRng(0.2),
     });
 
-    const meta = fx.triggerLineClear({ clearedLines: 4, clearedRowIndices: [16, 17, 18, 19], combo: 2 });
+    const meta = fx.triggerLineClear({
+      clearedLines: 4,
+      clearedRowIndices: [16, 17, 18, 19],
+      combo: 2,
+      lineClearScore: 800,
+    });
     const stats = fx.getStats();
 
     assert.equal(meta.bursts, 0);
@@ -230,6 +275,7 @@ describe('LineClearEffectsEngine - 粒子上限、生命周期与降级 (R-04, I
     const ctx = createMockCanvasContext();
     fx.render(ctx);
     assert.equal(ctx.ops.some((o) => o.op === 'arc'), false);
+    assert.ok(ctx.ops.some((o) => o.op === 'fillText' && o.text === 'TETRIS! +800'));
     const rectOps = ctx.ops.filter((o) => o.op === 'fillRect');
     assert.equal(rectOps.length, 4);
     assert.ok(rectOps.every((o) => o.alpha <= 0.35));
@@ -284,6 +330,28 @@ describe('LineClearEffectsEngine - 粒子上限、生命周期与降级 (R-04, I
     assert.equal(callbackCount, 0);
     assert.equal(fx.getStats().particleCount, 0);
     assert.equal(fx.getStats().hasActiveEffects, false);
+  });
+
+  it('dispatchLockEffects 透传 lineClearScore，2 级 Tetris 浮字为 TETRIS! +1600 且不含硬降分', () => {
+    const fx = new LineClearEffectsEngine({ random: createDeterministicRng(0.4) });
+    dispatchLockEffects(
+      fx,
+      {
+        locked: true,
+        clearedLines: 4,
+        clearedRowIndices: [16, 17, 18, 19],
+        combo: 1,
+        lineClearScore: 1600,
+      },
+      { prevStatus: GAME_STATES.PLAYING, nextStatus: GAME_STATES.PLAYING }
+    );
+
+    const ctx = createMockCanvasContext();
+    fx.render(ctx);
+    const texts = ctx.ops.filter((o) => o.op === 'fillText').map((o) => o.text);
+    assert.ok(texts.includes('TETRIS! +1600'));
+    assert.equal(texts.some((text) => String(text).includes('+1602') || String(text).includes('+1632')), false);
+    assert.equal(fx.getStats().textCount, 1);
   });
 });
 

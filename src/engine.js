@@ -243,6 +243,7 @@ export class TetrisEngine {
         clearedLines: 0,
         clearedRowIndices: [],
         combo: this.combo,
+        lineClearScore: 0,
       };
     }
     const { matrix, row, col } = this.currentPiece;
@@ -255,6 +256,7 @@ export class TetrisEngine {
         clearedLines: 0,
         clearedRowIndices: [],
         combo: this.combo,
+        lineClearScore: 0,
       };
     }
     const lockResult = this._lockAndAdvance();
@@ -269,6 +271,7 @@ export class TetrisEngine {
         clearedLines: 0,
         clearedRowIndices: [],
         combo: this.combo,
+        lineClearScore: 0,
       };
     }
     const { matrix, row, col } = this.currentPiece;
@@ -280,6 +283,7 @@ export class TetrisEngine {
         clearedLines: 0,
         clearedRowIndices: [],
         combo: this.combo,
+        lineClearScore: 0,
       };
     }
     const lockResult = this._lockAndAdvance();
@@ -294,6 +298,7 @@ export class TetrisEngine {
         clearedLines: 0,
         clearedRowIndices: [],
         combo: this.combo,
+        lineClearScore: 0,
       };
     }
     const ghost = this.getGhostPiece();
@@ -333,17 +338,19 @@ export class TetrisEngine {
           this.combo = 0;
           this.status = GAME_STATES.GAMEOVER;
           this.currentPiece = null;
-          return { clearedLines: 0, clearedRowIndices: [], combo: 0 };
+          return { clearedLines: 0, clearedRowIndices: [], combo: 0, lineClearScore: 0 };
         }
         this.board[targetRow][targetCol] = type;
       }
     }
 
     const { cleared, clearedRowIndices } = this._clearFullLines();
+    let lineClearScore = 0;
     if (cleared > 0) {
       this.combo += 1;
       const basePoints = LINE_CLEAR_SCORES[cleared] || 0;
-      this._addScore(basePoints * this.level);
+      lineClearScore = basePoints * this.level;
+      this._addScore(lineClearScore);
       this.lines += cleared;
       this.level = Math.floor(this.lines / LINES_PER_LEVEL) + 1;
     } else {
@@ -364,6 +371,7 @@ export class TetrisEngine {
       clearedLines: cleared,
       clearedRowIndices,
       combo: this.combo,
+      lineClearScore,
     };
   }
 
