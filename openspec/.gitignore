@@ -3,7 +3,10 @@
 # - changes/<id>/deliverables/：活动 change 的评审、验证、证据（过程产物）
 # - changes/archive/<id>/deliverables/：归档 change 的评审、测试、验证、截图证据
 # - guides/：团队公共规范（flow-guides/standards/skeletons），由 gpd-rnd sync-spec --write 从工具模板生成
+# - memory/graph/candidate.json 与 memory/graph/last-submit.json：图谱 staging 与提交回执（本地状态）
 prds/*/deliverables/
 changes/*/deliverables/
 changes/archive/*/deliverables/
 /guides/
+memory/graph/candidate.json
+memory/graph/last-submit.json
