@@ -1,0 +1,29 @@
+# openspec 资产说明（单一真相源）
+
+本目录是 gpd-rnd 需求研发交付的规范与档案根。四类资产职责分离；**同一事实只写一处，其它文档按编号引用**，不复制正文。
+
+## 四类资产职责
+
+| 目录 | 角色 | 内容 | 生命周期 |
+|---|---|---|---|
+| `prds/<id>/PRD.md` | 输入档案 | 产品需求：背景、目标、范围（`R-xx`）、非目标、验收标准（`AC-xx`）；不写实现细节 | 锁定后只读（需求变更须重开评审） |
+| `changes/<id>/` | 活动变更 | 本次提案：`proposal.md`（变更清单 + 影响能力 + 引用 `R-xx`/`AC-xx`）、`specs/**/spec.md`（行为 delta）、`design.md`（方案、不变量、风险，不复述 AC）、`tasks.md`、`deliverables/` | 开发期迭代，完成后归档 |
+| `changes/archive/<日期>-<id>/` | 变更档案 | 已完成变更的完整快照（proposal/design/tasks/delta/评审/证据），只增不改 | 历史追溯 |
+| `specs/<capability>/spec.md` | 当前真相 | 当前系统行为约定（Requirement / Scenario，SHALL 句式），由归档 delta 合并演进 | 不是历史档案；历史由 archive delta + git 提供 |
+| `memory/` | 可复用经验 | 周卡、滚动主文档、记忆图谱（已提炼的工程实践） | 按周沉淀 |
+| `guides/` | 团队公共规范 | 流程手册、判据/模板、记录骨架；由 `gpd-rnd sync-spec --write` 对齐，不在业务仓手改 | 随工具模板统一更新 |
+
+## 路径统一（禁止同内容副本）
+
+- PRD：`openspec/prds/<id>/PRD.md`（禁止 `openspec/prds/<id>.md`、`openspec/prds/<id>/prd.md`）。
+- 反交底：`openspec/prds/<id>/需求分析文档.md`、`openspec/prds/<id>/代码证据锚点.md`（禁止 `req-handover.md` 副本）。
+- 锁定记录：`openspec/prds/<id>/prd-lock.md`、`openspec/prds/<id>/req-handover-lock.md`。
+- `gpd-rnd evidence-pack`、`gpd-rnd handover`、`gpd-rnd prd-lock-check`、`gpd-rnd prd-naming`、`gpd-rnd gate-run --stage prd` 均按上述规范路径查找；旧文件名仅作只读兼容并告警，新产出不得双写。
+
+## 单一真相源约定
+
+- **PRD 保留业务需求**：背景、目标、范围（`R-xx`）、非目标、验收标准（`AC-xx`）；不写设计与实现细节。
+- **specs 保留系统行为约定**：Requirement / Scenario；可引用 `R-xx` / `AC-xx`，但不复制 PRD 背景与条目正文。
+- **proposal 只写**：变更清单 + 影响能力 + 引用 PRD `R-xx` / `AC-xx`（含 Impact/边界），不复述 PRD 背景/目标/非目标/AC 全文。
+- **design 只写**：方案、不变量、风险与取舍；不复述 AC 原文，需要时引用 `AC-xx`。
+- 编号（`R-xx` / `AC-xx` / `INV-xx` / `D-xx`）跨文档沿用；口径变更只改真相源，引用方按编号核对，不复制改写。

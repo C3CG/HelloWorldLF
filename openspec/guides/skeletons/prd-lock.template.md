@@ -1,6 +1,6 @@
 # PRD 锁定确认
 
-- PRD：openspec/prds/PRD-<编号>-<短描述>.md
+- PRD：openspec/prds/<id>/PRD.md
 - 锁定版本：v<n>
 - 状态：已锁定
 - 锁定时间：YYYY-MM-DD HH:mm
