@@ -11,7 +11,7 @@
 | `changes/archive/<日期>-<id>/` | 变更档案 | 已完成变更的完整快照（proposal/design/tasks/delta/评审/证据），只增不改 | 历史追溯 |
 | `specs/<capability>/spec.md` | 当前真相 | 当前系统行为约定（Requirement / Scenario，SHALL 句式），由归档 delta 合并演进 | 不是历史档案；历史由 archive delta + git 提供 |
 | `memory/` | 可复用经验 | 周卡、滚动主文档、记忆图谱（已提炼的工程实践） | 按周沉淀 |
-| `guides/` | 团队公共规范 | 流程手册、判据/模板、记录骨架；由 `gpd-rnd sync-spec --write` 对齐，不在业务仓手改 | 随工具模板统一更新 |
+| `guides/` | 团队公共规范 | 流程手册、判据/模板、记录骨架；由 `gpd-rnd sync-spec --write` 从工具模板生成到工作区，不在业务仓手改、不提交宿主仓库 | 随工具模板统一更新 |
 
 ## 路径统一（禁止同内容副本）
 
@@ -20,9 +20,10 @@
 - 锁定记录：`openspec/prds/<id>/prd-lock.md`、`openspec/prds/<id>/req-handover-lock.md`。
 - `gpd-rnd evidence-pack`、`gpd-rnd handover`、`gpd-rnd prd-lock-check`、`gpd-rnd prd-naming`、`gpd-rnd gate-run --stage prd` 均按上述规范路径查找；旧文件名仅作只读兼容并告警，新产出不得双写。
 
-## 过程产物（不提交宿主仓库）
+## 过程产物与生成物（不提交宿主仓库）
 
-- `openspec/prds/<id>/deliverables/`（PRD 阶段评审/反交底评审记录）与 `openspec/changes/archive/<id>/deliverables/`（归档 change 的评审、测试、验证、截图证据）是**过程产物**：只留在工作区供 `gate-run`/`archive-run`/`evidence-pack` 等本地门禁读取，由 `openspec/.gitignore` 忽略，不提交宿主仓库。
+- `openspec/prds/<id>/deliverables/`（PRD 阶段评审/反交底评审记录）、`openspec/changes/<id>/deliverables/`（活动 change 的评审、验证、证据）与 `openspec/changes/archive/<id>/deliverables/`（归档 change 的评审、测试、验证、截图证据）是**过程产物**：只留在工作区供 `gate-run`/`archive-run`/`evidence-pack` 等本地门禁读取，由 `openspec/.gitignore` 忽略，不提交宿主仓库。
+- `openspec/guides/`（flow-guides/standards/skeletons，共 18 个团队公共规范）是**工具生成物**：不入库，由 `gpd-rnd sync-spec --write` 从工具内置模板生成到工作区（工作流入口 `prepare-spec` 脚本节点自动补齐；沙箱重建/克隆后若缺失，执行一次 `gpd-rnd sync-spec --write` 即可，且不产生 git 改动）；修改规范改 `tools/gpd-rnd/templates/openspec/guides/**`，不在业务仓手改。
 - 需要长期保留的结论已固化到正文/索引（如 `openspec/changes/archive/index.md` 的结论列、`openspec/memory/` 周卡），不得依赖历史 `deliverables/` 追溯。
 - 归档检索只读 `changes/archive/` 的 `design.md`、`specs/`、`tasks.md` 与 `index.md` 摘要，不读历史 `deliverables/`。
 
