@@ -1,6 +1,6 @@
 # PRD 模板（状态：草稿 → 已锁定）
 
-> 文件名约定：`openspec/prds/<id>/PRD.md`（禁止 `<id>.md` 副本；`<id>` 与 change-id 一致）。
+> 文件名约定：`openspec/prds/<id>/prd.md`（禁止 `<id>.md` 副本；`<id>` 与 change-id 一致）。
 > 锁定后在文件头写 `状态：已锁定`，记录 PRD 的 SHA-256（写入同目录 `prd-lock.md`）。
 
 ## 1. 背景与问题

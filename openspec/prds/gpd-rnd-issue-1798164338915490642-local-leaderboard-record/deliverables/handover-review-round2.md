@@ -3,11 +3,11 @@
 # 交接增量复审（round2）
 
 - 模式：incremental after P0 fix
-- 审查对象：`代码证据锚点.md` 支持矩阵（变更段）
+- 审查对象：`code-evidence.md` 支持矩阵（变更段）
 - 基线哈希（开始/结束一致，无 BASELINE_DRIFT）：
-  - `PRD.md`：`e75c078eb0ce74ce6d41ec221356012a427c3d1d3794a808c671f2dc9ee49c2d`
-  - `需求分析文档.md`：`d68df84b82b40ff9c4bdf23ed65a7d57ee2b62c38763a0db7c7748f3dc0c11a2`
-  - `代码证据锚点.md`：`4ae5f84dae7bf1888422eb80dd21b78e5f4afeb73497e3e48b3a7ee95d4f6bfd`
+  - `prd.md`：`e75c078eb0ce74ce6d41ec221356012a427c3d1d3794a808c671f2dc9ee49c2d`
+  - `prd-analysis.md`：`d68df84b82b40ff9c4bdf23ed65a7d57ee2b62c38763a0db7c7748f3dc0c11a2`
+  - `code-evidence.md`：`4ae5f84dae7bf1888422eb80dd21b78e5f4afeb73497e3e48b3a7ee95d4f6bfd`
 
 ## P0 关闭判定
 
@@ -17,7 +17,7 @@
 
 1. 矩阵「条目ID」列现以 PRD 条目为主键，覆盖 `R-01`～`R-07`、`NG-01`～`NG-03` 全部 10 项，无缺项。
 2. `A-xx` 仅出现在「说明」列作交叉引用，未再占用条目ID。
-3. 与 `需求分析文档.md` 2.2（R-02）、2.10（NG-03）及文中矩阵行指向一致。
+3. 与 `prd-analysis.md` 2.2（R-02）、2.10（NG-03）及文中矩阵行指向一致。
 
 ## 变更段是否引入新 P0
 

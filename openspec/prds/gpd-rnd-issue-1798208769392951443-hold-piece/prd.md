@@ -1,6 +1,6 @@
 # PRD：暂存当前方块，可交换（每回合限一次）
 
-- 状态：已澄清（LoopForge Clarification summary，2026-12-25）
+- 状态：已锁定（2026-12-26 用户确认锁定；原「已澄清」，LoopForge Clarification summary，2026-12-25）
 - 工单号：`issue-1798208769392951443`
 - 仓库：`HelloWorldLF`
 - 来源：本地需求 + 澄清结论（未走 gpd-rnd-prd-lock）

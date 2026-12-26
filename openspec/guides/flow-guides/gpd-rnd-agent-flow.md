@@ -55,13 +55,13 @@
 
 | 资产 | 位置 | 职责 |
 |---|---|---|
-| 输入档案 | `openspec/prds/<id>/PRD.md` | 产品需求：背景、目标、范围 `R-xx`、非目标、验收标准 `AC-xx`；不写实现细节 |
-| 反交底 | `openspec/prds/<id>/需求分析文档.md`、`代码证据锚点.md` | PRD 条目 × 代码支持度矩阵与锚点索引（禁止 `req-handover.md` 副本） |
+| 输入档案 | `openspec/prds/<id>/prd.md` | 产品需求：背景、目标、范围 `R-xx`、非目标、验收标准 `AC-xx`；不写实现细节 |
+| 反交底 | `openspec/prds/<id>/prd-analysis.md`、`code-evidence.md` | PRD 条目 × 代码支持度矩阵与锚点索引（禁止 `需求分析文档.md`、`代码证据锚点.md`、`req-handover.md` 等旧名/副本） |
 | 活动变更 | `openspec/changes/<id>/` | proposal（变更清单 + 影响能力 + 引用 PRD `R-xx`/`AC-xx`）、specs delta（Requirement/Scenario）、design（方案/不变量/风险，不复述 AC）、tasks、deliverables |
 | 变更档案 | `openspec/changes/archive/<日期>-<id>/` | 已完成变更的完整快照（只增不改） |
 | 当前真相 | `openspec/specs/<capability>/spec.md` | 当前系统行为约定（Requirement/Scenario），由归档 delta 合并演进；历史由 archive delta + git 提供 |
 | 可复用经验 | `openspec/memory/` | 周卡、滚动主文档、记忆图谱（已提炼的工程实践） |
 
 - **引用而非复制**：同一事实只写一处并沿用编号（`R-xx` / `AC-xx` / `INV-xx` / `D-xx`）；proposal 与 design 通过编号引用 PRD，不重复其正文。
-- **禁止同内容副本**：PRD 统一 `openspec/prds/<id>/PRD.md`（禁止 `prds/<id>.md`、`prds/<id>/prd.md`）；反交底统一 `openspec/prds/<id>/需求分析文档.md`（禁止 `req-handover.md` 副本）；`evidence-pack`、`handover`、`prd-lock-check`、`prd-naming`、`gate-run --stage prd` 统一按规范路径查找（旧文件名仅只读兼容并告警）。
+- **禁止同内容副本**：PRD 统一 `openspec/prds/<id>/prd.md`（禁止 `prds/<id>.md` 副本、`prds/<id>/PRD.md` 旧大写名）；反交底统一 `openspec/prds/<id>/prd-analysis.md`（`code-evidence.md` 为锚点索引；禁止 `需求分析文档.md`、`代码证据锚点.md`、`req-handover.md` 等旧名/副本）；`evidence-pack`、`handover`、`prd-lock-check`、`prd-naming`、`gate-run --stage prd` 统一按规范路径查找（旧文件名仅只读兼容并告警）。
 - 完整约定见 `openspec/README.md`。

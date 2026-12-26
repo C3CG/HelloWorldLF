@@ -1,16 +1,16 @@
 {
   "tool": "gpd-rnd",
-  "specVersion": "4.2.0",
+  "specVersion": "4.3.0",
   "managed": {
-    "guides/flow-guides/gpd-rnd-agent-flow.md": "3350872e16e1dfa0e7309b87f243ec7347aae2a5215639b4422dc1d7b381af78",
-    "guides/flow-guides/gpd-rnd-prd-product-guide.md": "05bcca6cb35740be6ac8d0711e7ee92833e5647e16b7b087853f81d0bfaf0666",
-    "guides/flow-guides/gpd-rnd-req-handover-guide.md": "030ed0fff8b6c997a2fc83847e67bea1df61b858874a95e52f70a68b7aab2e9a",
+    "guides/flow-guides/gpd-rnd-agent-flow.md": "a08ffcfc2be808a16a292db6010278e52b7b3968cd4f615dd69c1fff11ab9ffe",
+    "guides/flow-guides/gpd-rnd-prd-product-guide.md": "08c8bd059acbc4da0a96ded1accfb9f1412a1ad668d6f227f68b000189734d38",
+    "guides/flow-guides/gpd-rnd-req-handover-guide.md": "e2ae571ab702dfdc892a4a7f91cb7fb8428ab171ba92c16e7631db9452d47faa",
     "guides/skeletons/archive-index-entry.template.md": "67dffda769b4501087146f1eafa8bb79e06260b1fa0f49492370afc38a0277b1",
     "guides/skeletons/carry-over-list.template.md": "0f4744d6e8ec1c37f1dc226df0af65fdb97a84b78642e7f3c90dc0dd08337842",
     "guides/skeletons/flow-tiering.template.md": "8faba76328902a6a6f59cce0ea136ff53bfb8e89fe70d8869cca490893159c86",
     "guides/skeletons/lite-change.template.md": "fb03bda2ba4ba6de566eec28233c4f8898cfad185b2321964383b88ec889ce29",
-    "guides/skeletons/prd-lock.template.md": "a3aa6492456747e2d1d3bceb8db38757e8ba0a22e7516a419ce54d0875ec753e",
-    "guides/skeletons/req-handover-lock.template.md": "91c78e374c0c51c1b60b0762103fad293cc5ac8df93feb66c3c1cb80f1959f84",
+    "guides/skeletons/prd-lock.template.md": "1efe962461701ba8a0ed64b49a669dde065c563bced768ca42858dc9901bb6c0",
+    "guides/skeletons/req-handover-lock.template.md": "ca76802815de89b141127194145ae673de4d547e4dca2ce8ec72325f9ac81b1b",
     "guides/skeletons/review-round.template.md": "e025dd7b1f19a773d92cd61e5f81e8ed50d9d8f0559e78bb4e785786c9f51e8d",
     "guides/standards/README.md": "1c55c627f03b12ed94c4b6b85682f3a3c1c1637f0ed4ec3c8d3a4f4cc4134097",
     "guides/standards/ambiguity-dict.json": "5e9fb059e8b7ca4f3dbf763709bc90598cd49d65375d02cb3962faf71cc8943c",
@@ -18,7 +18,7 @@
     "guides/standards/cr-whitelist.md": "8405a21f65e9b2e384de2931f591745104d066eb297b59f2eda221fad7108fe3",
     "guides/standards/detailed-design-review-template.md": "301dd997ed429b1939056dd60b8674aeb9364397f47a0a482ca037aa7d97d8bc",
     "guides/standards/interaction-matrix-template.md": "0b00e8f488a66bdce0ace3316ffef1db92cdf2e08e373cfda83f9975d4b8a226",
-    "guides/standards/prd-template.md": "8df5a7bba74e3b9d494cd132f0fe43550570425f5da9bc308a8ccd4a03ea73f2",
+    "guides/standards/prd-template.md": "88313df81d0310b46e6195fb417f0b2f332d2d71a3aec146735be3c96c0d8479",
     "guides/standards/review-standards.md": "b2b23c4e161c1ad4036b7fa58c78a23c86b233240a936b42bd41318322f205a6"
   },
   "seeds": [

@@ -1,7 +1,7 @@
 # 需求反交底指南（研发侧）
 
 ## 产出位置
-`openspec/prds/<id>/需求分析文档.md` 与 `openspec/prds/<id>/代码证据锚点.md`（规范路径；禁止 `req-handover.md` 副本）。
+`openspec/prds/<id>/prd-analysis.md` 与 `openspec/prds/<id>/code-evidence.md`（规范路径；禁止 `需求分析文档.md`、`代码证据锚点.md`、`req-handover.md` 等旧名/副本）。
 
 ## 支持度矩阵（固定列，对齐 ALG-05 §5.1）
 | 条目ID | 类型（复用/新建/反例） | 路径:行号 | 说明 | 强度（已证实/部分证实/未证实） |
