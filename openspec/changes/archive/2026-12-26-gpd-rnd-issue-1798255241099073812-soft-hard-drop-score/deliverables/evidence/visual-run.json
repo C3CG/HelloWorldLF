@@ -1,0 +1,68 @@
+{
+  "ok": true,
+  "change": "gpd-rnd-issue-1798255241099073812-soft-hard-drop-score",
+  "url": "http://127.0.0.1:42483/",
+  "outDir": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual",
+  "script": "../../tmp/qa-visual.mjs",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "screenshots": [
+    {
+      "name": "AC-06-home-idle",
+      "file": "AC-06-home-idle.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-06-home-idle.png",
+      "bytes": 153559
+    },
+    {
+      "name": "AC-06-playing-start",
+      "file": "AC-06-playing-start.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-06-playing-start.png",
+      "bytes": 144339
+    },
+    {
+      "name": "AC-01-AC-06-after-soft-drop",
+      "file": "AC-01-AC-06-after-soft-drop.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-01-AC-06-after-soft-drop.png",
+      "bytes": 143889
+    },
+    {
+      "name": "AC-03-after-gravity-wait",
+      "file": "AC-03-after-gravity-wait.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-03-after-gravity-wait.png",
+      "bytes": 143780
+    },
+    {
+      "name": "AC-02-AC-06-after-hard-drop",
+      "file": "AC-02-AC-06-after-hard-drop.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-02-AC-06-after-hard-drop.png",
+      "bytes": 145509
+    },
+    {
+      "name": "AC-07-paused-no-score-change",
+      "file": "AC-07-paused-no-score-change.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-07-paused-no-score-change.png",
+      "bytes": 162136
+    },
+    {
+      "name": "AC-06-hud-total-only",
+      "file": "AC-06-hud-total-only.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-06-hud-total-only.png",
+      "bytes": 162042
+    }
+  ],
+  "logs": [
+    "HUD labels: 当前分数 SCORE | 历史最高 BEST | 等级 LEVEL | 消行 LINES | 下一个 NEXT | 暂存 HOLD | 音效 SOUND | 键盘操作",
+    "layout {\"scrollHeight\":1028,\"innerHeight\":800,\"scoreText\":\"0\",\"scoreVisible\":true}",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-06-home-idle.png（153559 bytes）",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-06-playing-start.png（144339 bytes）",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-01-AC-06-after-soft-drop.png（143889 bytes）",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-03-after-gravity-wait.png（143780 bytes）",
+    "hard drop HUD 1 -> 33 delta=32",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-02-AC-06-after-hard-drop.png（145509 bytes）",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-07-paused-no-score-change.png（162136 bytes）",
+    "截图 openspec/changes/gpd-rnd-issue-1798255241099073812-soft-hard-drop-score/deliverables/evidence/qa-visual/AC-06-hud-total-only.png（162042 bytes）"
+  ],
+  "durationMs": 3840
+}

@@ -2,8 +2,18 @@
 
 - **周期**：2026-W52（2026-12-21 ~ 2026-12-27）
 - **仓库类型**：host（HelloWorldLF）
+- **本周摘要**：软降/硬降加分保持现状归档、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版
 
 ## 归档条目
+
+### `issue-1798255241099073812` — 软降/硬降加分保持现状
+- **归档目录**：`openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score`
+- **更新规格**：`openspec/specs/tetris-game/spec.md`（R-04 MODIFIED，锁定既有下落计分并补齐碰撞锁定、距离 0、非进行中不加分及 HUD 只刷新总分）
+- **关键实践与不变量**：
+  - 用户确认保持 `main` 现状时，规格锁定现网口径，Apply 只做回归，不改 `SOFT_DROP_POINTS=1` / `HARD_DROP_POINTS=2`。
+  - `PLAYING` 下软降成功下移 1 格总分 +1；碰撞锁定未下移不加软降分。硬降下落 N 格总分 +2N；`distance === 0` 不加硬降分。`tick()` 重力下落不加下落分。
+  - `_addScore` 不乘 `level`；锁定后若消行，消行分仍按 `100/300/500/800 × 升级前等级` 叠加。暂停、结束、待开始状态下软降/硬降不加分。
+  - 右侧 HUD 只写 `snap.score` 总分；浮字不含软/硬降奖励。验收以既有引擎用例「软降每下移 1 格 +1 分，gravity tick 不加软降分」与「Ghost Piece 计算准确，硬降落点与 Ghost 一致并按每格 +2 分累计奖励」为准。
 
 ### `issue-1798164338915490642` — 本地 Top 5 历史排行榜与破纪录提示
 - **归档目录**：`openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`
@@ -48,3 +58,24 @@
   - `hold()` 仅在 `playing` 且存在当前块且 `canHold===true` 时改状态；成功后 `canHold=false`。空槽消耗 Next 并 `_pullFromBag`，互换不拉袋、不改 Next。同一活动块锁定前再次 Shift 返回 false。
   - 换出或新上场块走 `_createPiece` 默认朝向顶部居中；出生碰撞沿用现有 Game Over。`start()`/`restart()` 清空 Hold 并恢复 `canHold`。Game Over 保留 Hold 直到重开。
   - 输入只用 `ShiftLeft`/`ShiftRight` 且忽略 `event.repeat`；成功暂存播放既有 `rotate`。HUD Hold 预览复用 Next 画布绘制，空槽清屏；`getSnapshot().holdPiece` 为 `{ type, matrix }` 或 `null`。
+
+### `issue-1798016707100965886` — 消行烟花视觉特效
+- **归档目录**：`openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`
+- **新增规格**：`openspec/specs/tetris-line-clear-effects/spec.md`（R-01～R-04）
+- **关键实践与不变量**：
+  - 引擎只增量回传 `clearedRowIndices` 与 `combo`，保持既有 `clearedLines` 契约；特效由独立 `LineClearEffectsEngine` 在透明顶层 `#effects-canvas`（`pointer-events: none`）绘制。
+  - 同屏粒子上限 `MAX_EFFECT_PARTICLES = 360`；暂停冻结 `update`；结束/重开立即 `clear()`；`prefers-reduced-motion: reduce` 关闭烟花粒子，保留低强度行高亮与浮字。
+
+### `issue-1798004555255390068` — 纯前端 8-bit 动作音效
+- **归档目录**：`openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects`
+- **新增规格**：`openspec/specs/tetris-sound-effects/spec.md`（R1～R3）
+- **关键实践与不变量**：
+  - `TetrisEngine` 保持零音频依赖；`src/main.js` 对比动作前后 `level`/`status` 派发 `SoundEngine` 事件。静音时主增益为 0；移动音效 55ms 节流；首次交互 `unlock()`/`resume()`。
+  - 音频偏好收口 `tetris_audio_prefs_v1`，损坏或存储异常静默回退 `{ muted: false, volume: 0.6 }`。
+
+### `issue-1797994499943248273` — Web 页面俄罗斯方块游戏
+- **归档目录**：`openspec/changes/archive/2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game`
+- **新增规格**：`openspec/specs/tetris-game/spec.md`（R-01～R-06）
+- **关键实践与不变量**：
+  - 核心规则收口纯逻辑 `TetrisEngine`（零 DOM），渲染与输入只消费快照；7-bag 生成，消行分 `100/300/500/800 × 当前等级`。
+  - 软降每格 +1、硬降每格 +2 自初版即成立；最高分 key `tetris_high_score_v1`，存储异常静默降级为 0。
