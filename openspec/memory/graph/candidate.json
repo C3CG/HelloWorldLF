@@ -3,7 +3,7 @@
   "recordVersion": 1,
   "rulesVersion": "graph-rules@1",
   "projectId": "HelloWorldLF",
-  "generatedAt": "2026-12-25T23:40:09Z",
+  "generatedAt": "2026-12-26T05:10:00Z",
   "nodes": [
     {
       "id": "idx-specs",
@@ -45,18 +45,26 @@
         }
       ],
       "workItems": [
+        "issue-1798255241099073812",
         "issue-1798208769392951443",
         "issue-1798188940308111227",
         "issue-1798164338915490642",
         "issue-1798096110919959071",
-        "issue-1798080541470328238"
+        "issue-1798080541470328238",
+        "issue-1798016707100965886",
+        "issue-1798004555255390068",
+        "issue-1797994499943248273"
       ],
       "archiveDirs": [
+        "openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score",
         "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece",
         "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score",
         "openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record",
         "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up",
-        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects"
+        "openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects",
+        "openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects",
+        "openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects",
+        "openspec/changes/archive/2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game"
       ]
     },
     {
@@ -71,13 +79,15 @@
         }
       ],
       "workItems": [
+        "issue-1798255241099073812",
         "issue-1798208769392951443",
         "issue-1798188940308111227",
         "issue-1798164338915490642",
         "issue-1798096110919959071",
         "issue-1798080541470328238",
         "issue-1798016707100965886",
-        "issue-1798004555255390068"
+        "issue-1798004555255390068",
+        "issue-1797994499943248273"
       ]
     },
     {
@@ -89,7 +99,7 @@
           "path": "openspec/memory/memory-weekly-2026-W52.md",
           "sourceType": "memory-weekly",
           "heading": "issue-1798164338915490642",
-          "line": 14
+          "line": 24
         }
       ],
       "workItems": [
@@ -108,7 +118,7 @@
           "path": "openspec/memory/memory-weekly-2026-W52.md",
           "sourceType": "memory-weekly",
           "heading": "issue-1798164338915490642",
-          "line": 12
+          "line": 22
         }
       ],
       "workItems": [
@@ -165,7 +175,7 @@
           "path": "openspec/memory/memory-weekly-2026-W52.md",
           "sourceType": "memory-weekly",
           "heading": "issue-1798096110919959071",
-          "line": 21
+          "line": 31
         }
       ],
       "workItems": [
@@ -236,7 +246,7 @@
           "path": "openspec/memory/memory-weekly-2026-W52.md",
           "sourceType": "memory-weekly",
           "heading": "issue-1798188940308111227",
-          "line": 40
+          "line": 50
         }
       ],
       "workItems": [
@@ -261,7 +271,9 @@
       "indexTarget": "openspec/specs/tetris-game/spec.md",
       "workItems": [
         "issue-1798188940308111227",
-        "issue-1798208769392951443"
+        "issue-1798208769392951443",
+        "issue-1798255241099073812",
+        "issue-1797994499943248273"
       ]
     },
     {
@@ -309,7 +321,7 @@
           "path": "openspec/memory/memory-weekly-2026-W52.md",
           "sourceType": "memory-weekly",
           "heading": "issue-1798208769392951443",
-          "line": 48
+          "line": 57
         }
       ],
       "workItems": [
@@ -351,6 +363,101 @@
       "workItems": [
         "issue-1798208769392951443"
       ]
+    },
+    {
+      "id": "decision-drop-score-keep-current",
+      "category": "decision",
+      "title": "软降/硬降加分保持现状，下落分不乘等级且 HUD 只刷新总分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798255241099073812",
+          "line": 14
+        }
+      ],
+      "workItems": [
+        "issue-1798255241099073812"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score"
+      ]
+    },
+    {
+      "id": "lesson-drop-score-engine-owned",
+      "category": "lesson",
+      "title": "下落分由引擎在成功位移时累加，重力与零距离不加分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798255241099073812",
+          "line": 14
+        }
+      ],
+      "workItems": [
+        "issue-1798255241099073812"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score"
+      ]
+    },
+    {
+      "id": "lesson-line-clear-effects-overlay",
+      "category": "lesson",
+      "title": "消行特效走透明顶层画布，引擎只回传行号与 combo",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798016707100965886",
+          "line": 66
+        }
+      ],
+      "workItems": [
+        "issue-1798016707100965886"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects"
+      ]
+    },
+    {
+      "id": "lesson-sound-engine-decouple",
+      "category": "lesson",
+      "title": "音效由入口层对比状态派发，引擎保持零音频依赖",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798004555255390068",
+          "line": 73
+        }
+      ],
+      "workItems": [
+        "issue-1798004555255390068"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects"
+      ]
+    },
+    {
+      "id": "lesson-engine-renderer-split",
+      "category": "lesson",
+      "title": "核心规则收口纯逻辑引擎，渲染与输入只消费快照",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1797994499943248273",
+          "line": 80
+        }
+      ],
+      "workItems": [
+        "issue-1797994499943248273"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game"
+      ]
     }
   ],
   "edges": [
@@ -367,7 +474,7 @@
           "heading": "历史周索引"
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -380,10 +487,10 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-weekly-2026-W52.md",
-          "line": 14
+          "line": 24
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -396,10 +503,10 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-weekly-2026-W52.md",
-          "line": 12
+          "line": 22
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -415,7 +522,7 @@
           "line": 21
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -446,7 +553,7 @@
           "line": 5
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -478,7 +585,7 @@
           "line": 25
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -491,10 +598,10 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-weekly-2026-W52.md",
-          "line": 21
+          "line": 31
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -510,7 +617,7 @@
           "line": 39
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -542,7 +649,7 @@
           "line": 43
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -555,10 +662,10 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-weekly-2026-W52.md",
-          "line": 40
+          "line": 50
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -589,7 +696,7 @@
           "line": 9
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -605,7 +712,7 @@
           "line": 7
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -621,7 +728,7 @@
           "line": 46
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -634,10 +741,10 @@
         {
           "type": "path",
           "path": "openspec/memory/memory-weekly-2026-W52.md",
-          "line": 48
+          "line": 57
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     },
     {
@@ -684,7 +791,117 @@
           "line": 12
         }
       ],
-      "weight": 1.0,
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-drop-decision-week",
+      "source": "decision-drop-score-keep-current",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 14
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-drop-lesson-week",
+      "source": "lesson-drop-score-engine-owned",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 14
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-drop-lesson-decision",
+      "source": "lesson-drop-score-engine-owned",
+      "target": "decision-drop-score-keep-current",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798255241099073812"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-drop-decision-cap",
+      "source": "decision-drop-score-keep-current",
+      "target": "cap-tetris-game",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798255241099073812"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-fx-lesson-week",
+      "source": "lesson-line-clear-effects-overlay",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 66
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-sound-lesson-week",
+      "source": "lesson-sound-engine-decouple",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 73
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-engine-lesson-week",
+      "source": "lesson-engine-renderer-split",
+      "target": "week-2026-W52",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W52.md",
+          "line": 80
+        }
+      ],
+      "weight": 1,
       "ruleVersion": "graph-rules@1"
     }
   ],

@@ -10,5 +10,6 @@
 | `2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects` | L1 | 2026-12-23 | - | 已归档（Verify PASS，单测 26/26、E2E 16/16，Accept COMPLETE 16/16，人工验收通过） |
 | `2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game` | L2 | 2026-12-23 | #1 | 已补录归档（核心单测 16/16 + QA 边界 8/8 通过；主流程已随 PR #2 在 Playwright 浏览器 E2E 16/16 验证通过，用户确认归档） |
 | gpd-rnd-issue-1798208769392951443-hold-piece | L2 | 2026-12-25 | - | 验收通过 |
+| gpd-rnd-issue-1798255241099073812-soft-hard-drop-score | L3 | 2026-12-26 | - | 验收通过 |
 
 最后刷新：2026-12-25

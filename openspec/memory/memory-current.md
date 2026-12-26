@@ -1,20 +1,22 @@
 # memory-current
 
-- **最近刷新**：2026-12-25
+- **最近刷新**：2026-12-26
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score`（工单：`issue-1798255241099073812`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece`（工单：`issue-1798208769392951443`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`（工单：`issue-1798188940308111227`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`（工单：`issue-1798164338915490642`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`（工单：`issue-1798096110919959071`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`（工单：`issue-1798080541470328238`）
-  - `openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`（工单：`issue-1798016707100965886`）
   - `openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects`（工单：`issue-1798004555255390068`）
+  - `openspec/changes/archive/2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game`（工单：`issue-1797994499943248273`）
+  - `openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`（工单：`issue-1798016707100965886`）
 
 ## 历史周索引
 
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
-| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | Hold 暂存与每回合一次交换归档、消行浮字展示本次得分归档、本地 Top 5 排行榜与破纪录基线判定归档、消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 软降/硬降加分保持现状归档、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版 |
 
 ## 已验证可复用工程实践
 
@@ -47,3 +49,8 @@
    - 新增对局可见槽位（如 Hold）时，状态放在领域引擎（类型 + 本回合可否操作标志），`getSnapshot` 加性导出预览字段；输入层只调用引擎方法，渲染只读快照。禁止只在入口脚本局部变量记账。
    - 每回合一次：成功操作后关闭标志，锁定并生成下一块后恢复；`start()`/`restart()` 清空槽位。换出块复用既有出生与碰撞路径，不另写一套 Game Over。
    - 本仓锚点：`holdType`/`canHold`/`hold()`、`getSnapshot().holdPiece`、Shift 忽略 `event.repeat`、Hold 预览复用 Next 画布绘制。
+7. **下落分由引擎在成功位移时累加且不乘等级**
+   - 软降仅在进行中且成功下移 1 格时 +1；碰撞锁定未下移不加分。硬降按实际下落格数 × 2，距离 0 不加分。重力 `tick()` 下落不加下落分。
+   - `_addScore` 不读取等级；锁定消行仍按 `100/300/500/800 × 升级前等级` 叠加。暂停、结束、待开始状态下软降/硬降不加分。HUD 只刷新总分。
+   - 需求确认保持现状时，用规格锁定既有口径并回归既有引擎用例，不按标题改分值常量。
+   - 本仓锚点：`SOFT_DROP_POINTS=1`、`HARD_DROP_POINTS=2`、`softDrop()` / `hardDrop()` / `tick()`、右侧 HUD 只写 `snap.score`。
