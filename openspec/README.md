@@ -20,6 +20,12 @@
 - 锁定记录：`openspec/prds/<id>/prd-lock.md`、`openspec/prds/<id>/req-handover-lock.md`。
 - `gpd-rnd evidence-pack`、`gpd-rnd handover`、`gpd-rnd prd-lock-check`、`gpd-rnd prd-naming`、`gpd-rnd gate-run --stage prd` 均按上述规范路径查找；旧文件名仅作只读兼容并告警，新产出不得双写。
 
+## 过程产物（不提交宿主仓库）
+
+- `openspec/prds/<id>/deliverables/`（PRD 阶段评审/反交底评审记录）与 `openspec/changes/archive/<id>/deliverables/`（归档 change 的评审、测试、验证、截图证据）是**过程产物**：只留在工作区供 `gate-run`/`archive-run`/`evidence-pack` 等本地门禁读取，由 `openspec/.gitignore` 忽略，不提交宿主仓库。
+- 需要长期保留的结论已固化到正文/索引（如 `openspec/changes/archive/index.md` 的结论列、`openspec/memory/` 周卡），不得依赖历史 `deliverables/` 追溯。
+- 归档检索只读 `changes/archive/` 的 `design.md`、`specs/`、`tasks.md` 与 `index.md` 摘要，不读历史 `deliverables/`。
+
 ## 单一真相源约定
 
 - **PRD 保留业务需求**：背景、目标、范围（`R-xx`）、非目标、验收标准（`AC-xx`）；不写设计与实现细节。

@@ -1,0 +1,5 @@
+# gpd-rnd 过程产物：只留在工作区供本地门禁读取，不提交宿主仓库
+# - prds/<id>/deliverables/：PRD 阶段评审/反交底评审记录
+# - changes/archive/<id>/deliverables/：归档 change 的评审、测试、验证、截图证据
+prds/*/deliverables/
+changes/archive/*/deliverables/
