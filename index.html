@@ -92,6 +92,19 @@
         </div>
       </div>
 
+      <div class="card">
+        <div class="card-label">暂存 Hold</div>
+        <div class="next-box">
+          <canvas
+            id="hold-canvas"
+            class="next-canvas"
+            width="120"
+            height="72"
+            aria-label="暂存方块预览"
+          ></canvas>
+        </div>
+      </div>
+
       <div class="actions">
         <button class="btn btn-primary" id="btn-pause" type="button">开始</button>
         <button class="btn" id="btn-restart" type="button">重开 (R)</button>
@@ -137,6 +150,7 @@
           <div class="key-row"><span>左右移动</span><span><kbd>←</kbd> <kbd>→</kbd> / <kbd>A</kbd> <kbd>D</kbd></span></div>
           <div class="key-row"><span>顺时针旋转</span><span><kbd>↑</kbd> / <kbd>W</kbd></span></div>
           <div class="key-row"><span>软降 / 硬降</span><span><kbd>↓</kbd> <kbd>S</kbd> / <kbd>Space</kbd></span></div>
+          <div class="key-row"><span>暂存 Hold</span><span><kbd>Shift</kbd></span></div>
           <div class="key-row"><span>暂停 / 重开</span><span><kbd>P</kbd> / <kbd>R</kbd></span></div>
           <div class="key-row"><span>静音切换</span><span><kbd>M</kbd></span></div>
         </div>

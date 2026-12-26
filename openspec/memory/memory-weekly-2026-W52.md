@@ -39,3 +39,12 @@
   - 计分公式保持 `100/300/500/800 × 消行时当前等级`，连击不加分；软降每格 +1、硬降每格 +2 不变。跨 10 行升级时仍按升级前等级计分。
   - 引擎在加分当时计算并回传 `lineClearScore`；浮字主标签格式为 `等级文案 +得分`（如 `TETRIS! +800`），Combo ≥ 2 仍显示 `COMBO xN`。
   - 禁止用锁定前后总分差分或特效层按当前等级重算：硬降分会混进浮字，升级后等级也会错。浮字得分不含软/硬降奖励。
+
+### `issue-1798208769392951443` — 暂存当前方块（Hold）并可交换
+- **归档目录**：`openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece`
+- **新增规格**：`openspec/specs/tetris-hold/spec.md`（R-01～R-09）；**更新规格**：`openspec/specs/tetris-game/spec.md`（开局/重开清空 Hold，HUD 与键位说明增加 Hold/Shift，`getSnapshot` 增加 `holdPiece`）
+- **关键实践与不变量**：
+  - Hold 只属于 `TetrisEngine`：`holdType` 仅存类型或 `null`，`canHold` 标记本回合是否可暂存；禁止只在 `main.js` 局部变量记账，否则暂停/重开与 `getSnapshot` 合同会失步。
+  - `hold()` 仅在 `playing` 且存在当前块且 `canHold===true` 时改状态；成功后 `canHold=false`。空槽消耗 Next 并 `_pullFromBag`，互换不拉袋、不改 Next。同一活动块锁定前再次 Shift 返回 false。
+  - 换出或新上场块走 `_createPiece` 默认朝向顶部居中；出生碰撞沿用现有 Game Over。`start()`/`restart()` 清空 Hold 并恢复 `canHold`。Game Over 保留 Hold 直到重开。
+  - 输入只用 `ShiftLeft`/`ShiftRight` 且忽略 `event.repeat`；成功暂存播放既有 `rotate`。HUD Hold 预览复用 Next 画布绘制，空槽清屏；`getSnapshot().holdPiece` 为 `{ type, matrix }` 或 `null`。

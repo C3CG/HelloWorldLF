@@ -2,6 +2,7 @@
 
 - **最近刷新**：2026-12-25
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece`（工单：`issue-1798208769392951443`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`（工单：`issue-1798188940308111227`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`（工单：`issue-1798164338915490642`）
   - `openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`（工单：`issue-1798096110919959071`）
@@ -13,7 +14,7 @@
 
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
-| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 消行浮字展示本次得分归档、本地 Top 5 排行榜与破纪录基线判定归档、消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | Hold 暂存与每回合一次交换归档、消行浮字展示本次得分归档、本地 Top 5 排行榜与破纪录基线判定归档、消行点赞（👍）气泡特效归档、Game Over 爆炸特效与时序控制器归档、`.gpd-rnd/config.json` 正则覆写经验 |
 
 ## 已验证可复用工程实践
 
@@ -42,3 +43,7 @@
 5. **事件得分展示以引擎回传值为准**
    - 领域引擎在计分当时计算本次事件得分并随结果回传；展示层只渲染该值。禁止展示层按事后状态重算，也禁止用总分差分：中间可能已升级，且总分可能已含下落等其它奖励。
    - 本仓锚点：消行浮字使用 `lineClearScore`（`100/300/500/800 × 消行时等级`），主标签如 `TETRIS! +800`；硬降分只进入右侧总分。
+6. **局内 HUD 槽位由引擎持有并经快照暴露**
+   - 新增对局可见槽位（如 Hold）时，状态放在领域引擎（类型 + 本回合可否操作标志），`getSnapshot` 加性导出预览字段；输入层只调用引擎方法，渲染只读快照。禁止只在入口脚本局部变量记账。
+   - 每回合一次：成功操作后关闭标志，锁定并生成下一块后恢复；`start()`/`restart()` 清空槽位。换出块复用既有出生与碰撞路径，不另写一套 Game Over。
+   - 本仓锚点：`holdType`/`canHold`/`hold()`、`getSnapshot().holdPiece`、Shift 忽略 `event.repeat`、Hold 预览复用 Next 画布绘制。

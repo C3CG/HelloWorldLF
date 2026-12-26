@@ -55,6 +55,8 @@ export class TetrisEngine {
     this.combo = 0;
     this.currentPiece = null;
     this.nextPiece = null;
+    this.holdType = null;
+    this.canHold = false;
   }
 
   _refillBag() {
@@ -104,7 +106,35 @@ export class TetrisEngine {
     this.status = GAME_STATES.PLAYING;
     this.currentPiece = this._createPiece(this._pullFromBag());
     this.nextPiece = this._createPiece(this._pullFromBag());
+    this.holdType = null;
+    this.canHold = true;
     return this.getSnapshot();
+  }
+
+  hold() {
+    if (this.status !== GAME_STATES.PLAYING || !this.currentPiece || !this.canHold) {
+      return false;
+    }
+
+    const incomingType = this.currentPiece.type;
+    let spawned;
+    if (this.holdType === null) {
+      spawned = this._createPiece(this.nextPiece.type);
+      this.nextPiece = this._createPiece(this._pullFromBag());
+    } else {
+      spawned = this._createPiece(this.holdType);
+    }
+
+    this.holdType = incomingType;
+    this.canHold = false;
+
+    if (this.hasCollision(spawned.matrix, spawned.row, spawned.col)) {
+      this.status = GAME_STATES.GAMEOVER;
+      this.currentPiece = null;
+    } else {
+      this.currentPiece = spawned;
+    }
+    return true;
   }
 
   restart() {
@@ -338,6 +368,7 @@ export class TetrisEngine {
           this.combo = 0;
           this.status = GAME_STATES.GAMEOVER;
           this.currentPiece = null;
+          this.canHold = false;
           return { clearedLines: 0, clearedRowIndices: [], combo: 0, lineClearScore: 0 };
         }
         this.board[targetRow][targetCol] = type;
@@ -363,8 +394,10 @@ export class TetrisEngine {
     if (this.hasCollision(spawned.matrix, spawned.row, spawned.col)) {
       this.status = GAME_STATES.GAMEOVER;
       this.currentPiece = null;
+      this.canHold = false;
     } else {
       this.currentPiece = spawned;
+      this.canHold = true;
     }
 
     return {
@@ -395,6 +428,12 @@ export class TetrisEngine {
         ? {
             type: this.nextPiece.type,
             matrix: cloneMatrix(this.nextPiece.matrix),
+          }
+        : null,
+      holdPiece: this.holdType
+        ? {
+            type: this.holdType,
+            matrix: cloneMatrix(TETROMINO_SHAPES[this.holdType]),
           }
         : null,
       score: this.score,

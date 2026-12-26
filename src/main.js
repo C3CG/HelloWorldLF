@@ -120,6 +120,7 @@ function initGame() {
   const boardCanvas = document.getElementById('board-canvas');
   const effectsCanvas = document.getElementById('effects-canvas');
   const nextCanvas = document.getElementById('next-canvas');
+  const holdCanvas = document.getElementById('hold-canvas');
   const statusPill = document.getElementById('status-pill');
   const statScore = document.getElementById('stat-score');
   const statHighScore = document.getElementById('stat-high-score');
@@ -155,7 +156,7 @@ function initGame() {
   const boardLogicalWidth = boardCanvas.width;
   const boardLogicalHeight = boardCanvas.height;
   const engine = new TetrisEngine({ highScore: persistedHighScore });
-  const renderer = new TetrisRenderer(boardCanvas, nextCanvas);
+  const renderer = new TetrisRenderer(boardCanvas, nextCanvas, holdCanvas);
   const soundEngine = new SoundEngine(loadAudioPrefs());
 
   const reducedMotionQuery =
@@ -496,6 +497,28 @@ function initGame() {
           handleMuteToggle();
         }
         break;
+      case 'ShiftLeft':
+      case 'ShiftRight': {
+        if (event.repeat) {
+          break;
+        }
+        const prevStatus = engine.status;
+        if (engine.hold()) {
+          soundEngine.play('rotate');
+          if (engine.status === GAME_STATES.GAMEOVER && prevStatus !== GAME_STATES.GAMEOVER) {
+            soundEngine.play('gameOver');
+            dispatchLockEffects(
+              effectsEngine,
+              { clearedLines: 0, locked: true },
+              { prevStatus, nextStatus: engine.status },
+              handleGameOverEffects
+            );
+          }
+          dropAccumulator = 0;
+          syncUi();
+        }
+        break;
+      }
       default:
         break;
     }

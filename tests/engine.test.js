@@ -658,3 +658,198 @@ describe('Storage - localStorage 最高分持久化与异常降级 (R-06, D-05)'
     assert.equal(saveHighScore(999, brokenStorage), false);
   });
 });
+
+function cloneShape(type) {
+  return TETROMINO_SHAPES[type].map((row) => [...row]);
+}
+
+function expectedSpawn(type) {
+  const matrix = cloneShape(type);
+  return {
+    type,
+    matrix,
+    row: 0,
+    col: Math.floor((BOARD_COLS - matrix[0].length) / 2),
+  };
+}
+
+function clearBoard(engine) {
+  engine.board = Array.from({ length: BOARD_ROWS }, () => Array(BOARD_COLS).fill(null));
+}
+
+describe('TetrisEngine - Hold 暂存与交换 (tetris-hold R-01–R-07)', () => {
+  it('开局快照 holdPiece 为 null，Next 仍按既有规则提供', () => {
+    const engine = new TetrisEngine({ rng: createFixedRng([0.3]) });
+    engine.start();
+    const snap = engine.getSnapshot();
+
+    assert.equal(snap.holdPiece, null);
+    assert.ok(TETROMINO_TYPES.includes(snap.nextPiece.type));
+    assert.ok(snap.nextPiece.matrix);
+  });
+
+  it('空槽暂存后 Hold 为原当前类型，Next 上场并刷新 Next', () => {
+    const engine = createControlledEngine();
+    const before = engine.getSnapshot();
+    const heldType = before.currentPiece.type;
+    const nextType = before.nextPiece.type;
+
+    assert.equal(engine.hold(), true);
+
+    const after = engine.getSnapshot();
+    assert.equal(after.holdPiece.type, heldType);
+    assert.deepEqual(after.holdPiece.matrix, cloneShape(heldType));
+    assert.equal(after.currentPiece.type, nextType);
+    assert.deepEqual(
+      {
+        type: after.currentPiece.type,
+        matrix: after.currentPiece.matrix,
+        row: after.currentPiece.row,
+        col: after.currentPiece.col,
+      },
+      expectedSpawn(nextType)
+    );
+    assert.notEqual(after.nextPiece.type, nextType);
+    assert.equal(engine.hold(), false);
+  });
+
+  it('移动或旋转后暂存，换出块以默认朝向出现在顶部居中', () => {
+    const engine = createControlledEngine();
+    engine.moveLeft();
+    engine.rotateClockwise();
+    const nextType = engine.getSnapshot().nextPiece.type;
+
+    assert.equal(engine.hold(), true);
+
+    const spawned = engine.getSnapshot().currentPiece;
+    assert.deepEqual(
+      {
+        type: spawned.type,
+        matrix: spawned.matrix,
+        row: spawned.row,
+        col: spawned.col,
+      },
+      expectedSpawn(nextType)
+    );
+  });
+
+  it('锁定后再暂存则与 Hold 互换且 Next 不变', () => {
+    const engine = createControlledEngine();
+    assert.equal(engine.hold(), true);
+    const heldType = engine.getSnapshot().holdPiece.type;
+
+    clearBoard(engine);
+    engine.hardDrop();
+    assert.equal(engine.status, GAME_STATES.PLAYING);
+
+    const beforeSwap = engine.getSnapshot();
+    const currentType = beforeSwap.currentPiece.type;
+    const nextType = beforeSwap.nextPiece.type;
+
+    assert.equal(engine.hold(), true);
+
+    const after = engine.getSnapshot();
+    assert.equal(after.currentPiece.type, heldType);
+    assert.deepEqual(
+      {
+        type: after.currentPiece.type,
+        matrix: after.currentPiece.matrix,
+        row: after.currentPiece.row,
+        col: after.currentPiece.col,
+      },
+      expectedSpawn(heldType)
+    );
+    assert.equal(after.holdPiece.type, currentType);
+    assert.equal(after.nextPiece.type, nextType);
+  });
+
+  it('同一活动块锁定前再次 hold 返回 false 且状态不变', () => {
+    const engine = createControlledEngine();
+    assert.equal(engine.hold(), true);
+    const afterFirst = engine.getSnapshot();
+
+    assert.equal(engine.hold(), false);
+
+    const afterSecond = engine.getSnapshot();
+    assert.deepEqual(afterSecond.currentPiece, afterFirst.currentPiece);
+    assert.deepEqual(afterSecond.holdPiece, afterFirst.holdPiece);
+    assert.deepEqual(afterSecond.nextPiece, afterFirst.nextPiece);
+  });
+
+  it('idle / paused / gameover 下 hold 返回 false 且 Hold 与当前块不变', () => {
+    const idleEngine = new TetrisEngine();
+    assert.equal(idleEngine.hold(), false);
+    assert.equal(idleEngine.getSnapshot().holdPiece, null);
+    assert.equal(idleEngine.currentPiece, null);
+
+    const pausedEngine = createControlledEngine();
+    assert.equal(pausedEngine.hold(), true);
+    const pausedHold = pausedEngine.getSnapshot().holdPiece;
+    assert.equal(pausedEngine.pause(), true);
+    const pausedCurrent = pausedEngine.getSnapshot().currentPiece;
+    assert.equal(pausedEngine.hold(), false);
+    assert.deepEqual(pausedEngine.getSnapshot().holdPiece, pausedHold);
+    assert.deepEqual(pausedEngine.getSnapshot().currentPiece, pausedCurrent);
+
+    const overEngine = createControlledEngine();
+    for (let r = 0; r <= 3; r += 1) {
+      for (let c = 3; c <= 6; c += 1) {
+        overEngine.board[r][c] = 'Z';
+      }
+    }
+    overEngine.currentPiece = {
+      type: 'O',
+      matrix: cloneShape('O'),
+      row: 18,
+      col: 0,
+    };
+    overEngine.hardDrop();
+    assert.equal(overEngine.status, GAME_STATES.GAMEOVER);
+    const overHold = overEngine.getSnapshot().holdPiece;
+    assert.equal(overEngine.hold(), false);
+    assert.deepEqual(overEngine.getSnapshot().holdPiece, overHold);
+    assert.equal(overEngine.currentPiece, null);
+  });
+
+  it('暂存后新块出生碰撞则 gameover，Hold 保留至重开', () => {
+    const engine = createControlledEngine();
+    for (let r = 0; r <= 3; r += 1) {
+      for (let c = 3; c <= 6; c += 1) {
+        engine.board[r][c] = 'Z';
+      }
+    }
+    const heldType = engine.currentPiece.type;
+
+    assert.equal(engine.hold(), true);
+    assert.equal(engine.status, GAME_STATES.GAMEOVER);
+    assert.equal(engine.currentPiece, null);
+    assert.equal(engine.getSnapshot().holdPiece.type, heldType);
+
+    engine.restart();
+    const snap = engine.getSnapshot();
+    assert.equal(snap.status, GAME_STATES.PLAYING);
+    assert.equal(snap.holdPiece, null);
+  });
+
+  it('start / restart 清空 Hold 并恢复可暂存', () => {
+    const engine = createControlledEngine();
+    assert.equal(engine.hold(), true);
+    assert.ok(engine.getSnapshot().holdPiece);
+
+    engine.start();
+    assert.equal(engine.getSnapshot().holdPiece, null);
+    assert.equal(engine.hold(), true);
+
+    engine.restart();
+    assert.equal(engine.getSnapshot().holdPiece, null);
+    assert.equal(engine.hold(), true);
+  });
+
+  it('暂停不恢复本回合暂存次数，继续后仍遵守 canHold', () => {
+    const engine = createControlledEngine();
+    assert.equal(engine.hold(), true);
+    assert.equal(engine.pause(), true);
+    assert.equal(engine.resume(), true);
+    assert.equal(engine.hold(), false);
+  });
+});

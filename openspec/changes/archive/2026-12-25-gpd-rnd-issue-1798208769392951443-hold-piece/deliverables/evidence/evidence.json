@@ -1,0 +1,808 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-25T23:36:07.542Z",
+  "change": "gpd-rnd-issue-1798208769392951443-hold-piece",
+  "changeDir": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece",
+  "evidenceDir": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence",
+  "changedFiles": [
+    {
+      "path": "index.html",
+      "status": "M"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/.openspec.yaml",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/carry-over-list.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/dev-log.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/tiering.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/ui-wireframe.html",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/ui-wireframe.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/workflow-state.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/详细设计说明书.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/proposal.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/specs/tetris-game/spec.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/specs/tetris-hold/spec.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/PRD.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/req-handover.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/代码证据锚点.md",
+      "status": "A"
+    },
+    {
+      "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/需求分析文档.md",
+      "status": "A"
+    },
+    {
+      "path": "src/engine.js",
+      "status": "M"
+    },
+    {
+      "path": "src/main.js",
+      "status": "M"
+    },
+    {
+      "path": "src/renderer.js",
+      "status": "M"
+    },
+    {
+      "path": "tests/engine.test.js",
+      "status": "M"
+    }
+  ],
+  "diffstat": {
+    "summary": "index.html                                         |  14 ++\n .../.openspec.yaml                                 |   2 +\n .../deliverables/carry-over-list.md                |  13 ++\n .../deliverables/code-review.md                    | 105 +++++++++++\n .../deliverables/design-review-round1.md           |  83 +++++++++\n .../deliverables/dev-log.md                        |  39 ++++\n .../deliverables/tiering.md                        |  36 ++++\n .../deliverables/ui-wireframe.html                 |  35 ++++\n .../deliverables/ui-wireframe.md                   |   9 +\n .../deliverables/workflow-state.md                 |  13 ++\n ...272\\244\\344\\272\\222\\347\\237\\251\\351\\230\\265.md\" |  18 ++\n ...256\\241\\350\\257\\264\\346\\230\\216\\344\\271\\246.md\" | 140 ++++++++++++++\n .../design.md                                      | 137 ++++++++++++++\n .../proposal.md                                    |  89 +++++++++\n .../specs/tetris-game/spec.md                      |  25 +++\n .../specs/tetris-hold/spec.md                      | 102 +++++++++++\n .../tasks.md                                       |  17 ++\n ...gpd-rnd-issue-1798208769392951443-hold-piece.md |  74 ++++++++\n .../PRD.md                                         |  74 ++++++++\n .../req-handover.md                                | 203 +++++++++++++++++++++\n ...257\\201\\346\\215\\256\\351\\224\\232\\347\\202\\271.md\" |  37 ++++\n ...210\\206\\346\\236\\220\\346\\226\\207\\346\\241\\243.md\" | 203 +++++++++++++++++++++\n src/engine.js                                      |  39 ++++\n src/main.js                                        |  25 ++-\n src/renderer.js                                    |  27 ++-\n tests/engine.test.js                               | 195 ++++++++++++++++++++\n 26 files changed, 1745 insertions(+), 9 deletions(-)",
+    "files": [
+      {
+        "path": "index.html",
+        "added": 14,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/.openspec.yaml",
+        "added": 2,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/carry-over-list.md",
+        "added": 13,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+        "added": 105,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+        "added": 83,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/dev-log.md",
+        "added": 39,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/tiering.md",
+        "added": 36,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/ui-wireframe.html",
+        "added": 35,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/ui-wireframe.md",
+        "added": 9,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/workflow-state.md",
+        "added": 13,
+        "deleted": 0
+      },
+      {
+        "path": "\"openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/\\344\\272\\244\\344\\272\\222\\347\\237\\251\\351\\230\\265.md\"",
+        "added": 18,
+        "deleted": 0
+      },
+      {
+        "path": "\"openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/\\350\\257\\246\\347\\273\\206\\350\\256\\276\\350\\256\\241\\350\\257\\264\\346\\230\\216\\344\\271\\246.md\"",
+        "added": 140,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+        "added": 137,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/proposal.md",
+        "added": 89,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/specs/tetris-game/spec.md",
+        "added": 25,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/specs/tetris-hold/spec.md",
+        "added": 102,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+        "added": 17,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece.md",
+        "added": 74,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/PRD.md",
+        "added": 74,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/req-handover.md",
+        "added": 203,
+        "deleted": 0
+      },
+      {
+        "path": "\"openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/\\344\\273\\243\\347\\240\\201\\350\\257\\201\\346\\215\\256\\351\\224\\232\\347\\202\\271.md\"",
+        "added": 37,
+        "deleted": 0
+      },
+      {
+        "path": "\"openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece/\\351\\234\\200\\346\\261\\202\\345\\210\\206\\346\\236\\220\\346\\226\\207\\346\\241\\243.md\"",
+        "added": 203,
+        "deleted": 0
+      },
+      {
+        "path": "src/engine.js",
+        "added": 39,
+        "deleted": 0
+      },
+      {
+        "path": "src/main.js",
+        "added": 24,
+        "deleted": 1
+      },
+      {
+        "path": "src/renderer.js",
+        "added": 19,
+        "deleted": 8
+      },
+      {
+        "path": "tests/engine.test.js",
+        "added": 195,
+        "deleted": 0
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+        "added": 19,
+        "deleted": 0,
+        "untracked": true
+      },
+      {
+        "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/详细设计说明书.md",
+        "added": 141,
+        "deleted": 0,
+        "untracked": true
+      }
+    ]
+  },
+  "testCommands": [
+    {
+      "source": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+      "line": 24,
+      "command": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/**",
+      "exitCode": null
+    },
+    {
+      "source": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+      "line": 25,
+      "command": "openspec/prds/gpd-rnd-issue-1798208769392951443-hold-piece.md",
+      "exitCode": null
+    },
+    {
+      "source": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/dev-log.md",
+      "line": 29,
+      "command": "node --check src/engine.js src/renderer.js src/main.js",
+      "exitCode": null
+    },
+    {
+      "source": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/dev-log.md",
+      "line": 30,
+      "command": "node --test tests/engine.test.js",
+      "exitCode": null
+    },
+    {
+      "source": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/dev-log.md",
+      "line": 31,
+      "command": "npm test",
+      "exitCode": null
+    }
+  ],
+  "packageScripts": [
+    {
+      "name": "test",
+      "command": "node --test tests/*.test.js"
+    }
+  ],
+  "visualEvidenceDir": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual",
+  "visualEvidence": [
+    {
+      "file": "AC-01-shiftleft-empty-hold.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-01-shiftleft-empty-hold.png",
+      "bytes": 147303
+    },
+    {
+      "file": "AC-02-shiftright-swap.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-02-shiftright-swap.png",
+      "bytes": 148646
+    },
+    {
+      "file": "AC-03-second-shift-ignored.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-03-second-shift-ignored.png",
+      "bytes": 147303
+    },
+    {
+      "file": "AC-04-gameover-hold-retained.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-04-gameover-hold-retained.png",
+      "bytes": 269296
+    },
+    {
+      "file": "AC-05-MX-12-paused-hold-visible.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-05-MX-12-paused-hold-visible.png",
+      "bytes": 166747
+    },
+    {
+      "file": "AC-06-MX-01-start-hold-empty.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-01-start-hold-empty.png",
+      "bytes": 147597
+    },
+    {
+      "file": "AC-06-MX-08-restart-hold-empty.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-08-restart-hold-empty.png",
+      "bytes": 148226
+    },
+    {
+      "file": "AC-07-idle-first-screen.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-07-idle-first-screen.png",
+      "bytes": 157592
+    },
+    {
+      "file": "AC-08-existing-keys-after-hold.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-existing-keys-after-hold.png",
+      "bytes": 148327
+    },
+    {
+      "file": "AC-08-stack-gameover-overlay.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-stack-gameover-overlay.png",
+      "bytes": 259854
+    },
+    {
+      "file": "UI-mobile-390-hold-hud.png",
+      "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/UI-mobile-390-hold-hud.png",
+      "bytes": 70294
+    }
+  ],
+  "acceptanceCriteria": [
+    {
+      "id": "AC-01",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 85,
+          "text": "| AC-01 | 6 | 同 R-01 | `tests/engine.test.js:691-714` | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 20,
+          "text": "| D-02 单一 `hold()` | 空槽拉 Next；已有则互换；只留类型 | R-01 R-03 AC-01 AC-02 | `src/engine.js:78-87` `360-368` |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 70,
+          "text": "| `specs/tetris-hold/spec.md` R-08；`design.md` §8；`tasks.md` 任务 7 | ALG-02 2.2 | R-08 要求成功播 rotate、失败不播。§8 只覆盖 PRD AC-01～08；任务 7 人工 Accept 未列音效。音效验收无落点。 | 把 R-0"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 8,
+          "text": "| MX-02 | playing 且 Hold 为空时按左或右 Shift | `handleKeyDown` → `hold()` | 空槽暂存 | 否 | Hold 显示原当前块；Next 成为当前块；Next 预览刷新 | 无 | 触发前：playing，Hold 空，本回合未暂存；触发后：Hold 为原类型，"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 120,
+          "text": "| AC-01 | tetris-hold R-01 空槽 | 引擎单测 + 人工看 Hold/Next |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+          "line": 16,
+          "text": "- [ ] 6. Spec 自测：扩展 `tests/engine.test.js` 覆盖空槽暂存、互换、同回合拒绝、非 playing 拒绝、锁定后再暂存、出生碰撞 Game Over、`start`/`restart` 清空、`holdPiece` 形状、既有开局/Next 回归。运行 `npm test`，退出码"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+          "line": 17,
+          "text": "- [ ] 7. 人工 Accept：playing 下左右 Shift 空槽与互换、同块二次 Shift 无效、暂停可见 Hold 但 Shift 无效、重开 Hold 为空、键位说明含 Shift、原键位与 Next 仍可用。对应：AC-01–AC-08。本条不作为 `npm test` 门禁。"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-01-shiftleft-empty-hold.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-02",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 86,
+          "text": "| AC-02 | 6 | 同 R-03 互换 | `tests/engine.test.js:736-764` | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 20,
+          "text": "| D-02 单一 `hold()` | 空槽拉 Next；已有则互换；只留类型 | R-01 R-03 AC-01 AC-02 | `src/engine.js:78-87` `360-368` |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 9,
+          "text": "| MX-03 | 下一块锁定后再按 Shift | 锁定后 `hold()` | 与 Hold 互换 | 否 | 当前块变为原 Hold 类型；Hold 显示刚存入类型；Next 不变 | 出生碰撞则进入 Game Over | 触发前：playing，Hold 非空，本回合未暂存；触发后：类型互换；断言：Next "
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 121,
+          "text": "| AC-02 | tetris-hold R-03 锁定后再换 | 引擎单测 |"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-02-shiftright-swap.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-03",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 87,
+          "text": "| AC-03 | 6 | 同 R-03 二次拒绝 | `tests/engine.test.js:766-777` | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 21,
+          "text": "| D-03 锁定后恢复 canHold | 成功上场后才允许再暂存 | R-03 AC-03 | `src/engine.js:330-368` |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 10,
+          "text": "| MX-04 | 同一活动块锁定前再按 Shift | `hold()` | 拒绝再次暂存 | 否 | 画面保持第一次暂存后的结果 | 无交换、无 rotate 音效 | 触发前：本回合已暂存且未锁定；触发后：当前/Hold/Next 不变；断言：`hold()` 为 false | R-03 AC-03 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 122,
+          "text": "| AC-03 | tetris-hold R-03 同回合二次 Shift | 引擎单测 |"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-03-second-shift-ignored.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-04",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/carry-over-list.md",
+          "line": 7,
+          "text": "| DR1-P1-01 | P1 | design-review-round1 | 维持承接 | 对照 `design.md` §8 AC-04 与 `tasks.md` 任务 6 是否断言默认朝向/顶部居中 | tetris-hold R-04 Scenario 换出块重置朝向与位置 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/carry-over-list.md",
+          "line": 8,
+          "text": "| DR1-P1-02 | P1 | design-review-round1 | 维持承接 | 对照 D-05 与 `src/main.js:58-61` `86-91` `545-561` 锁定出生 Game Over 路径 | PRD AC-04；交互矩阵 MX-07 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 88,
+          "text": "| AC-04 | 6 | 同 R-04 | `tests/engine.test.js:716-733,814-826` | 已覆盖 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 25,
+          "text": "| 出生碰撞 Game Over | 与 `_lockAndAdvance` 同引擎口径 | R-04 AC-04 | `src/engine.js:363-368` |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 67,
+          "text": "| `design.md` §8 AC-04；`tasks.md` 任务 6 | ALG-02 2.2 | AC-04 只映射「出生碰撞」单测，未把「换出块默认朝向、顶部居中、丢弃原旋转与位置」写成可判定断言。实现可只测 Game Over 仍声称覆盖 AC-04。 | 在验收映射与任务 6 增加：移动/旋转后 Hol"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 67,
+          "text": "| `design.md` §8 AC-04；`tasks.md` 任务 6 | ALG-02 2.2 | AC-04 只映射「出生碰撞」单测，未把「换出块默认朝向、顶部居中、丢弃原旋转与位置」写成可判定断言。实现可只测 Game Over 仍声称覆盖 AC-04。 | 在验收映射与任务 6 增加：移动/旋转后 Hol"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 67,
+          "text": "| `design.md` §8 AC-04；`tasks.md` 任务 6 | ALG-02 2.2 | AC-04 只映射「出生碰撞」单测，未把「换出块默认朝向、顶部居中、丢弃原旋转与位置」写成可判定断言。实现可只测 Game Over 仍声称覆盖 AC-04。 | 在验收映射与任务 6 增加：移动/旋转后 Hol"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 68,
+          "text": "| `design.md` D-05；PRD AC-04「按现有规则 Game Over」 | ALG-02 2.2 / 关键失败 | Hold 成功仅写 `play('rotate')` 与 `syncUi()`。锁定后出生碰撞的现路径还会 `play('gameOver')` 并 `triggerGameOverE"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 13,
+          "text": "| MX-07 | 暂存后新块出生即碰撞 | `hold()` 出生检测 | 按现规则 Game Over | 否 | Game Over 覆盖层 | 本局结束 | 触发前：顶部出生格被占；触发后：`status=gameover`，`currentPiece=null`；断言：Hold 可仍显示刚存入类型直到重开 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 123,
+          "text": "| AC-04 | tetris-hold R-04 | 引擎单测出生碰撞 |"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/carry-over-list.md",
+          "kind": "doc",
+          "note": "引用 AC-04（第 8 行）"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-01-shiftleft-empty-hold.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-02-shiftright-swap.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-03-second-shift-ignored.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-04-gameover-hold-retained.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-05-MX-12-paused-hold-visible.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-01-start-hold-empty.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-08-restart-hold-empty.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-07-idle-first-screen.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-existing-keys-after-hold.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-stack-gameover-overlay.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/UI-mobile-390-hold-hud.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-05",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 89,
+          "text": "| AC-05 | 6 | 同 R-02 | `tests/engine.test.js:779-812` | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 11,
+          "text": "| MX-05 | idle / paused / gameover 按 Shift | `hold()` | 拒绝暂存 | 否 | paused 时仍显示已暂存块 | 无交换 | 触发前：非 playing；触发后：Hold 与当前块不变；断言：状态机不因 Shift 改变 | R-02 AC-05 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 18,
+          "text": "| MX-12 | 暂停后继续 | `togglePause` | 暂停展示 Hold | 否 | 暂停层出现；Hold 预览仍在 | 暂停中 Shift 无效 | 触发前：playing 且 Hold 非空；触发后：paused，Hold 仍显示；断言：继续后可在新回合规则下暂存 | R-05 AC-05 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 124,
+          "text": "| AC-05 | tetris-hold R-02 非 playing | 引擎单测 |"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-05-MX-12-paused-hold-visible.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-06",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 90,
+          "text": "| AC-06 | 6 | 同 R-06 | `tests/engine.test.js:834-846` | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 19,
+          "text": "| D-01/D-07 Hold 在引擎，开局清空 | `holdType`+`canHold`；`start()`/`restart()` 清空 | R-06 AC-06 | `src/engine.js:49-57` `97-112` 已核对 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 7,
+          "text": "| MX-01 | 点击开始 | `start` / `startOrRestart` | 开局并清空 Hold | 否 | 当前块、Next、Hold 空画布 | 无 | 触发前：idle 或任意；触发后：playing，`holdPiece=null`，`canHold=true`；断言：Hold 画布空 | R-"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 14,
+          "text": "| MX-08 | 按 R 或点击重开 | `startOrRestart` | 重开并清空 Hold | 否 | 新棋盘，Hold 预览为空 | 无 | 触发前：Hold 非空；触发后：playing，`holdPiece=null`；断言：Hold 画布空 | R-06 AC-06 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 125,
+          "text": "| AC-06 | tetris-hold R-06 / tetris-game R-01 | 引擎单测 restart |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+          "line": 16,
+          "text": "- [ ] 6. Spec 自测：扩展 `tests/engine.test.js` 覆盖空槽暂存、互换、同回合拒绝、非 playing 拒绝、锁定后再暂存、出生碰撞 Game Over、`start`/`restart` 清空、`holdPiece` 形状、既有开局/Next 回归。运行 `npm test`，退出码"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-01-start-hold-empty.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-08-restart-hold-empty.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-07",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 91,
+          "text": "| AC-07 | 5 | `index.html:153` | 任务 5 DOM | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/design-review-round1.md",
+          "line": 24,
+          "text": "| D-06 HUD Hold 预览 | Next 下 120×72，复用绘制 | R-05 AC-07 | `index.html:82-93` `styles.css:319-324` `408-423` `src/renderer.js:154-197` |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 15,
+          "text": "| MX-09 | 查看键盘操作说明 | 页面渲染 | 展示 Shift 暂存 | 否 | 说明含 Shift 暂存，原键位仍在 | 无 | 触发前：打开页面；触发后：键位区可见 Shift；断言：方向键等说明仍在 | R-07 AC-07 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 126,
+          "text": "| AC-07 | tetris-game R-06 键位说明 | DOM 检查 / 人工 Accept |"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-01-shiftleft-empty-hold.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-02-shiftright-swap.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-03-second-shift-ignored.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-04-gameover-hold-retained.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-05-MX-12-paused-hold-visible.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-01-start-hold-empty.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-06-MX-08-restart-hold-empty.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-07-idle-first-screen.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-existing-keys-after-hold.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-stack-gameover-overlay.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/UI-mobile-390-hold-hud.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    },
+    {
+      "id": "AC-08",
+      "definedIn": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/code-review.md",
+          "line": 92,
+          "text": "| AC-08 | 6 | 既有键位与 Next | `tests/engine.test.js:52-66,87-214` | 已覆盖 |"
+        }
+      ],
+      "references": [
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/交互矩阵.md",
+          "line": 16,
+          "text": "| MX-10 | 使用原有移动/旋转/下落 | 既有 keydown | 既有操控与 Next | 否 | 棋盘与 Next 按原规则更新 | 碰撞则移动失败，与原来相同 | 触发前：playing；触发后：原键位仍有效；断言：Next 预览仍刷新 | R-08 AC-08 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/design.md",
+          "line": 127,
+          "text": "| AC-08 | tetris-game R-06 现有键位与 Next | 既有单测 + 人工 |"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+          "line": 16,
+          "text": "- [ ] 6. Spec 自测：扩展 `tests/engine.test.js` 覆盖空槽暂存、互换、同回合拒绝、非 playing 拒绝、锁定后再暂存、出生碰撞 Game Over、`start`/`restart` 清空、`holdPiece` 形状、既有开局/Next 回归。运行 `npm test`，退出码"
+        },
+        {
+          "file": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/tasks.md",
+          "line": 17,
+          "text": "- [ ] 7. 人工 Accept：playing 下左右 Shift 空槽与互换、同块二次 Shift 无效、暂停可见 Hold 但 Shift 无效、重开 Hold 为空、键位说明含 Shift、原键位与 Next 仍可用。对应：AC-01–AC-08。本条不作为 `npm test` 门禁。"
+        }
+      ],
+      "candidateEvidence": [
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-existing-keys-after-hold.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        },
+        {
+          "path": "openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual/AC-08-stack-gameover-overlay.png",
+          "kind": "visual",
+          "note": "视觉证据目录 openspec/changes/gpd-rnd-issue-1798208769392951443-hold-piece/deliverables/evidence/qa-visual"
+        }
+      ]
+    }
+  ],
+  "gaps": [
+    "5 条测试命令未记录退出码，请 QA 补实跑结论"
+  ]
+}
