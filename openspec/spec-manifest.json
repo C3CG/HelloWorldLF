@@ -1,8 +1,8 @@
 {
   "tool": "gpd-rnd",
-  "specVersion": "4.7.0",
+  "specVersion": "4.8.0",
   "managed": {
-    "guides/flow-guides/gpd-rnd-agent-flow.md": "63931db3356d41515beeecc90106ab75e793ccd3b2a2f2334dec43a9158e634b",
+    "guides/flow-guides/gpd-rnd-agent-flow.md": "ded6ee9ca668efce24e10759392a5a83230b8d7d961d8942d7fcf749bef1265d",
     "guides/flow-guides/gpd-rnd-prd-product-guide.md": "08c8bd059acbc4da0a96ded1accfb9f1412a1ad668d6f227f68b000189734d38",
     "guides/flow-guides/gpd-rnd-req-handover-guide.md": "e2ae571ab702dfdc892a4a7f91cb7fb8428ab171ba92c16e7631db9452d47faa",
     "guides/skeletons/archive-index-entry.template.md": "67dffda769b4501087146f1eafa8bb79e06260b1fa0f49492370afc38a0277b1",
