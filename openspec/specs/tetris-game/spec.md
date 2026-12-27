@@ -99,3 +99,18 @@ TBD - created by archiving change hf-rnd-issue-1797994499943248273-web-tetris-ga
 #### Scenario: 现有键位与 Next 预览保持可用
 - **WHEN** 游戏处于 `playing`，用户使用方向键或 WASD 移动、旋转、软降、空格硬降
 - **THEN** 既有操控仍然生效，Next 预览继续显示下一块
+
+### Requirement: R-07 HUD 操作说明卡片
+系统 SHALL 在游戏页面右侧 HUD 信息面板新增一张独立卡片，标题为「操作说明 Key」，并列出以下按键与动作：`←`/`→` 左右移动、`↑` 旋转、`↓` 软降、空格 硬降、`P` 暂停/继续、`R` 重开。该卡片样式 SHALL 与现有 HUD `.card` 风格一致，窄屏下 SHALL NOT 横向溢出。系统 SHALL 保持既有「键盘操作」卡、游戏逻辑与现有元素 id 不变。
+
+#### Scenario: 操作说明卡片可见且按键齐全
+- **WHEN** 用户打开游戏页面并查看右侧 HUD 信息面板
+- **THEN** 可见标题为「操作说明 Key」的卡片，且同时列出 ←/→ 左右移动、↑ 旋转、↓ 软降、空格 硬降、P 暂停/继续、R 重开
+
+#### Scenario: 窄屏下操作说明卡片不溢出
+- **WHEN** 视口宽度不超过 640px
+- **THEN** 「操作说明 Key」卡片仍完整可见，内容不横向撑破 HUD 或页面主布局
+
+#### Scenario: 既有键盘操作卡与元素 id 保持不变
+- **WHEN** 用户查看右侧 HUD
+- **THEN** 既有「键盘操作」卡及其 Shift 暂存、WASD 与静音说明仍在；页面既有元素 id 未被改名或删除

@@ -590,6 +590,20 @@ body {
   gap: 8px;
 }
 
+.controls-help {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.controls-help .keys,
+.controls-help .key-row {
+  min-width: 0;
+}
+
+.controls-help .key-row span {
+  overflow-wrap: anywhere;
+}
+
 kbd {
   display: inline-block;
   padding: 2px 6px;
@@ -624,6 +638,16 @@ kbd {
   .hud {
     order: 2;
     width: 100%;
+  }
+
+  .controls-help {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  .controls-help .key-row {
+    flex-wrap: wrap;
   }
 
   .leaderboard-panel {
