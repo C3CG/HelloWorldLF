@@ -1,14 +1,13 @@
 {
   "tool": "gpd-rnd",
-  "specVersion": "4.11.0",
+  "specVersion": "4.12.0",
   "managed": {
     "guides/flow-guides/gpd-rnd-agent-flow.md": "5b7c648034e9c4a41a4a34b5a1cb2b929687f3bfcbe4a4b1b8c05f31f8a0106c",
     "guides/flow-guides/gpd-rnd-prd-product-guide.md": "3a999c603366af3a07857b7d74ef612cc339efa1b96257d71f1a2eeaf9a178ff",
     "guides/flow-guides/gpd-rnd-req-handover-guide.md": "97e62c4aeae77bee144ffdc8745c43b18511aadcd425118d7f47ed0576919bf8",
     "guides/skeletons/archive-index-entry.template.md": "67dffda769b4501087146f1eafa8bb79e06260b1fa0f49492370afc38a0277b1",
     "guides/skeletons/carry-over-list.template.md": "0f4744d6e8ec1c37f1dc226df0af65fdb97a84b78642e7f3c90dc0dd08337842",
-    "guides/skeletons/flow-tiering.template.md": "3a1aa21f302e8a115eaf06e6bd143b7e17d910e7de711133adb679cb752b0aa6",
-    "guides/skeletons/lite-change.template.md": "fb03bda2ba4ba6de566eec28233c4f8898cfad185b2321964383b88ec889ce29",
+    "guides/skeletons/lite-change.template.md": "c78e8a979607566bf7e1f7d685d17899963e88e0b66c3c8a393dd74675336373",
     "guides/skeletons/review-round.template.md": "e025dd7b1f19a773d92cd61e5f81e8ed50d9d8f0559e78bb4e785786c9f51e8d",
     "guides/standards/README.md": "1c55c627f03b12ed94c4b6b85682f3a3c1c1637f0ed4ec3c8d3a4f4cc4134097",
     "guides/standards/ambiguity-dict.json": "5e9fb059e8b7ca4f3dbf763709bc90598cd49d65375d02cb3962faf71cc8943c",
