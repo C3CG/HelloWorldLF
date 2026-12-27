@@ -23,7 +23,7 @@
 ## 过程产物与生成物（不提交宿主仓库）
 
 - `openspec/prds/<id>/deliverables/`（PRD 阶段评审/需求分析评审记录）、`openspec/changes/<id>/deliverables/`（活动 change 的评审、验证、证据）与 `openspec/changes/archive/<id>/deliverables/`（归档 change 的评审、测试、验证、截图证据）是**过程产物**：只留在工作区供 `gate-run`/`archive-run`/`evidence-pack` 等本地门禁读取，由 `openspec/.gitignore` 忽略，不提交宿主仓库。
-- `openspec/guides/`（flow-guides/standards/skeletons，共 18 个团队公共规范）是**工具生成物**：不入库，由 `gpd-rnd sync-spec --write` 从工具内置模板生成到工作区（工作流入口 `prepare-spec` 脚本节点自动补齐；沙箱重建/克隆后若缺失，执行一次 `gpd-rnd sync-spec --write` 即可，且不产生 git 改动）；修改规范改 `tools/gpd-rnd/templates/openspec/guides/**`，不在业务仓手改。
+- `openspec/guides/`（flow-guides/standards/skeletons，共 15 个团队公共规范）是**工具生成物**：不入库，由 `gpd-rnd sync-spec --write` 从工具内置模板生成到工作区（工作流入口 `prepare-spec` 脚本节点自动补齐；沙箱重建/克隆后若缺失，执行一次 `gpd-rnd sync-spec --write` 即可，且不产生 git 改动）；修改规范改 `tools/gpd-rnd/templates/openspec/guides/**`，不在业务仓手改。
 - 需要长期保留的结论已固化到正文/索引（如 `openspec/changes/archive/index.md` 的结论列、`openspec/memory/` 周卡），不得依赖历史 `deliverables/` 追溯。
 - 归档检索只读 `changes/archive/` 的 `design.md`、`specs/`、`tasks.md` 与 `index.md` 摘要，不读历史 `deliverables/`。
 
