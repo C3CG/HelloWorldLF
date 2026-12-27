@@ -1,7 +1,8 @@
 # memory-current
 
-- **最近刷新**：2026-12-26
+- **最近刷新**：2026-12-27
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-27-gpd-rnd-issue-1798367511376250187-idle-shortcut-hint`（工单：`issue-1798367511376250187`）
   - `openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score`（工单：`issue-1798255241099073812`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece`（工单：`issue-1798208769392951443`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`（工单：`issue-1798188940308111227`）
@@ -16,7 +17,7 @@
 
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
-| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 软降/硬降加分保持现状归档、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版 |
+| 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 开始界面快捷键提示、软降/硬降加分保持现状、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版 |
 
 ## 已验证可复用工程实践
 
@@ -54,3 +55,8 @@
    - `_addScore` 不读取等级；锁定消行仍按 `100/300/500/800 × 升级前等级` 叠加。暂停、结束、待开始状态下软降/硬降不加分。HUD 只刷新总分。
    - 需求确认保持现状时，用规格锁定既有口径并回归既有引擎用例，不按标题改分值常量。
    - 本仓锚点：`SOFT_DROP_POINTS=1`、`HARD_DROP_POINTS=2`、`softDrop()` / `hardDrop()` / `tick()`、右侧 HUD 只写 `snap.score`。
+8. **开始遮罩快捷键提示走文档流独立行**
+   - 在说明文字与主按钮之间插入独立提示行，文案覆盖规格要求的全部键位；允许新增 class，不改既有元素 `id`，不改键位逻辑。
+   - 提示居中、限制在遮罩宽度内并允许换行；禁止 `nowrap` 与绝对定位遮挡主按钮。窄屏约 360px 时按可换行处理。
+   - 用静态测试锁定提示位置、完整文案与换行/最大宽度约束。
+   - 本仓锚点：`#overlay-idle` 内 `.overlay-shortcut-hint`、`tests/idle-shortcut-hint.test.js`。

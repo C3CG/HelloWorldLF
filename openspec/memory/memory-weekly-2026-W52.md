@@ -2,9 +2,18 @@
 
 - **周期**：2026-W52（2026-12-21 ~ 2026-12-27）
 - **仓库类型**：host（HelloWorldLF）
-- **本周摘要**：软降/硬降加分保持现状归档、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版
+- **本周摘要**：开始界面快捷键提示、软降/硬降加分保持现状、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版
 
 ## 归档条目
+
+### `issue-1798367511376250187` — 开始界面补充快捷键提示
+- **归档目录**：`openspec/changes/archive/2026-12-27-gpd-rnd-issue-1798367511376250187-idle-shortcut-hint`
+- **索引 change-id**：`gpd-rnd-issue-1798367511376250187-idle-shortcut-hint`
+- **更新规格**：`openspec/specs/tetris-game/spec.md`（R-07 ADDED，开始界面快捷键提示可见性与窄屏布局）
+- **关键实践与不变量**：
+  - 在 `#overlay-idle` 说明 `<p>` 与 `#btn-start` 之间插入独立 `<p class="overlay-shortcut-hint">`，文案同时包含 `P` 暂停/继续、`R` 重开、空格 硬降；键名复用既有 `<kbd>`。不改既有元素 `id`，不改 `src/**` 键位逻辑。
+  - 提示走文档流，不用绝对定位；`.overlay-shortcut-hint` 使用 `max-width: 100%`、`text-align: center`、允许换行，字号不大于现有 `.overlay p`。约 360px 窄屏遮罩内容宽约 192px，禁止 `white-space: nowrap`。
+  - 静态测试读取 `index.html` / `styles.css`，断言提示位于说明之后、按钮之前，文案完整，且样式含居中与换行/最大宽度约束。`npm test` 71/71 通过。
 
 ### `issue-1798255241099073812` — 软降/硬降加分保持现状
 - **归档目录**：`openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score`
@@ -17,6 +26,7 @@
 
 ### `issue-1798164338915490642` — 本地 Top 5 历史排行榜与破纪录提示
 - **归档目录**：`openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`
+- **索引 change-id**：`2026-12-25-gpd-rnd-issue-1798164338915490642-local-leaderboard-record`
 - **新增规格**：`openspec/specs/tetris-local-leaderboard/spec.md`（R-01～R-07，ADDED 7）
 - **关键实践与不变量**：
   - 排行榜使用独立 key `tetris_leaderboard_v1`，不改写 `tetris_high_score_v1` 标量字符串；旧用户仅有最高分时排行榜保持空榜，不伪造缺 `lines`/`achievedAt` 的记录。
@@ -26,6 +36,7 @@
 
 ### `issue-1798096110919959071` — 整行消除点赞（👍）气泡特效
 - **归档目录**：`openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`
+- **索引 change-id**：`2026-12-24-gpd-rnd-issue-1798096110919959071-line-clear-thumbs-up`
 - **更新规格**：`openspec/specs/tetris-line-clear-effects/spec.md`（+1 ADDED Requirement: 消行点赞气泡特效）
 - **关键实践与不变量**：
   - 在 `LineClearEffectsEngine`（`src/effects.js`）中与既有行高亮、浮字和烟花粒子解耦共存，使用独立 `this._thumbs` 数组与 `MAX_EFFECT_THUMBS = 48` 并发上限（超限 FIFO 裁剪最旧项），通过 Canvas 2D `fillText('👍', ...)` 零外部资源渲染。
@@ -34,6 +45,7 @@
 
 ### `issue-1798080541470328238` — 游戏结束 GAME OVER 爆炸特效
 - **归档目录**：`openspec/changes/archive/2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`
+- **索引 change-id**：`2026-12-24-gpd-rnd-issue-1798080541470328238-gameover-explosion-effects`
 - **新增规格**：`openspec/specs/tetris-gameover-effects/spec.md`
 - **关键实践与不变量**：
   - 复用 `#effects-canvas` 透明顶层画布（Game Over 态临时抬升至 `z-index: 25` 覆盖在遮罩层之上且 `pointer-events: none`），通过 `GameOverEffectsController` 集中管理 400ms 震动与 800ms 延迟结算计时器，避免散落 `setTimeout` 引发的幽灵弹窗。
@@ -44,6 +56,7 @@
 
 ### `issue-1798188940308111227` — 消行浮字展示本次得分
 - **归档目录**：`openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`
+- **索引 change-id**：`2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`
 - **更新规格**：`openspec/specs/tetris-game/spec.md`（R-04 MODIFIED，补 1/2/3/4 行分档、连击不加分、软硬降不变）；`openspec/specs/tetris-line-clear-effects/spec.md`（R-02 MODIFIED，浮字主标签带本次得分）
 - **关键实践与不变量**：
   - 计分公式保持 `100/300/500/800 × 消行时当前等级`，连击不加分；软降每格 +1、硬降每格 +2 不变。跨 10 行升级时仍按升级前等级计分。
@@ -61,6 +74,7 @@
 
 ### `issue-1798016707100965886` — 消行烟花视觉特效
 - **归档目录**：`openspec/changes/archive/2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`
+- **索引 change-id**：`2026-12-23-gpd-rnd-issue-1798016707100965886-tetris-line-clear-effects`
 - **新增规格**：`openspec/specs/tetris-line-clear-effects/spec.md`（R-01～R-04）
 - **关键实践与不变量**：
   - 引擎只增量回传 `clearedRowIndices` 与 `combo`，保持既有 `clearedLines` 契约；特效由独立 `LineClearEffectsEngine` 在透明顶层 `#effects-canvas`（`pointer-events: none`）绘制。
@@ -68,6 +82,7 @@
 
 ### `issue-1798004555255390068` — 纯前端 8-bit 动作音效
 - **归档目录**：`openspec/changes/archive/2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects`
+- **索引 change-id**：`2026-12-23-hf-rnd-issue-1798004555255390068-tetris-sound-effects`
 - **新增规格**：`openspec/specs/tetris-sound-effects/spec.md`（R1～R3）
 - **关键实践与不变量**：
   - `TetrisEngine` 保持零音频依赖；`src/main.js` 对比动作前后 `level`/`status` 派发 `SoundEngine` 事件。静音时主增益为 0；移动音效 55ms 节流；首次交互 `unlock()`/`resume()`。
@@ -75,6 +90,7 @@
 
 ### `issue-1797994499943248273` — Web 页面俄罗斯方块游戏
 - **归档目录**：`openspec/changes/archive/2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game`
+- **索引 change-id**：`2026-12-23-hf-rnd-issue-1797994499943248273-web-tetris-game`
 - **新增规格**：`openspec/specs/tetris-game/spec.md`（R-01～R-06）
 - **关键实践与不变量**：
   - 核心规则收口纯逻辑 `TetrisEngine`（零 DOM），渲染与输入只消费快照；7-bag 生成，消行分 `100/300/500/800 × 当前等级`。
