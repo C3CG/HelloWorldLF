@@ -2,8 +2,8 @@
   "tool": "gpd-rnd",
   "specVersion": "4.12.0",
   "managed": {
-    "guides/flow-guides/gpd-rnd-agent-flow.md": "5b7c648034e9c4a41a4a34b5a1cb2b929687f3bfcbe4a4b1b8c05f31f8a0106c",
-    "guides/flow-guides/gpd-rnd-prd-product-guide.md": "3a999c603366af3a07857b7d74ef612cc339efa1b96257d71f1a2eeaf9a178ff",
+    "guides/flow-guides/gpd-rnd-agent-flow.md": "b080c20a3251899e16cdd90924f0261d9ba0d12cd0eee6b00d0d28771c63f951",
+    "guides/flow-guides/gpd-rnd-prd-product-guide.md": "c88f2ea0e99b3c4db6eeea1a146145677149f9ea68788d47d8e7634f258b3005",
     "guides/flow-guides/gpd-rnd-req-handover-guide.md": "97e62c4aeae77bee144ffdc8745c43b18511aadcd425118d7f47ed0576919bf8",
     "guides/skeletons/archive-index-entry.template.md": "67dffda769b4501087146f1eafa8bb79e06260b1fa0f49492370afc38a0277b1",
     "guides/skeletons/carry-over-list.template.md": "0f4744d6e8ec1c37f1dc226df0af65fdb97a84b78642e7f3c90dc0dd08337842",
@@ -15,7 +15,7 @@
     "guides/standards/cr-whitelist.md": "8405a21f65e9b2e384de2931f591745104d066eb297b59f2eda221fad7108fe3",
     "guides/standards/detailed-design-review-template.md": "301dd997ed429b1939056dd60b8674aeb9364397f47a0a482ca037aa7d97d8bc",
     "guides/standards/interaction-matrix-template.md": "0b00e8f488a66bdce0ace3316ffef1db92cdf2e08e373cfda83f9975d4b8a226",
-    "guides/standards/prd-template.md": "198cadca484420394c2af2ec4c020cfb4818b2440d55f4729ffaf39011e5bb97",
+    "guides/standards/prd-template.md": "263948f185bdbcd9f7b84e5b2026eda09a7e91b6d114a132c7438214abdbb3fb",
     "guides/standards/review-standards.md": "374b87f3f666ceb47c598ce9844f3eaa40de9fcf5d1778324d3924163553213f"
   },
   "seeds": [
