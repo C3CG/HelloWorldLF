@@ -15,7 +15,7 @@
 
 ## 路径统一（禁止同内容副本）
 
-- PRD：`openspec/prds/<id>/prd.md`（禁止 `openspec/prds/<id>.md` 副本、`openspec/prds/<id>/PRD.md` 旧大写名）。
+- PRD：`openspec/prds/<id>/prd.md`（禁止 `openspec/prds/<id>.md` 副本、`openspec/prds/<id>/PRD.md` 旧大写名；`<id>` 由入口按任务号固定为 `gpd-rnd-<任务号>`）。入口 `gpd-rnd prd-seed` 按 `guides/standards/prd-template.md` 从平台澄清结论固定生成（已锁定 + `prd-lock.md`，文件头标注来源类型：平台澄清结论 / 仅需求描述 / 手工占位）；无 PRD 时由 `gpd-rnd-propose` Step 0 兜底生成占位锁定 PRD。
 - 反交底：`openspec/prds/<id>/prd-analysis.md`、`openspec/prds/<id>/code-evidence.md`（禁止 `需求分析文档.md`、`代码证据锚点.md`、`req-handover.md` 等旧名/副本）。
 - 锁定记录：`openspec/prds/<id>/prd-lock.md`、`openspec/prds/<id>/req-handover-lock.md`。
 - `gpd-rnd evidence-pack`、`gpd-rnd handover`、`gpd-rnd prd-lock-check`、`gpd-rnd prd-naming`、`gpd-rnd gate-run --stage prd` 均按上述规范路径查找；旧文件名仅作只读兼容并告警，新产出不得双写。
