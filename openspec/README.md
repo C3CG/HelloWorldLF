@@ -15,14 +15,14 @@
 
 ## 路径统一（禁止同内容副本）
 
-- PRD：`openspec/prds/<id>/prd.md`（禁止 `openspec/prds/<id>.md` 副本、`openspec/prds/<id>/PRD.md` 旧大写名；`<id>` 由入口按任务号固定为 `gpd-rnd-<任务号>`）。入口 `gpd-rnd prd-seed` 按 `guides/standards/prd-template.md` 从平台澄清结论固定生成（文件头 `状态：已锁定` 并标注来源类型：平台澄清结论 / 仅需求描述 / 手工占位）；无 PRD 时由 `gpd-rnd-propose` Step 0 兜底生成占位锁定 PRD。
-- 反交底：`openspec/prds/<id>/prd-analysis.md`、`openspec/prds/<id>/code-evidence.md`（禁止 `需求分析文档.md`、`代码证据锚点.md`、`req-handover.md` 等旧名/副本）。
-- 锁定记录：PRD 锁定标记即其文件头 `状态：已锁定`（不另设锁文件）；反交底锁定记录 `openspec/prds/<id>/req-handover-lock.md`。
+- PRD：`openspec/prds/<id>/prd.md`（禁止 `openspec/prds/<id>.md` 副本、`openspec/prds/<id>/PRD.md` 旧大写名；`<id>` 由入口按任务号固定为 `gpd-rnd-<任务号>`）。入口 `gpd-rnd prd-seed` 按 `guides/standards/prd-template.md` 从平台澄清结论固定生成（文件头 `状态：已锁定` 并标注来源类型：平台澄清结论 / 仅需求描述 / 手工占位）；第 9 节「需求分级结论」由 L0 `triage` 经 `gpd-rnd prd-tier` 写入，下游默认读取该结论、不重复分级（缺失才按 `gpd-rnd-tiering` 兜底）；无 PRD 时由 `gpd-rnd-propose` Step 0 兜底生成占位锁定 PRD。
+- 需求分析：`openspec/prds/<id>/prd-analysis.md`、`openspec/prds/<id>/code-evidence.md`（禁止 `需求分析文档.md`、`代码证据锚点.md`、`req-handover.md` 等旧名/副本）。
+- 锁定记录：PRD 锁定标记即其文件头 `状态：已锁定`（不另设锁文件）；需求分析锁定标记写在 `openspec/prds/<id>/prd-analysis.md` 文件头（`状态：已锁定` + 锁定时间，不另设锁文件）。
 - `gpd-rnd evidence-pack`、`gpd-rnd handover`、`gpd-rnd prd-lock-check`、`gpd-rnd prd-naming`、`gpd-rnd gate-run --stage prd` 均按上述规范路径查找；旧文件名仅作只读兼容并告警，新产出不得双写。
 
 ## 过程产物与生成物（不提交宿主仓库）
 
-- `openspec/prds/<id>/deliverables/`（PRD 阶段评审/反交底评审记录）、`openspec/changes/<id>/deliverables/`（活动 change 的评审、验证、证据）与 `openspec/changes/archive/<id>/deliverables/`（归档 change 的评审、测试、验证、截图证据）是**过程产物**：只留在工作区供 `gate-run`/`archive-run`/`evidence-pack` 等本地门禁读取，由 `openspec/.gitignore` 忽略，不提交宿主仓库。
+- `openspec/prds/<id>/deliverables/`（PRD 阶段评审/需求分析评审记录）、`openspec/changes/<id>/deliverables/`（活动 change 的评审、验证、证据）与 `openspec/changes/archive/<id>/deliverables/`（归档 change 的评审、测试、验证、截图证据）是**过程产物**：只留在工作区供 `gate-run`/`archive-run`/`evidence-pack` 等本地门禁读取，由 `openspec/.gitignore` 忽略，不提交宿主仓库。
 - `openspec/guides/`（flow-guides/standards/skeletons，共 18 个团队公共规范）是**工具生成物**：不入库，由 `gpd-rnd sync-spec --write` 从工具内置模板生成到工作区（工作流入口 `prepare-spec` 脚本节点自动补齐；沙箱重建/克隆后若缺失，执行一次 `gpd-rnd sync-spec --write` 即可，且不产生 git 改动）；修改规范改 `tools/gpd-rnd/templates/openspec/guides/**`，不在业务仓手改。
 - 需要长期保留的结论已固化到正文/索引（如 `openspec/changes/archive/index.md` 的结论列、`openspec/memory/` 周卡），不得依赖历史 `deliverables/` 追溯。
 - 归档检索只读 `changes/archive/` 的 `design.md`、`specs/`、`tasks.md` 与 `index.md` 摘要，不读历史 `deliverables/`。
