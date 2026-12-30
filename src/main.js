@@ -22,6 +22,27 @@ import {
 } from './leaderboard-session.js';
 import { SoundEngine } from './audio.js';
 
+export function syncBackgroundMusic(soundEngine, status) {
+  if (status === GAME_STATES.PLAYING) {
+    const { mode } = soundEngine.getBgmState();
+    if (mode === 'paused') {
+      soundEngine.resumeBgm();
+    } else {
+      soundEngine.startBgm();
+    }
+    return;
+  }
+  if (status === GAME_STATES.PAUSED) {
+    soundEngine.pauseBgm();
+    return;
+  }
+  soundEngine.stopBgm();
+}
+
+export function prepareNewRoundBackgroundMusic(soundEngine) {
+  soundEngine.stopBgm();
+}
+
 const STATUS_LABELS = Object.freeze({
   [GAME_STATES.IDLE]: '待开始',
   [GAME_STATES.PLAYING]: '进行中',
@@ -346,6 +367,8 @@ function initGame() {
       btnPause.textContent = '暂停 (P)';
       btnPause.disabled = true;
     }
+
+    syncBackgroundMusic(soundEngine, snap.status);
   }
 
   function handleMuteToggle() {
@@ -365,6 +388,7 @@ function initGame() {
 
   function startOrRestart() {
     soundEngine.unlock();
+    prepareNewRoundBackgroundMusic(soundEngine);
     gameOverController.reset();
     clearEffects();
     hideNewRecordBadge();

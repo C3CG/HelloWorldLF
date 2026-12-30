@@ -3,13 +3,18 @@ import assert from 'node:assert/strict';
 
 import {
   AUDIO_PREFS_STORAGE_KEY,
+  BGM_LOOKAHEAD_SEC,
+  BGM_MELODY,
+  BGM_PEAK_GAIN,
+  BGM_STEP_SEC,
   DEFAULT_AUDIO_PREFS,
   GAME_STATES,
   MOVE_SOUND_THROTTLE_MS,
 } from '../src/constants.js';
 import { loadAudioPrefs, saveAudioPrefs } from '../src/storage.js';
 import { SoundEngine } from '../src/audio.js';
-import { dispatchLockSound } from '../src/main.js';
+import { TetrisEngine } from '../src/engine.js';
+import { dispatchLockSound, prepareNewRoundBackgroundMusic, syncBackgroundMusic } from '../src/main.js';
 
 function createMockAudioContext({ initialState = 'running', resumeReject = false, throwOnOscillator = false } = {}) {
   const oscillators = [];
@@ -379,5 +384,330 @@ describe('dispatchLockSound - 单次锁定音效优先级 (D3, P1-1)', () => {
       { eventName: 'hardDrop', options: undefined },
       { eventName: 'lock', options: undefined },
     ]);
+  });
+});
+
+function createFakeTimers() {
+  let nextId = 1;
+  const pending = new Map();
+  return {
+    setTimeoutFn(fn) {
+      const id = nextId;
+      nextId += 1;
+      pending.set(id, fn);
+      return id;
+    },
+    clearTimeoutFn(id) {
+      pending.delete(id);
+    },
+    flush() {
+      const callbacks = [...pending.values()];
+      pending.clear();
+      for (const callback of callbacks) {
+        callback();
+      }
+    },
+    pendingCount() {
+      return pending.size;
+    },
+  };
+}
+
+function createBgmFixture({ muted = false, volume = 0.6, audioContextFactory } = {}) {
+  const ctx = createMockAudioContext();
+  const timers = createFakeTimers();
+  const engine = new SoundEngine({
+    muted,
+    volume,
+    audioContextFactory: audioContextFactory || (() => ctx),
+    setTimeoutFn: timers.setTimeoutFn,
+    clearTimeoutFn: timers.clearTimeoutFn,
+  });
+  return { ctx, timers, engine };
+}
+
+function bgmOscillatorsSince(ctx, beforeCount) {
+  return ctx.oscillators.slice(beforeCount);
+}
+
+function advanceBgmClock(ctx, timers, deltaSec) {
+  const target = ctx.currentTime + deltaSec;
+  while (ctx.currentTime + 1e-9 < target) {
+    ctx.currentTime = Math.min(target, ctx.currentTime + BGM_STEP_SEC);
+    timers.flush();
+  }
+}
+
+function bgmStartTimes(ctx) {
+  return ctx.oscillators
+    .filter((osc) => osc.type === 'square' && BGM_MELODY.includes(osc.frequency.value))
+    .map((osc) => osc.startedAt)
+    .filter((time) => Number.isFinite(time))
+    .sort((a, b) => a - b);
+}
+
+describe('SoundEngine - 循环背景音乐调度与四态生命周期 (R4, R5, D1-D5)', () => {
+  it('playing 开始循环并创建背景振荡器，getState 形状不变', () => {
+    const { ctx, timers, engine } = createBgmFixture();
+
+    assert.equal(engine.startBgm(), true);
+    assert.deepEqual(engine.getBgmState(), { mode: 'playing', noteIndex: 1 });
+    assert.deepEqual(engine.getState(), { muted: false, volume: 0.6 });
+    assert.ok(ctx.oscillators.length >= 1);
+    assert.equal(ctx.oscillators[0].type, 'square');
+    assert.equal(ctx.oscillators[0].frequency.value, BGM_MELODY[0]);
+    assert.ok(BGM_PEAK_GAIN < 0.18);
+    assert.equal(BGM_STEP_SEC, 0.18);
+    assert.equal(BGM_LOOKAHEAD_SEC, 0.36);
+
+    const afterStart = ctx.oscillators.length;
+    ctx.currentTime += BGM_LOOKAHEAD_SEC;
+    timers.flush();
+    assert.ok(ctx.oscillators.length > afterStart);
+  });
+
+  it('paused 后不再新增背景振荡器，noteIndex 按 D1 冻结，resumeBgm 从冻结索引继续', () => {
+    const { ctx, timers, engine } = createBgmFixture();
+
+    engine.startBgm();
+    ctx.currentTime = 10.18;
+    engine.pauseBgm();
+
+    const frozen = engine.getBgmState();
+    assert.equal(frozen.mode, 'paused');
+    assert.equal(frozen.noteIndex, 1);
+    const afterPause = ctx.oscillators.length;
+
+    ctx.currentTime += 1;
+    timers.flush();
+    assert.equal(ctx.oscillators.length, afterPause);
+    assert.equal(engine.getBgmState().noteIndex, 1);
+
+    assert.equal(engine.resumeBgm(), true);
+    assert.equal(engine.getBgmState().mode, 'playing');
+    const resumed = bgmOscillatorsSince(ctx, afterPause);
+    assert.ok(resumed.length >= 1);
+    assert.equal(resumed[0].frequency.value, BGM_MELODY[1]);
+  });
+
+  it('resumeBgm 在 mode=playing 时返回 false 且不改状态', () => {
+    const { engine } = createBgmFixture();
+    engine.startBgm();
+    const before = engine.getBgmState();
+    assert.equal(engine.resumeBgm(), false);
+    assert.deepEqual(engine.getBgmState(), before);
+  });
+
+  it('idle/gameover 对应 stop 后索引为 0，重开从 0 开始', () => {
+    const { ctx, engine } = createBgmFixture();
+
+    engine.startBgm();
+    ctx.currentTime = 10.18;
+    engine.stopBgm();
+    assert.deepEqual(engine.getBgmState(), { mode: 'stopped', noteIndex: 0 });
+
+    const beforeRestart = ctx.oscillators.length;
+    assert.equal(engine.startBgm(), true);
+    const restarted = bgmOscillatorsSince(ctx, beforeRestart);
+    assert.ok(restarted.length >= 1);
+    assert.equal(restarted[0].frequency.value, BGM_MELODY[0]);
+    assert.equal(engine.getBgmState().noteIndex, 1);
+  });
+
+  it('MX-06: 进行中或暂停后重开从旋律开头循环，playing 同步保持幂等', () => {
+    const { ctx, timers, engine } = createBgmFixture();
+
+    syncBackgroundMusic(engine, GAME_STATES.PLAYING);
+    advanceBgmClock(ctx, timers, BGM_STEP_SEC);
+    const midRound = engine.getBgmState();
+    assert.ok(midRound.noteIndex > 0);
+
+    syncBackgroundMusic(engine, GAME_STATES.PLAYING);
+    assert.equal(engine.getBgmState().mode, 'playing');
+    assert.equal(engine.getBgmState().noteIndex, midRound.noteIndex);
+
+    prepareNewRoundBackgroundMusic(engine);
+    assert.deepEqual(engine.getBgmState(), { mode: 'stopped', noteIndex: 0 });
+
+    const beforeRestart = ctx.oscillators.length;
+    syncBackgroundMusic(engine, GAME_STATES.PLAYING);
+    const restarted = bgmOscillatorsSince(ctx, beforeRestart);
+    assert.ok(restarted.length >= 1);
+    assert.equal(restarted[0].frequency.value, BGM_MELODY[0]);
+    assert.equal(engine.getBgmState().noteIndex, 1);
+
+    advanceBgmClock(ctx, timers, BGM_STEP_SEC);
+    syncBackgroundMusic(engine, GAME_STATES.PAUSED);
+    assert.equal(engine.getBgmState().mode, 'paused');
+
+    prepareNewRoundBackgroundMusic(engine);
+    const beforePausedRestart = ctx.oscillators.length;
+    syncBackgroundMusic(engine, GAME_STATES.PLAYING);
+    const afterPausedRestart = bgmOscillatorsSince(ctx, beforePausedRestart);
+    assert.ok(afterPausedRestart.length >= 1);
+    assert.equal(afterPausedRestart[0].frequency.value, BGM_MELODY[0]);
+    assert.equal(engine.getBgmState().noteIndex, 1);
+  });
+
+  it('静音或音量 0 时背景振荡器增量为 0 且 mode 仍为 playing；取消静音从冻结索引恢复且不经过 resumeBgm', () => {
+    const { ctx, timers, engine } = createBgmFixture();
+    engine.startBgm();
+    ctx.currentTime = 10.18;
+
+    const beforeMute = ctx.oscillators.length;
+    engine.setMuted(true);
+    assert.equal(engine.getBgmState().mode, 'playing');
+    assert.equal(engine.getBgmState().noteIndex, 1);
+    timers.flush();
+    assert.equal(ctx.oscillators.length, beforeMute);
+
+    let resumeCalls = 0;
+    const originalResume = engine.resumeBgm.bind(engine);
+    engine.resumeBgm = () => {
+      resumeCalls += 1;
+      return originalResume();
+    };
+
+    engine.setMuted(false);
+    assert.equal(resumeCalls, 0);
+    assert.equal(engine.getBgmState().mode, 'playing');
+    const afterUnmute = bgmOscillatorsSince(ctx, beforeMute);
+    assert.ok(afterUnmute.length >= 1);
+    assert.equal(afterUnmute[0].frequency.value, BGM_MELODY[1]);
+
+    ctx.currentTime = 10.36;
+    engine.setVolume(0);
+    const beforeZero = ctx.oscillators.length;
+    assert.equal(engine.getBgmState().mode, 'playing');
+    const frozenAtZero = engine.getBgmState().noteIndex;
+    timers.flush();
+    assert.equal(ctx.oscillators.length, beforeZero);
+
+    engine.setVolume(0.6);
+    assert.equal(resumeCalls, 0);
+    const afterVolume = bgmOscillatorsSince(ctx, beforeZero);
+    assert.ok(afterVolume.length >= 1);
+    assert.equal(afterVolume[0].frequency.value, BGM_MELODY[frozenAtZero]);
+  });
+
+  it('静音启动时不调度背景振荡器，取消静音后才开始调度', () => {
+    const { ctx, engine } = createBgmFixture({ muted: true });
+    assert.equal(engine.startBgm(), true);
+    assert.equal(engine.getBgmState().mode, 'playing');
+    assert.equal(ctx.oscillators.length, 0);
+
+    engine.setMuted(false);
+    assert.ok(ctx.oscillators.length >= 1);
+    assert.equal(ctx.oscillators[0].frequency.value, BGM_MELODY[0]);
+  });
+
+  it('无 AudioContext 时 BGM 方法不抛错', () => {
+    const timers = createFakeTimers();
+    const engine = new SoundEngine({
+      audioContextFactory: () => null,
+      setTimeoutFn: timers.setTimeoutFn,
+      clearTimeoutFn: timers.clearTimeoutFn,
+    });
+
+    assert.doesNotThrow(() => {
+      assert.equal(engine.startBgm(), false);
+      engine.pauseBgm();
+      assert.equal(engine.resumeBgm(), false);
+      engine.stopBgm();
+      assert.deepEqual(engine.getBgmState(), { mode: 'stopped', noteIndex: 0 });
+      engine.setMuted(true);
+      engine.setVolume(0);
+    });
+  });
+
+  it('syncBackgroundMusic 按四态映射起停，未知状态停止', () => {
+    const { engine } = createBgmFixture();
+
+    syncBackgroundMusic(engine, GAME_STATES.IDLE);
+    assert.equal(engine.getBgmState().mode, 'stopped');
+
+    syncBackgroundMusic(engine, GAME_STATES.PLAYING);
+    assert.equal(engine.getBgmState().mode, 'playing');
+
+    syncBackgroundMusic(engine, GAME_STATES.PAUSED);
+    assert.equal(engine.getBgmState().mode, 'paused');
+
+    syncBackgroundMusic(engine, GAME_STATES.PLAYING);
+    assert.equal(engine.getBgmState().mode, 'playing');
+
+    syncBackgroundMusic(engine, GAME_STATES.GAMEOVER);
+    assert.deepEqual(engine.getBgmState(), { mode: 'stopped', noteIndex: 0 });
+
+    syncBackgroundMusic(engine, 'unknown');
+    assert.equal(engine.getBgmState().mode, 'stopped');
+  });
+
+  it('playing 期间 noteIndex 为下一拍，lookahead 预约不推进到未发声拍，末音后回绕到 0', () => {
+    const { ctx, timers, engine } = createBgmFixture();
+
+    engine.startBgm();
+    assert.equal(engine.getBgmState().noteIndex, 1);
+    const reservedFuture = ctx.oscillators.some(
+      (osc) => osc.startedAt > ctx.currentTime && osc.frequency.value === BGM_MELODY[1]
+    );
+    assert.equal(reservedFuture, true);
+    assert.equal(engine.getBgmState().noteIndex, 1);
+
+    ctx.currentTime = 10.18;
+    timers.flush();
+    assert.equal(engine.getBgmState().noteIndex, 2);
+
+    advanceBgmClock(ctx, timers, (BGM_MELODY.length - 2) * BGM_STEP_SEC);
+    assert.ok(
+      Math.abs(ctx.currentTime - (10 + (BGM_MELODY.length - 1) * BGM_STEP_SEC)) < 1e-9
+    );
+    assert.equal(engine.getBgmState().noteIndex, 0);
+
+    advanceBgmClock(ctx, timers, BGM_STEP_SEC);
+    assert.equal(engine.getBgmState().noteIndex, 1);
+    assert.equal(engine.getBgmState().mode, 'playing');
+  });
+
+  it('INV-B3: 等级提升后 BGM 步长保持 BGM_STEP_SEC', () => {
+    const game = new TetrisEngine();
+    game.start();
+    const { ctx, timers, engine } = createBgmFixture();
+
+    engine.startBgm();
+    advanceBgmClock(ctx, timers, BGM_LOOKAHEAD_SEC * 2);
+    const startsBefore = bgmStartTimes(ctx);
+    assert.ok(startsBefore.length >= 2);
+    for (let i = 1; i < startsBefore.length; i += 1) {
+      assert.equal(Number((startsBefore[i] - startsBefore[i - 1]).toFixed(10)), BGM_STEP_SEC);
+    }
+
+    game.level = 8;
+    assert.equal(game.level, 8);
+    const beforeMore = ctx.oscillators.length;
+    advanceBgmClock(ctx, timers, BGM_LOOKAHEAD_SEC * 2);
+    const startsAfter = bgmStartTimes(ctx);
+    assert.ok(ctx.oscillators.length > beforeMore);
+    for (let i = 1; i < startsAfter.length; i += 1) {
+      assert.equal(Number((startsAfter[i] - startsAfter[i - 1]).toFixed(10)), BGM_STEP_SEC);
+    }
+    assert.equal(BGM_STEP_SEC, 0.18);
+  });
+
+  it('MX-09: 动作音效不重置 BGM 游标或播放意图', () => {
+    const { ctx, timers, engine } = createBgmFixture();
+
+    engine.startBgm();
+    ctx.currentTime = 10.18;
+    timers.flush();
+    const before = engine.getBgmState();
+    assert.equal(before.mode, 'playing');
+    assert.equal(before.noteIndex, 2);
+
+    for (const eventName of ['move', 'rotate', 'lock', 'hardDrop', 'lineClear', 'tetrisClear', 'levelUp']) {
+      assert.equal(engine.play(eventName), true, `${eventName} should play`);
+    }
+
+    assert.deepEqual(engine.getBgmState(), before);
+    assert.equal(engine.getBgmState().mode, 'playing');
   });
 });

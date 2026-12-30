@@ -97,6 +97,12 @@ export const DEFAULT_AUDIO_PREFS = Object.freeze({
 });
 export const MOVE_SOUND_THROTTLE_MS = 55;
 
+export const BGM_MELODY = Object.freeze([392, 494, 587, 494, 440, 523, 659, 523, 392, 440, 494, 330]);
+export const BGM_STEP_SEC = 0.18;
+export const BGM_PEAK_GAIN = 0.08;
+export const BGM_LOOKAHEAD_SEC = 0.36;
+export const BGM_TIMER_MS = 50;
+
 export const MAX_EFFECT_PARTICLES = 360;
 export const EFFECT_STAGE_PADDING = 32;
 export const EFFECT_MAX_DELTA_MS = 100;
