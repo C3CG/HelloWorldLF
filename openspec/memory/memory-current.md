@@ -1,7 +1,8 @@
 # memory-current
 
-- **最近刷新**：2026-12-26
+- **最近刷新**：2026-12-30
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-30-gpd-rnd-issue-1798592831607560751-background-music`（工单：`issue-1798592831607560751`）
   - `openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score`（工单：`issue-1798255241099073812`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece`（工单：`issue-1798208769392951443`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798188940308111227-line-clear-score`（工单：`issue-1798188940308111227`）
@@ -17,6 +18,7 @@
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
 | 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 软降/硬降加分保持现状归档、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版 |
+| 2026-W53 | `openspec/memory/memory-weekly-2026-W53.md` | 新增循环 8-bit 背景音乐 |
 
 ## 已验证可复用工程实践
 
@@ -54,3 +56,8 @@
    - `_addScore` 不读取等级；锁定消行仍按 `100/300/500/800 × 升级前等级` 叠加。暂停、结束、待开始状态下软降/硬降不加分。HUD 只刷新总分。
    - 需求确认保持现状时，用规格锁定既有口径并回归既有引擎用例，不按标题改分值常量。
    - 本仓锚点：`SOFT_DROP_POINTS=1`、`HARD_DROP_POINTS=2`、`softDrop()` / `hardDrop()` / `tick()`、右侧 HUD 只写 `snap.score`。
+8. **循环背景音乐跟随对局状态，静音只停声不改播放意图**
+   - 循环旋律收口既有音效引擎；入口层只按领域状态驱动起停。进行中开始或从暂停恢复，暂停冻结进度，待开始或结束停止并清零。重开进入进行中从开头循环。
+   - 暂停、静音、零音量都冻结旋律位置并停止循环振荡器；静音不得把播放意图改成暂停。取消静音或音量离开 0 时，由静音/音量入口在意图仍为进行中时从冻结位置恢复，禁止走仅暂停可恢复的 resume，也禁止依赖界面同步。
+   - 静音或音量 ≤ 0 时不调度循环振荡器。既有 `getState()` 形状保持不变。循环峰值增益低于动作音效，速度不随等级变化。
+   - 本仓锚点：`SoundEngine.startBgm` / `pauseBgm` / `resumeBgm` / `stopBgm`、`syncBackgroundMusic`、`setMuted` / `setVolume`、`getBgmState()`。
