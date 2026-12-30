@@ -1,4 +1,9 @@
 import {
+  BGM_LOOKAHEAD_SEC,
+  BGM_MELODY,
+  BGM_PEAK_GAIN,
+  BGM_STEP_SEC,
+  BGM_TIMER_MS,
   DEFAULT_AUDIO_PREFS,
   MOVE_SOUND_THROTTLE_MS,
 } from './constants.js';
@@ -30,17 +35,28 @@ export class SoundEngine {
     moveThrottleMs = MOVE_SOUND_THROTTLE_MS,
     audioContextFactory = defaultAudioContextFactory,
     now = () => Date.now(),
+    setTimeoutFn = globalThis.setTimeout.bind(globalThis),
+    clearTimeoutFn = globalThis.clearTimeout.bind(globalThis),
   } = {}) {
     this._muted = typeof muted === 'boolean' ? muted : DEFAULT_AUDIO_PREFS.muted;
     this._volume = clampVolume(volume);
     this._moveThrottleMs = moveThrottleMs;
     this._audioContextFactory = audioContextFactory;
     this._now = now;
+    this._setTimeout = setTimeoutFn;
+    this._clearTimeout = clearTimeoutFn;
 
     this._ctx = null;
     this._masterGain = null;
     this._disabled = false;
     this._lastMoveAt = null;
+
+    this._bgmMode = 'stopped';
+    this._bgmNoteIndex = 0;
+    this._bgmScheduleIndex = 0;
+    this._bgmNextStartTime = 0;
+    this._bgmVoices = [];
+    this._bgmTimerId = null;
   }
 
   _effectiveGain() {
@@ -100,8 +116,10 @@ export class SoundEngine {
   }
 
   setMuted(muted) {
+    const wasSilent = this._isSilent();
     this._muted = Boolean(muted);
     this._syncMasterGain();
+    this._applyBgmGainTransition(wasSilent);
     return this.getState();
   }
 
@@ -110,9 +128,11 @@ export class SoundEngine {
   }
 
   setVolume(volume) {
+    const wasSilent = this._isSilent();
     if (typeof volume === 'number' && Number.isFinite(volume)) {
       this._volume = Math.min(1, Math.max(0, volume));
       this._syncMasterGain();
+      this._applyBgmGainTransition(wasSilent);
     }
     return this.getState();
   }
@@ -143,6 +163,7 @@ export class SoundEngine {
 
     osc.start(startTime);
     osc.stop(startTime + durationSec);
+    return osc;
   }
 
   _scheduleSequence(ctx, { type, notes, startTime, stepSec, peakGain }) {
@@ -281,6 +302,221 @@ export class SoundEngine {
       }
     } catch {
       return false;
+    }
+  }
+
+  getBgmState() {
+    this._advanceBgmNoteIndex();
+    return {
+      mode: this._bgmMode,
+      noteIndex: this._bgmNoteIndex,
+    };
+  }
+
+  startBgm() {
+    if (this._bgmMode === 'playing') {
+      return true;
+    }
+    if (this._bgmMode === 'paused') {
+      return false;
+    }
+
+    const ctx = this._ensureContext();
+    if (!ctx) {
+      return false;
+    }
+    this._resumeIfSuspended(ctx);
+
+    this._bgmMode = 'playing';
+    this._bgmNoteIndex = 0;
+    this._bgmScheduleIndex = 0;
+    this._bgmNextStartTime = this._audioNow(ctx);
+    this._startBgmLoopIfAudible();
+    return true;
+  }
+
+  pauseBgm() {
+    if (this._bgmMode !== 'playing') {
+      return this._bgmMode === 'paused';
+    }
+    this._freezeBgmNoteIndex();
+    this._haltBgmVoices();
+    this._bgmMode = 'paused';
+    this._bgmScheduleIndex = this._bgmNoteIndex;
+    return true;
+  }
+
+  resumeBgm() {
+    if (this._bgmMode !== 'paused') {
+      return false;
+    }
+    const ctx = this._ensureContext();
+    if (!ctx) {
+      return false;
+    }
+    this._resumeIfSuspended(ctx);
+
+    this._bgmMode = 'playing';
+    this._bgmScheduleIndex = this._bgmNoteIndex;
+    this._bgmNextStartTime = this._audioNow(ctx);
+    this._startBgmLoopIfAudible();
+    return true;
+  }
+
+  stopBgm() {
+    this._haltBgmVoices();
+    this._bgmMode = 'stopped';
+    this._bgmNoteIndex = 0;
+    this._bgmScheduleIndex = 0;
+    this._bgmNextStartTime = 0;
+    return true;
+  }
+
+  _isSilent() {
+    return this._muted || this._volume <= 0;
+  }
+
+  _canEmitBgm() {
+    return this._bgmMode === 'playing' && !this._isSilent() && Boolean(this._ctx);
+  }
+
+  _audioNow(ctx) {
+    return Number.isFinite(ctx.currentTime) ? ctx.currentTime : 0;
+  }
+
+  _startBgmLoopIfAudible() {
+    if (!this._canEmitBgm()) {
+      return;
+    }
+    this._pumpBgm();
+    this._armBgmTimer();
+  }
+
+  _applyBgmGainTransition(wasSilent) {
+    const silent = this._isSilent();
+    if (!wasSilent && silent) {
+      if (this._bgmMode === 'playing' || this._bgmMode === 'paused') {
+        this._freezeBgmNoteIndex();
+        this._haltBgmVoices();
+        this._bgmScheduleIndex = this._bgmNoteIndex;
+      }
+      return;
+    }
+    if (wasSilent && !silent && this._bgmMode === 'playing') {
+      const ctx = this._ensureContext();
+      if (!ctx) {
+        return;
+      }
+      this._resumeIfSuspended(ctx);
+      this._bgmScheduleIndex = this._bgmNoteIndex;
+      this._bgmNextStartTime = this._audioNow(ctx);
+      this._startBgmLoopIfAudible();
+    }
+  }
+
+  _pumpBgm() {
+    if (!this._canEmitBgm()) {
+      return;
+    }
+    const ctx = this._ctx;
+    const now = this._audioNow(ctx);
+    this._bgmVoices = this._bgmVoices.filter(
+      (voice) => voice.startTime + BGM_STEP_SEC > now
+    );
+    if (this._bgmNextStartTime < now) {
+      this._bgmNextStartTime = now;
+    }
+    const horizon = now + BGM_LOOKAHEAD_SEC;
+    while (this._bgmNextStartTime < horizon) {
+      const noteIndex = this._bgmScheduleIndex % BGM_MELODY.length;
+      this._scheduleBgmNote(ctx, noteIndex, this._bgmNextStartTime);
+      this._bgmScheduleIndex += 1;
+      this._bgmNextStartTime += BGM_STEP_SEC;
+    }
+    this._advanceBgmNoteIndex();
+  }
+
+  _advanceBgmNoteIndex() {
+    if (this._bgmMode !== 'playing' || this._isSilent() || !this._ctx) {
+      return;
+    }
+    const now = this._audioNow(this._ctx);
+    let latestStarted = null;
+    for (const voice of this._bgmVoices) {
+      if (voice.startTime <= now && (!latestStarted || voice.startTime >= latestStarted.startTime)) {
+        latestStarted = voice;
+      }
+    }
+    if (latestStarted) {
+      this._bgmNoteIndex = (latestStarted.noteIndex + 1) % BGM_MELODY.length;
+      return;
+    }
+    const upcoming = this._bgmVoices.find((voice) => voice.startTime > now);
+    if (upcoming) {
+      this._bgmNoteIndex = upcoming.noteIndex;
+    }
+  }
+
+  _scheduleBgmNote(ctx, noteIndex, startTime) {
+    const osc = this._scheduleTone(ctx, {
+      type: 'square',
+      startFreq: BGM_MELODY[noteIndex],
+      startTime,
+      durationSec: BGM_STEP_SEC,
+      peakGain: BGM_PEAK_GAIN,
+    });
+    this._bgmVoices.push({ osc, startTime, noteIndex });
+  }
+
+  _freezeBgmNoteIndex() {
+    const ctx = this._ctx;
+    const now = ctx ? this._audioNow(ctx) : 0;
+    const sounding = this._bgmVoices.find(
+      (voice) => voice.startTime <= now && now < voice.startTime + BGM_STEP_SEC
+    );
+    if (sounding) {
+      this._bgmNoteIndex = sounding.noteIndex;
+      return;
+    }
+    const upcoming = this._bgmVoices.find((voice) => voice.startTime > now);
+    if (upcoming) {
+      this._bgmNoteIndex = upcoming.noteIndex;
+      return;
+    }
+    this._bgmNoteIndex = this._bgmScheduleIndex % BGM_MELODY.length;
+  }
+
+  _haltBgmVoices() {
+    this._clearBgmTimer();
+    const now = this._ctx ? this._audioNow(this._ctx) : 0;
+    for (const voice of this._bgmVoices) {
+      try {
+        voice.osc.stop(now);
+      } catch {
+        // Oscillator may already have ended.
+      }
+    }
+    this._bgmVoices = [];
+  }
+
+  _armBgmTimer() {
+    if (this._bgmTimerId !== null) {
+      return;
+    }
+    if (!this._canEmitBgm()) {
+      return;
+    }
+    this._bgmTimerId = this._setTimeout(() => {
+      this._bgmTimerId = null;
+      this._pumpBgm();
+      this._armBgmTimer();
+    }, BGM_TIMER_MS);
+  }
+
+  _clearBgmTimer() {
+    if (this._bgmTimerId !== null) {
+      this._clearTimeout(this._bgmTimerId);
+      this._bgmTimerId = null;
     }
   }
 }

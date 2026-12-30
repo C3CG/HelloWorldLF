@@ -12,7 +12,7 @@
 | tetris-hold | openspec/specs/tetris-hold/spec.md | TBD - created by archiving change gpd-rnd-issue-179820876939 | 2026-12-25 |
 | tetris-line-clear-effects | openspec/specs/tetris-line-clear-effects/spec.md | TBD - created by archiving change gpd-rnd-issue-179801670710 | - |
 | tetris-local-leaderboard | openspec/specs/tetris-local-leaderboard/spec.md | 纯前端本地 Top 5 历史排行榜与 Game Over 破纪录提示。 | - |
-| tetris-sound-effects | openspec/specs/tetris-sound-effects/spec.md | TBD - created by archiving change hf-rnd-issue-1798004555255 | - |
+| tetris-sound-effects | openspec/specs/tetris-sound-effects/spec.md | TBD - created by archiving change hf-rnd-issue-1798004555255 | 2026-12-30 |
 
 最后刷新：2026-12-25
 
