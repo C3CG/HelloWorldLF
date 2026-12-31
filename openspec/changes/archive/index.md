@@ -12,5 +12,6 @@
 | gpd-rnd-issue-1798208769392951443-hold-piece | L2 | 2026-12-25 | - | 验收通过 |
 | gpd-rnd-issue-1798255241099073812-soft-hard-drop-score | L3 | 2026-12-26 | - | 验收通过 |
 | gpd-rnd-issue-1798592831607560751-background-music | L2 | 2026-12-30 | - | 验收通过 |
+| gpd-rnd-issue-1798677688465713541-score-badges | L1 | 2026-12-31 | - | 验收通过 |
 
 最后刷新：2026-12-25

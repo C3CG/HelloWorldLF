@@ -1,21 +1,15 @@
 {
   "tool": "gpd-rnd",
-  "specVersion": "4.12.0",
+  "specVersion": "4.14.0",
   "managed": {
-    "guides/flow-guides/gpd-rnd-agent-flow.md": "5b7c648034e9c4a41a4a34b5a1cb2b929687f3bfcbe4a4b1b8c05f31f8a0106c",
-    "guides/flow-guides/gpd-rnd-prd-product-guide.md": "3a999c603366af3a07857b7d74ef612cc339efa1b96257d71f1a2eeaf9a178ff",
-    "guides/flow-guides/gpd-rnd-req-handover-guide.md": "97e62c4aeae77bee144ffdc8745c43b18511aadcd425118d7f47ed0576919bf8",
-    "guides/skeletons/archive-index-entry.template.md": "67dffda769b4501087146f1eafa8bb79e06260b1fa0f49492370afc38a0277b1",
-    "guides/skeletons/carry-over-list.template.md": "0f4744d6e8ec1c37f1dc226df0af65fdb97a84b78642e7f3c90dc0dd08337842",
-    "guides/skeletons/lite-change.template.md": "c78e8a979607566bf7e1f7d685d17899963e88e0b66c3c8a393dd74675336373",
-    "guides/skeletons/review-round.template.md": "e025dd7b1f19a773d92cd61e5f81e8ed50d9d8f0559e78bb4e785786c9f51e8d",
-    "guides/standards/README.md": "1c55c627f03b12ed94c4b6b85682f3a3c1c1637f0ed4ec3c8d3a4f4cc4134097",
+    "guides/flow-guides/gpd-rnd-agent-flow.md": "fc34a5abc3aa7c723ff4d85903c55ba64338b423aa1bf9d1d240dd87df72193f",
+    "guides/flow-guides/gpd-rnd-req-analysis-guide.md": "97e62c4aeae77bee144ffdc8745c43b18511aadcd425118d7f47ed0576919bf8",
+    "guides/standards/README.md": "2768e5b30dd890f9a217d1de2a6725f19d6d07533a1bedea64ff394092d0d14d",
     "guides/standards/ambiguity-dict.json": "5e9fb059e8b7ca4f3dbf763709bc90598cd49d65375d02cb3962faf71cc8943c",
     "guides/standards/coding-standards.md": "f77672f3ff7fb66934e0040957a2a9b511b91bdcea572a28292f81b029e01bb4",
-    "guides/standards/cr-whitelist.md": "8405a21f65e9b2e384de2931f591745104d066eb297b59f2eda221fad7108fe3",
     "guides/standards/detailed-design-review-template.md": "301dd997ed429b1939056dd60b8674aeb9364397f47a0a482ca037aa7d97d8bc",
-    "guides/standards/interaction-matrix-template.md": "0b00e8f488a66bdce0ace3316ffef1db92cdf2e08e373cfda83f9975d4b8a226",
-    "guides/standards/prd-template.md": "198cadca484420394c2af2ec4c020cfb4818b2440d55f4729ffaf39011e5bb97",
+    "guides/standards/interaction-matrix-template.md": "b6d67c5fecbd2cfb311e174addfcce0a0d2dfe83908cea60db63b881f282961d",
+    "guides/standards/prd-template.md": "500b16e60f69f71ebd1ca9a75c7c6c22ee256f81761389916b8250a1a9db01c8",
     "guides/standards/review-standards.md": "374b87f3f666ceb47c598ce9844f3eaa40de9fcf5d1778324d3924163553213f"
   },
   "seeds": [

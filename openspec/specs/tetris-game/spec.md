@@ -32,7 +32,7 @@ TBD - created by archiving change hf-rnd-issue-1797994499943248273-web-tetris-ga
 - **THEN** 活动方块直接移动至 Ghost Piece 所示位置、立即锁定，并按硬降格数累计奖励分（每格 2 分），随后执行消行判定与下一个方块生成。
 
 ### Requirement: R-04 消行计分、等级提升与下落加速
-系统 SHALL 在方块锁定后检测并消除所有已填满的整行，上方未满行依次下移补齐；1/2/3/4 行连消 SHALL 分别给予递增分数（`100 / 300 / 500 / 800 × 当前等级`），连击 SHALL NOT 额外加分；软降每成功下移 1 格 SHALL 加 1 分，硬降每下落 1 格 SHALL 加 2 分；重力自动下落 SHALL NOT 增加下落分；下落分 SHALL NOT 乘以当前等级。每累计消除 10 行提升 1 级并缩短自动下落间隔。消行加分 SHALL 使用升级前的当前等级。软降因碰撞锁定且未实际下移时 SHALL NOT 加软降分。硬降下落距离为 0 时 SHALL NOT 加硬降分。暂停、结束、待开始状态下的软降与硬降 SHALL NOT 加分。软降或硬降触发锁定且发生消行时，消行分 SHALL 仍按上述消行规则叠加。右侧 HUD SHALL 只刷新总分。
+系统 SHALL 在方块锁定后检测并消除所有已填满的整行，上方未满行依次下移补齐；1/2/3/4 行连消 SHALL 分别给予递增分数（`100 / 300 / 500 / 800 × 当前等级`），连击 SHALL NOT 额外加分；软降每成功下移 1 格 SHALL 加 1 分，硬降每下落 1 格 SHALL 加 2 分；重力自动下落 SHALL NOT 增加下落分；下落分 SHALL NOT 乘以当前等级。每累计消除 10 行提升 1 级并缩短自动下落间隔。消行加分 SHALL 使用升级前的当前等级。软降因碰撞锁定且未实际下移时 SHALL NOT 加软降分。硬降下落距离为 0 时 SHALL NOT 加硬降分。暂停、结束、待开始状态下的软降与硬降 SHALL NOT 加分。软降或硬降触发锁定且发生消行时，消行分 SHALL 仍按上述消行规则叠加。右侧 HUD 分数面板 SHALL 只刷新总分，SHALL NOT 单独展示下落分明细；本局积分徽章的 HUD 刷新由 `tetris-score-badges` 约定，SHALL NOT 改变本条计分公式。
 
 #### Scenario: 单次消除多行计分并升级
 - **WHEN** 方块锁定后同时填满 4 行（Tetris），且累计消行数跨越 10 行阈值
@@ -86,11 +86,11 @@ TBD - created by archiving change hf-rnd-issue-1797994499943248273-web-tetris-ga
 - **THEN** 游戏状态切换为 `paused`，停止自动下落与方块操控；再次按下 `P` 键恢复 `playing` 状态。
 
 ### Requirement: R-06 桌面键盘控制、暗色 UI 与本地最高分持久化
-系统 SHALL 提供暗色现代风桌面 Web 界面，右侧展示分数、最高分、等级、消行数、Next 预览、Hold 预览与键位提示；支持方向键/WASD 操控、空格硬降、`P` 暂停、`R` 重开、左右 `Shift` 暂存；并使用 `localStorage` 持久化本地最高分。现有键位与 Next 预览行为 SHALL 保持可用。
+系统 SHALL 提供暗色现代风桌面 Web 界面，右侧展示分数、最高分、等级、消行数、本局徽章、Next 预览、Hold 预览与键位提示；支持方向键/WASD 操控、空格硬降、`P` 暂停、`R` 重开、左右 `Shift` 暂存；并使用 `localStorage` 持久化本地最高分。现有键位与 Next 预览行为 SHALL 保持可用。最高分持久化 SHALL NOT 因徽章功能改变。徽章 HUD 只展示本局剩余 ⭐ 与 🌙 数量，SHALL NOT 写入 `localStorage`。
 
 #### Scenario: 刷新页面后保留最高分
 - **WHEN** 本局分数超过历史最高分并更新 `localStorage`，用户随后刷新页面
-- **THEN** 页面加载后最高分面板仍展示更新后的历史最高分；若 `localStorage` 不可用则静默降级为内存存储且不阻塞游玩。
+- **THEN** 页面加载后最高分面板仍展示更新后的历史最高分；若 `localStorage` 不可用则静默降级为内存存储且不阻塞游玩。徽章不写入 `localStorage`。
 
 #### Scenario: 键盘操作说明可见 Shift 暂存
 - **WHEN** 用户查看右侧键盘操作说明

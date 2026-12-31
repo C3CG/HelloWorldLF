@@ -4,6 +4,7 @@ import {
   MAX_EFFECT_PARTICLES,
 } from './constants.js';
 import { TetrisEngine } from './engine.js';
+import { formatScoreBadges } from './badges.js';
 import { TetrisRenderer } from './renderer.js';
 import { LineClearEffectsEngine, GameOverEffectsController } from './effects.js';
 import {
@@ -147,6 +148,7 @@ function initGame() {
   const statHighScore = document.getElementById('stat-high-score');
   const statLevel = document.getElementById('stat-level');
   const statLines = document.getElementById('stat-lines');
+  const statBadges = document.getElementById('stat-badges');
 
   const overlayIdle = document.getElementById('overlay-idle');
   const overlayPaused = document.getElementById('overlay-paused');
@@ -338,6 +340,9 @@ function initGame() {
     statHighScore.textContent = formatNumber(snap.highScore);
     statLevel.textContent = String(snap.level);
     statLines.textContent = String(snap.lines);
+    if (statBadges) {
+      statBadges.textContent = formatScoreBadges(snap.score);
+    }
 
     statusPill.className = `status-pill ${snap.status}`;
     statusPill.textContent = STATUS_LABELS[snap.status] || snap.status;
