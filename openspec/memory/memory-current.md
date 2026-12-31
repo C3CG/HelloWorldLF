@@ -1,7 +1,8 @@
 # memory-current
 
-- **最近刷新**：2026-12-30
+- **最近刷新**：2026-12-31
 - **关联归档**：
+  - `openspec/changes/archive/2026-12-31-gpd-rnd-issue-1798677688465713541-score-badges`（工单：`issue-1798677688465713541`）
   - `openspec/changes/archive/2026-12-30-gpd-rnd-issue-1798592831607560751-background-music`（工单：`issue-1798592831607560751`）
   - `openspec/changes/archive/2026-12-26-gpd-rnd-issue-1798255241099073812-soft-hard-drop-score`（工单：`issue-1798255241099073812`）
   - `openspec/changes/archive/2026-12-25-gpd-rnd-issue-1798208769392951443-hold-piece`（工单：`issue-1798208769392951443`）
@@ -18,7 +19,7 @@
 | 周次 | 周卡路径 | 摘要 |
 |---|---|---|
 | 2026-W52 | `openspec/memory/memory-weekly-2026-W52.md` | 软降/硬降加分保持现状归档、Hold 暂存、消行浮字、本地排行榜、点赞气泡、Game Over 爆炸、消行烟花、8-bit 音效、Web 俄罗斯方块初版 |
-| 2026-W53 | `openspec/memory/memory-weekly-2026-W53.md` | 新增循环 8-bit 背景音乐 |
+| 2026-W53 | `openspec/memory/memory-weekly-2026-W53.md` | 新增循环 8-bit 背景音乐、本局积分徽章 |
 
 ## 已验证可复用工程实践
 
@@ -61,3 +62,7 @@
    - 暂停、静音、零音量都冻结旋律位置并停止循环振荡器；静音不得把播放意图改成暂停。取消静音或音量离开 0 时，由静音/音量入口在意图仍为进行中时从冻结位置恢复，禁止走仅暂停可恢复的 resume，也禁止依赖界面同步。
    - 静音或音量 ≤ 0 时不调度循环振荡器。既有 `getState()` 形状保持不变。循环峰值增益低于动作音效，速度不随等级变化。
    - 本仓锚点：`SoundEngine.startBgm` / `pauseBgm` / `resumeBgm` / `stopBgm`、`syncBackgroundMusic`、`setMuted` / `setVolume`、`getBgmState()`。
+9. **本局 HUD 只读展示由既有数值纯派生**
+   - 展示值若完全由当前本局已有字段决定，用独立纯函数从该字段计算；非法或负值按 0。不要在加分入口另存派生计数，也不要把派生字段写入快照合同。
+   - 入口同步函数每次从快照已有字段刷新 HUD。开局、重开或刷新后源字段归零，展示自然清零；暂停、继续、结束保持本局当前值。不新增持久化键，不改既有最高分读写。
+   - 本仓锚点：`deriveScoreBadges(snap.score)`、右侧「徽章」卡片、展示句式 `{剩余⭐} ⭐ · {🌙} 🌙`。

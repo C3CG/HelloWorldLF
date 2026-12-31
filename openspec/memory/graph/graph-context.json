@@ -1,0 +1,81 @@
+{
+  "schema": "gpd-rnd/memory-graph-context@1",
+  "generatedAt": "2026-12-31T01:21:28.824Z",
+  "projectId": "HelloWorldLF",
+  "week": "2026-W53",
+  "date": "2026-12-31",
+  "weekStart": "2026-12-28",
+  "weekEnd": "2027-01-03",
+  "repoType": "host",
+  "targets": {
+    "weekCard": {
+      "path": "openspec/memory/memory-weekly-2026-W53.md",
+      "exists": true
+    },
+    "rolling": {
+      "path": "openspec/memory/memory-current.md",
+      "exists": true
+    },
+    "candidate": "openspec/memory/graph/candidate.json",
+    "lastSubmit": "openspec/memory/graph/last-submit.json",
+    "context": "openspec/memory/graph/graph-context.json"
+  },
+  "archives": {
+    "weekTotal": 2,
+    "newCount": 1,
+    "newArchives": [
+      {
+        "id": "gpd-rnd-issue-1798677688465713541-score-badges",
+        "level": "L1",
+        "date": "2026-12-31",
+        "mr": "-",
+        "conclusion": "验收通过",
+        "covered": false
+      }
+    ]
+  },
+  "drafts": [
+    "skill-drafts/engine-owned-hud-slot.md",
+    "skill-drafts/status-driven-bgm-lifecycle.md"
+  ],
+  "graph": {
+    "files": 0,
+    "nodes": 0,
+    "edges": 0,
+    "nodeIds": [],
+    "categories": {},
+    "candidateExists": false,
+    "pending": false,
+    "lastSubmit": null
+  },
+  "sources": {
+    "weekCards": {
+      "count": 2,
+      "files": [
+        "openspec/memory/memory-weekly-2026-W52.md",
+        "openspec/memory/memory-weekly-2026-W53.md"
+      ]
+    },
+    "rolling": {
+      "path": "openspec/memory/memory-current.md",
+      "exists": true,
+      "bytes": 8095
+    },
+    "skillDrafts": {
+      "count": 2,
+      "files": [
+        "openspec/memory/skill-drafts/engine-owned-hud-slot.md",
+        "openspec/memory/skill-drafts/status-driven-bgm-lifecycle.md"
+      ]
+    },
+    "indexes": [
+      "openspec/changes/archive/index.md",
+      "openspec/specs/index.md"
+    ]
+  },
+  "quotas": {
+    "maxNodes": 30,
+    "maxEdges": 90,
+    "maxBytes": 24576
+  }
+}

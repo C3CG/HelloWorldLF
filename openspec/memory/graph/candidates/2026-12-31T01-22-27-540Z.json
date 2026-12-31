@@ -1,0 +1,319 @@
+{
+  "submittedAt": "2026-12-31T01:22:27.540Z",
+  "source": "openspec/memory/graph/candidate.json",
+  "nodes": [
+    {
+      "id": "idx-specs",
+      "category": "index-asset",
+      "title": "能力规格索引",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "能力规格索引（openspec/specs）"
+        }
+      ],
+      "indexTarget": "openspec/specs/index.md",
+      "workItems": []
+    },
+    {
+      "id": "idx-archive",
+      "category": "index-asset",
+      "title": "归档变更索引",
+      "anchors": [
+        {
+          "path": "openspec/changes/archive/index.md",
+          "sourceType": "archive-index",
+          "heading": "归档索引（openspec/changes/archive）"
+        }
+      ],
+      "indexTarget": "openspec/changes/archive/index.md",
+      "workItems": []
+    },
+    {
+      "id": "week-2026-W53",
+      "category": "lesson",
+      "title": "2026-W53 宿主仓周卡",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W53.md",
+          "sourceType": "memory-weekly",
+          "heading": "归档条目",
+          "line": 7
+        }
+      ],
+      "workItems": [
+        "issue-1798592831607560751",
+        "issue-1798677688465713541"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-30-gpd-rnd-issue-1798592831607560751-background-music",
+        "openspec/changes/archive/2026-12-31-gpd-rnd-issue-1798677688465713541-score-badges"
+      ]
+    },
+    {
+      "id": "rolling-current",
+      "category": "lesson",
+      "title": "滚动主文档 memory-current",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-current.md",
+          "sourceType": "memory-current",
+          "heading": "已验证可复用工程实践",
+          "line": 23
+        }
+      ],
+      "workItems": [
+        "issue-1798677688465713541",
+        "issue-1798592831607560751"
+      ]
+    },
+    {
+      "id": "lesson-score-derived-badges",
+      "category": "lesson",
+      "title": "本局徽章由 score 纯派生，HUD 只读刷新且不落盘",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W53.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798677688465713541",
+          "line": 22
+        }
+      ],
+      "workItems": [
+        "issue-1798677688465713541"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-31-gpd-rnd-issue-1798677688465713541-score-badges"
+      ]
+    },
+    {
+      "id": "decision-badges-from-score",
+      "category": "decision",
+      "title": "徽章由本局 score 纯派生，不扩大快照、不改计分与最高分",
+      "anchors": [
+        {
+          "path": "openspec/memory/memory-weekly-2026-W53.md",
+          "sourceType": "memory-weekly",
+          "heading": "issue-1798677688465713541",
+          "line": 22
+        }
+      ],
+      "workItems": [
+        "issue-1798677688465713541"
+      ],
+      "archiveDirs": [
+        "openspec/changes/archive/2026-12-31-gpd-rnd-issue-1798677688465713541-score-badges"
+      ]
+    },
+    {
+      "id": "sop-score-derived-hud-display",
+      "category": "sop",
+      "title": "本局 HUD 只读展示由既有数值纯派生（未启用草稿）",
+      "anchors": [
+        {
+          "path": "openspec/memory/skill-drafts/score-derived-hud-display.md",
+          "sourceType": "skill-drafts",
+          "heading": "本局 HUD 只读展示由既有数值纯派生"
+        }
+      ],
+      "skillName": "score-derived-hud-display",
+      "workItems": [
+        "issue-1798677688465713541"
+      ]
+    },
+    {
+      "id": "cap-tetris-score-badges",
+      "category": "index-asset",
+      "title": "tetris-score-badges 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-score-badges",
+          "line": 16
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-score-badges/spec.md",
+      "workItems": [
+        "issue-1798677688465713541"
+      ]
+    },
+    {
+      "id": "cap-tetris-game",
+      "category": "index-asset",
+      "title": "tetris-game 主规格",
+      "anchors": [
+        {
+          "path": "openspec/specs/index.md",
+          "sourceType": "specs-index",
+          "heading": "tetris-game",
+          "line": 9
+        }
+      ],
+      "indexTarget": "openspec/specs/tetris-game/spec.md",
+      "workItems": [
+        "issue-1798677688465713541"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "e-week53-rolling",
+      "source": "week-2026-W53",
+      "target": "rolling-current",
+      "scope": "project",
+      "relation": "summarized-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-current.md",
+          "heading": "历史周索引"
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-badges-lesson-week",
+      "source": "lesson-score-derived-badges",
+      "target": "week-2026-W53",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W53.md",
+          "line": 22
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-badges-decision-week",
+      "source": "decision-badges-from-score",
+      "target": "week-2026-W53",
+      "scope": "project",
+      "relation": "recorded-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/memory-weekly-2026-W53.md",
+          "line": 22
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-badges-lesson-decision",
+      "source": "lesson-score-derived-badges",
+      "target": "decision-badges-from-score",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798677688465713541"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-sop-from-decision",
+      "source": "sop-score-derived-hud-display",
+      "target": "decision-badges-from-score",
+      "scope": "project",
+      "relation": "derived-from",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/memory/skill-drafts/score-derived-hud-display.md",
+          "heading": "本局 HUD 只读展示由既有数值纯派生"
+        }
+      ],
+      "weight": 0.85,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-badges-specs",
+      "source": "cap-tetris-score-badges",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 16
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-cap-game-specs",
+      "source": "cap-tetris-game",
+      "target": "idx-specs",
+      "scope": "project",
+      "relation": "listed-in",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/specs/index.md",
+          "line": 9
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-week53-archive",
+      "source": "week-2026-W53",
+      "target": "idx-archive",
+      "scope": "project",
+      "relation": "cites-archive",
+      "bases": [
+        {
+          "type": "path",
+          "path": "openspec/changes/archive/index.md",
+          "line": 15
+        }
+      ],
+      "weight": 1,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-badges-cap",
+      "source": "decision-badges-from-score",
+      "target": "cap-tetris-score-badges",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798677688465713541"
+        }
+      ],
+      "weight": 0.9,
+      "ruleVersion": "graph-rules@1"
+    },
+    {
+      "id": "e-game-cap-badges",
+      "source": "cap-tetris-game",
+      "target": "cap-tetris-score-badges",
+      "scope": "project",
+      "relation": "same-change",
+      "bases": [
+        {
+          "type": "workItem",
+          "workItem": "issue-1798677688465713541"
+        }
+      ],
+      "weight": 0.85,
+      "ruleVersion": "graph-rules@1"
+    }
+  ]
+}
